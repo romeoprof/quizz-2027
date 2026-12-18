@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Aucune connexion possible : la page ne peut ni envoyer ni charger quoi que ce soit. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Et concrètement ? Présidentielle 2027</title>
+<style>
+/* Accent sarcelle et non bleu : aucune couleur de camp politique. Rouge réservé aux encadrés graves. */
+:root{--fond:#fafafb;--carte:#fff;--encre:#111113;--doux:#4a4a4f;--filet:#d2d2d7;--bord:#7d7d83;--accent:#00565d;--accent-fond:#edf5f5;--orange:#6b3f00;--orange-fond:#fff6e3;--rouge:#a50e17;--rouge-fond:#fff0ee;--verre:rgba(250,250,251,.8);--ombre:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.06);color-scheme:light}
+@media (prefers-contrast:more){:root{--filet:var(--encre);--bord:var(--encre);--doux:var(--encre);--verre:var(--fond)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--fond);color:var(--encre);font:1.0625rem/1.5 system-ui,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-tap-highlight-color:transparent}
+main{max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.08;letter-spacing:-.022em;margin:.5em 0;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:1.6rem;font-weight:700;line-height:1.15;letter-spacing:-.016em;margin:3rem 0 .8rem}
+h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.008em;margin:1.6rem 0 .4rem}
+p{margin:.7rem 0;text-wrap:pretty}
+ul,ol{padding-left:1.3rem;margin:.4rem 0}
+li{margin:.4rem 0}
+a{color:var(--accent);text-underline-offset:.15em}
+.meta{color:var(--doux);font-size:.95rem}
+.scene{font-size:1.3rem;line-height:1.42;letter-spacing:-.008em;margin:0 0 1.6rem}
+.barre{position:sticky;top:0;z-index:1;margin:-2.5rem calc(50% - 50vw) 0;padding:.7rem calc(50vw - 50%) .75rem;background:var(--verre);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.barre p{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .5rem;font-size:.9rem;font-weight:600;letter-spacing:.005em}
+.barre progress{display:block;width:100%;height:.3rem;border:0;border-radius:1rem;overflow:hidden;appearance:none;-webkit-appearance:none;background:var(--filet);color:var(--accent)}
+.barre progress::-webkit-progress-bar{background:var(--filet)}
+.barre progress::-webkit-progress-value{background:var(--accent);border-radius:1rem}
+.barre progress::-moz-progress-bar{background:var(--accent);border-radius:1rem}
+button{font:inherit;color:inherit;cursor:pointer;min-height:3rem;touch-action:manipulation;transition:transform .3s cubic-bezier(.2,.9,.3,1),background-color .2s}
+button:active{transform:scale(.97);transition-duration:.08s}
+:is(button,a,summary):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.choix{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;text-align:left;font-weight:500;line-height:1.35;background:var(--carte);border:1.5px solid var(--bord);border-radius:1rem;padding:1rem 1.15rem;margin:.7rem 0;box-shadow:var(--ombre)}
+.choix:active{background:var(--accent-fond)}
+@media (hover:hover){.choix:hover{background:var(--accent-fond)}.fort:hover{filter:brightness(1.1)}}
+.choix[aria-pressed=true]{border-color:#5f8f93;background:var(--accent-fond);font-weight:600}
+.choix[aria-pressed=true]::after{content:"✓"/"";color:var(--accent);font-weight:700}
+.fort{background:var(--accent);color:var(--fond);border:0;border-radius:2rem;padding:.8rem 1.8rem;font-weight:650;min-height:3.2rem}
+.lien{background:none;border:0;padding:.5rem .2rem;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:.15em}
+.actions{margin:1.8rem 0}
+.avis{border-radius:1.1rem;padding:1.1rem 1.25rem;margin:1.2rem 0;font-size:1.18rem;line-height:1.4}
+.avis b{display:block;font-size:.95rem}
+.grave{background:var(--rouge-fond);border:2px solid var(--rouge);font-weight:650}
+.peser{background:var(--orange-fond)}
+.peser b{color:var(--orange)}
+.neutre{background:var(--carte);box-shadow:var(--ombre)}
+.eco{background:var(--accent-fond);border-radius:1.6rem;padding:.9rem 1.25rem;margin:1.2rem 0}
+dl{display:grid;gap:.8rem;margin:1.2rem 0}
+dl>div{background:var(--carte);border-radius:1.1rem;padding:.9rem 1.25rem;box-shadow:var(--ombre)}
+dt{font-weight:700}
+dd{margin:.15rem 0 0}
+.note{font-size:.8em;text-decoration:none;white-space:nowrap}
+.notes{border-top:1px solid var(--filet);margin-top:3.5rem;padding-top:.8rem;color:var(--doux);font-size:.85rem;letter-spacing:.004em}
+.notes h2{font-size:1rem;letter-spacing:0;margin:.3rem 0}
+.notes li{margin:.25rem 0;overflow-wrap:anywhere}
+.gagnant{background:#e1f0f0;border-radius:1.4rem;padding:1.4rem 1.5rem;margin:1.2rem 0}
+.gagnant strong{color:var(--accent);font-size:clamp(1.5rem,6vw,2.1rem);letter-spacing:-.02em;display:block;line-height:1.15;margin:.3rem 0 .5rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.6rem .6rem .6rem 0;border-bottom:1px solid var(--filet);vertical-align:top}
+th{font-size:.85rem;color:var(--doux)}
+td:last-child,th:last-child{text-align:right;padding-right:0}
+td:last-child{font-weight:650}
+details{background:var(--carte);border-radius:1rem;padding:0 1.15rem;margin:.7rem 0;box-shadow:var(--ombre)}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:600;line-height:1.35;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:.5rem;height:.5rem;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+details[open]>summary::after{transform:rotate(-135deg)}
+summary:active{opacity:.6}
+details[open]{padding-bottom:1.1rem}
+.mien{color:var(--accent)}
+@keyframes arrive{from{transform:translateY(.6rem)}}
+main>:not(.barre){animation:arrive .35s cubic-bezier(.2,.9,.3,1)}
+@media (prefers-reduced-motion:reduce){*,::after{transition:none!important;animation:none!important}button:active{transform:none;opacity:.7}}
+@media (prefers-reduced-transparency:reduce){:root{--verre:var(--fond)}.barre{backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* Ordinateur : deux colonnes */
+@media (min-width:60rem){
+body{font-size:1.125rem}
+main{max-width:74rem;padding-inline:2.5rem}
+h1{font-size:3.25rem;margin-top:0}
+h2{font-size:2rem}
+.accueil{min-height:calc(100vh - 9rem);display:flex;flex-direction:column;justify-content:center;max-width:52rem}
+.accueil h1{font-size:5rem;line-height:1.03;letter-spacing:-.03em;margin:.2em 0 .35em}
+.accueil .scene{font-size:1.6rem}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start;padding-top:clamp(3rem,14vh,9rem)}
+.duo.effets{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:3.5rem;padding-top:3rem}
+.effets h1{font-size:2.75rem}
+.suite{position:sticky;top:6.5rem}
+.suite>:first-child{margin-top:0}
+.suite h2{font-size:1.35rem}
+.choix{padding:1.2rem 1.4rem}
+.effets .choix{padding:.9rem 1.15rem;font-size:1rem}
+.resultat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}
+.theme{background:var(--carte);border-radius:1.4rem;padding:1.5rem 1.6rem;box-shadow:var(--ombre)}
+.theme h3{font-size:1.4rem;margin-top:0}
+.theme details{box-shadow:none;padding:0;margin-bottom:0}
+.rang{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:2rem;border-top:1px solid var(--filet);padding:1.2rem 0}
+.rang>h3{position:sticky;top:1.5rem;align-self:start;font-size:1.4rem;margin:.9rem 0 0}
+.notes ol{columns:2;column-gap:3rem}
+.notes li{break-inside:avoid}
+}
+@media (min-width:100rem){html{font-size:120%}}
+/* Ordinateur : « Je confirme » toujours visible sans défiler */
+@media (min-width:60rem){
+.duo.effets{padding-top:1.75rem}
+.effets h1{font-size:2.3rem;margin-bottom:.4em}
+.effets .avis,.effets .eco{margin:.8rem 0}
+.effets dl{grid-template-columns:1fr 1fr;margin:.8rem 0}
+.effets dl>div:nth-child(3){grid-column:1/-1}
+.effets .actions{position:sticky;bottom:0;margin:0;padding:.8rem 0 1rem;background:linear-gradient(transparent,var(--fond) .8rem)}
+}
+@media (min-width:60rem) and (max-height:45rem){
+.duo.effets{padding-top:1rem}
+.effets h1{font-size:1.9rem}
+.effets .avis{font-size:1.08rem;padding:.85rem 1.15rem}
+.effets :is(.avis,.eco,dl){margin:.6rem 0}
+.effets :is(dd,.eco){font-size:1rem}
+.effets dl{gap:.6rem}
+.effets dl>div{padding:.6rem 1.1rem}
+.effets .actions{padding:.6rem 0 .7rem}
+}
+.loi{display:flex;gap:.75rem;align-items:flex-start;background:#b0000e;color:#fff;border-radius:1.1rem;padding:.9rem 1.2rem;margin:1rem 0;font-weight:650;font-size:1.05rem;line-height:1.4}
+.loi svg{flex:none;width:1.7rem;height:1.7rem}
+.loi a{color:#fff}
+.terrain{background:var(--carte);border-left:4px solid var(--accent);border-radius:1.1rem;padding:.8rem 1.2rem;margin:1rem 0;box-shadow:var(--ombre)}
+.terrain h2{font-size:1rem;margin:0 0 .3rem}
+.terrain ul{margin:0;padding-left:1.1rem}
+.terrain li{margin:.3rem 0;font-size:.98rem;line-height:1.4}
+.terrain.haut{display:none}
+@media (min-width:60rem){.terrain.haut{display:block;margin:0 0 1.4rem}.terrain.bas{display:none}}
+@media (prefers-contrast:more){.loi{outline:2px solid var(--encre)}}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<noscript>Cette page a besoin de JavaScript pour fonctionner.</noscript>
+<script>
+"use strict";
+/* ---------- SOURCES ---------- */
+const P = "https://programmes-2027.fr/";
+const SRC = {
+  calc: ["Calcul ou déduction de cette page"],
+  prog: ["Programme d'un ou plusieurs candidats, nommés avec leur source dans tes résultats"],
+  ofce: ["OFCE, P. Madec, « Année blanche », juin 2025 (estimation)", "https://www.ofce.fr/blog2024/fr/2025/20250630_PIM/Post_AnneeBlanche.fr.pdf"],
+  cor: ["Conseil d'orientation des retraites, rapport annuel, juin 2026", "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france"],
+  cour: ["Cour des comptes, février 2025 (estimation, avant la suspension de la réforme de 2023)", "https://www.ccomptes.fr/fr/publications/situation-financiere-et-perspectives-du-systeme-de-retraites"],
+  cour2: ["Cour des comptes, avril 2025", "https://www.ccomptes.fr/fr/publications/impacts-du-systeme-de-retraites-sur-la-competitivite-et-lemploi"],
+  ipp: ["Institut des politiques publiques, rapport 61, novembre 2025 (hors carrières longues)", "https://www.ipp.eu/wp-content/uploads/2025/11/Synthese_rapport61.pdf"],
+  insee: ["Insee Première n° 2085, décembre 2025", "https://www.insee.fr/fr/statistiques/8679561"],
+  drees: ["Drees, dossier 125, novembre 2024", "https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-11/DD125.pdf"],
+  dreesR: ["Drees, Les retraités et les retraites, octobre 2026", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/261014-les-retraites-et-les-retraites-edition-2026"],
+  senat: ["Sénat, rapport 689, juin 2025, qui cite l'IPP et Gabriel Zucman", "https://www.senat.fr/rap/l24-689/l24-689_mono.html"],
+  tresor: ["Trésor-Éco n° 406, octobre 2026, résumé par l'ENS de Lyon", "https://ses.ens-lyon.fr/actualites/rapports-etudes-et-4-pages/le-systeme-de-retraite-face-aux-defis-demographiques-direction-generale-du-tresor-octobre-2026"],
+  finfo: ["franceinfo, novembre 2026", "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/on-vous-explique-les-debats-autour-de-la-retraite-par-capitalisation-que-plusieurs-candidats-a-la-presidentielle-proposent-d-introduire-pour-financer-les-pensions_8288555.html"],
+  aspa: ["service-public.gouv.fr, juin 2026", "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"],
+  cae: ["Conseil d'analyse économique, note 69, décembre 2021", "https://cae-eco.fr/static/pdf/cae-note069.pdf"],
+  smic: ["AFP, Boursorama, rapport du groupe d'experts sur le Smic, novembre 2026 (estimation)", "https://www.boursorama.com/actualite-economique/actualites/salaires-le-groupe-d-experts-oppose-au-coup-de-pouce-sur-le-smic-59d769e98fc0bcb80b802e77b30d611f"],
+  asu: ["elysee-conseils.fr, octobre 2026, qui cite la Drees et le CAE (source secondaire)", "https://elysee-conseils.fr/allocation-sociale-unique-etat-lieux/"],
+  mlp: ["marinelepen.com, novembre 2026", "https://marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"],
+  ps: ["Public Sénat, novembre 2026", "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen"],
+  lcp: ["LCP, septembre 2026", "https://lcp.fr/actualites/retraites-bruno-retailleau-veut-un-age-minimal-de-depart-a-63-ans-et-un-taux-plein-a-65"],
+  lisCap: ["unenouvelleenergie.fr, capitalisation, décembre 2026", "https://www.unenouvelleenergie.fr/questions/david-lisnard-est-il-favorable-a-la-retraite-par-capitalisation/"],
+  lisAge: ["unenouvelleenergie.fr, âge de départ, novembre 2026", "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"],
+  lisProg: ["Programme de Nouvelle Énergie, sans date", "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"],
+  carriva: ["carriva.fr, novembre 2026", "https://carriva.fr/blog/programme-retraite-melenchon-lfi-2027"],
+  senMed: ["Sénat, rapport 668 sur les déserts médicaux, mai 2026", "https://www.senat.fr/rap/l25-668/l25-6681.pdf"],
+  dreesMed: ["Drees, démographie des professionnels de santé, juillet 2026", "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260702-demographie-des-professionnels-de-sante-au-1er-janvier-2026"],
+  hcaam: ["Lefebvre Dalloz, résumé du rapport du HCAAM sur la « Grande Sécu », janvier 2022", "https://open.lefebvre-dalloz.fr/actualites/droit-social/grande-secu-faut-retenir-rapport-hcaam_683804"],
+  rac: ["Weka, résumé d'une étude de la Drees, novembre 2026", "https://www.weka.fr/actualite/?p=230717"],
+  deremb: ["Que Choisir, résumé du dossier 135 de la Drees, février 2026 (simulation)", "https://www.quechoisir.org/actualite-deremboursements-en-sante-les-foyers-modestes-davantage-penalises-n174602/"],
+  nl: ["Gouvernement des Pays-Bas, franchise obligatoire (en néerlandais)", "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering"],
+  carence: ["Public Sénat, études de la Drees (2015) et de l'Insee sur le délai de carence", "https://www.publicsenat.fr/actualites/sante/arrets-maladie-la-pertinence-du-delai-de-carence-battue-en-breche-par-plusieurs-etudes"],
+  ondam: ["Sénat, avis 747, 2026, qui cite la Cour des comptes", "https://www.senat.fr/rap/a25-747/a25-7476.html"],
+  hop: ["Drees, déficit des hôpitaux publics, juillet 2026 (estimation)", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260728-deficit-des-hopitaux-publics"],
+  ame: ["Sénat, rapport sur la mission Santé, novembre 2026", "https://www.senat.fr/rap/l26-156-328/l26-156-328-syn.pdf"],
+  evin: ["Rapport Evin-Stefanini sur l'aide médicale d'État, décembre 2023", "https://www.vie-publique.fr/files/rapport/pdf/292122.pdf"],
+  fraude: ["Haut Conseil du financement de la protection sociale, janvier 2026", "https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-01-13%20-%20HCFiPS%20-%20note%20annuelle%20fraude%20sociale/HCFIPS%20-%20Synth%C3%A8se%20Fraude%20sociale%202025%20-%20Version%20finalis%C3%A9e_0.pdf"],
+  vitale: ["Sénat, rapport 789, 2023", "https://www.senat.fr/rap/l22-789/l22-78914.html"],
+  ocde: ["Insee, dépenses de santé dans l'OCDE", "https://www.insee.fr/fr/statistiques/2387502"],
+  melS: ["L'Avenir en commun, édition 2026, Sécurité sociale", "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1/"],
+  melB: ["Orientations budgétaires de LFI, octobre 2026", "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"],
+  phS: ["edouardphilippe.fr, santé, novembre 2026", "https://www.edouardphilippe.fr/programme/sante"],
+  phT: ["edouardphilippe.fr, travail, décembre 2026", "https://www.edouardphilippe.fr/programme/travail"],
+  pcfS: ["PCF, cahier Sécurité sociale, décembre 2025", "https://assets.nationbuilder.com/pcf/pages/36196/attachments/original/1766073347/document_-_cahier_se%CC%81cu_v2.pdf"],
+  lisS: ["Nouvelle Énergie, livret Santé, mai 2026", "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/05/Livret-Sante-Nouvelle-Energie.pdf"],
+  lisC: ["unenouvelleenergie.fr, Sécurité sociale, octobre 2026", "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-supprimer-la-securite-sociale/"],
+  lisN: ["Nouvelle Énergie, Le livre noir, avril 2026", "https://www.unenouvelleenergie.fr/api/media/file/Nouvelle_energie_Livre_noir_pages_20_24_inversees.pdf"],
+  attS: ["attalpresident.fr, octobre 2026", "https://attalpresident.fr/actualites/gabriel-attal-debat-avec-les-francais-a-blois-et-a-bourges"],
+  attPr: ["Programme de Gabriel Attal, décembre 2026", "https://doc.attal.app/programme.pdf"],
+  ameli: ["Assurance maladie, tarif d'une consultation de généraliste", "https://www.ameli.fr/assure/remboursements/rembourse/consultations/metropole"],
+  autoE: ["Yahoo Actualités, l'auto-déclaration des arrêts maladie au Royaume-Uni et au Portugal, mai 2024", "https://fr.news.yahoo.com/arret-travail-autodeclares-comment-ca-marche-autres-pays-073827931.html"],
+  cochrane: ["Cochrane, synthèse des études sur l'auto-déclaration (en anglais)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6514432/"],
+  ssp: ["Gouvernement britannique, indemnité maladie (en anglais)", "https://www.gov.uk/statutory-sick-pay/what-youll-get"],
+  bfmA: ["BFMTV, les arrêts auto-déclarés à l'étranger, novembre 2026", "https://www.bfmtv.com/economie/economie-social/decider-soi-meme-d-etre-en-arret-maladie-la-proposition-de-melenchon-fait-hurler-ses-opposants-pourtant-au-royaume-uni-c-est-possible-depuis-44-ans-grace-a-margaret-thatcher_AV-202611150054.html"],
+  finfoA: ["Franceinfo, les arrêts maladie auto-déclarés, novembre 2026", "https://www.franceinfo.fr/sante/maladie/on-fait-le-point-sur-la-proposition-de-jean-luc-melenchon-d-autodeclarer-les-arrets-maladie-de-courte-duree_8279177.html"],
+  accLfi: ["Accord de coalition entre La France insoumise et Les Écologistes, décembre 2026", "https://melenchon2027.fr/programme/les-accords-de-coalition/"],
+  ralT: ["Franceinfo, l'accord entre Les Écologistes et La France insoumise, décembre 2026", "https://www.franceinfo.fr/elections/sur-l-otan-sur-l-ukraine-et-sur-l-europe-je-souscris-a-chaque-mot-de-l-accord-avec-lfi-pour-la-presidentielle-affirme-marine-tondelier_8310681.html"],
+  ralB: ["France 24 et AFP, ralliement de Karim Bouamrane, décembre 2026", "https://www.france24.com/fr/info-en-continu/20261203-bouamrane-se-retire-de-la-pr%C3%A9sidentielle-et-soutient-glucksmann"],
+  retR: ["Orange Actu, retrait de François Ruffin, novembre 2026", "https://actu.orange.fr/politique/presidentielle-2027-francois-ruffin-annonce-le-retrait-de-sa-candidature-l-express-via-6medias-CNT000002tWgKp.html"],
+  ecoP: ["Programme des Écologistes, juillet 2026", "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"],
+  attP: ["attalpresident.fr, entretien au Parisien, juillet 2026", "https://attalpresident.fr/actualites/dans-le-parisien-gabriel-attal-vise-le-zero-deficit-en-2037"],
+  dlfS: ["Debout la France, projet Santé (page de 2024)", "https://www.debout-la-france.fr/projet/sante/"],
+  dlfT: ["Debout la France, territoires, février 2026", "https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/"],
+  zemS: ["Reconquête, tract santé, juin 2025", "https://assets.ericzemmour.fr/ressources/tracts/sante.pdf"],
+  zemA: ["Reconquête, tract « L'avenir est à nous », octobre 2026", "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"],
+  rn24: ["Programme du RN, législatives 2024", "https://rassemblementnational.fr/documents/202406-programme.pdf"],
+  rn27: ["Contre-budget 2027 du groupe RN, octobre 2026", "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"],
+  vilS: ["La France humaniste, protection sociale, décembre 2025", "https://lafrancehumaniste.fr/articles/protection-sociale.html"],
+  retE: ["Public Sénat, plan d'économies de Bruno Retailleau, octobre 2026", "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"],
+  berS: ["nousfrance.fr, août 2026", "https://www.nousfrance.fr/2026/08/presidentielle-2027-xavier-bertrand-un-non-candidat-en-campagne-lopinion/"],
+  berC: ["nousfrance.fr, octobre 2025", "https://www.nousfrance.fr/2025/10/que-letat-arrete-de-nous-faire-les-poches-a-saint-quentin-xavier-bertrand-sechauffe-pour-la-presidentielle-le-point/"],
+  eco: ["programmes-2027.fr, économie et pouvoir d'achat, décembre 2026", P+"themes/economie/"],
+  rte: ["RTE, Futurs énergétiques 2050, résumé exécutif", "https://vie-publique.fr/files/rapports/fichiers_joints/282232-resume-executif.pdf"],
+  epr: ["EDF, devis des six réacteurs EPR2, décembre 2025", "https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/edf-presente-son-devis-previsionnel-du-programme-epr2-a-hauteur-de-728-mdeu"],
+  enr: ["L'Écho du solaire, note de la Cour des comptes du 16 novembre 2026", "https://www.lechodusolaire.fr/le-soutien-aux-renouvelables-electriques-pourrait-couter-de-6-a-14-milliards-deuros-par-an-a-letat-dici-2035/"],
+  melE: ["L'Avenir en commun, édition 2026, écologie", "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/"],
+  melO: ["L'Avenir en commun, édition 2026, mers et océans", "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre5/"],
+  gluE: ["Livret écologie de Raphaël Glucksmann, novembre 2026", "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"],
+  auto: ["LesVoitures.fr, les programmes automobiles des candidats, décembre 2026", "https://lesvoitures.fr/presidentielle-2027-automobile/"],
+  lea26: ["Gouvernement, location sociale de voitures électriques, juillet 2026", "https://www.info.gouv.fr/actualite/leasing-social-le-guichet-ouvre-le-16-juillet-2026"],
+  lea25: ["Ministère de la Transition écologique, bilan 2025 de la location sociale", "https://www.ecologie.gouv.fr/presse/50-000-vehicules-attribues-deuxieme-edition-du-leasing-social-plebiscitee-symbole-dune"],
+  airp: ["Airparif, conséquences de la suppression de la ZFE", "https://www.airparif.fr/sites/default/files/document_publication/CP%20%20Cons%C3%A9quences%20de%20la%20suppresion%20de%20la%20ZFE.pdf"],
+  spf: ["Santé publique France, pollution de l'air et mortalité, 2021", "https://www.santepubliquefrance.fr/presse/2021/pollution-de-l-air-ambiant-nouvelles-estimations-de-son-impact-sur-la-sante-des-francais"],
+  lisZ: ["Nouvelle Énergie, position sur les ZFE", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-zones-a-faibles-emissions-zfe/"],
+  dlfV: ["Debout la France, projet automobilistes", "https://www.debout-la-france.fr/projet/transport-automobilistes/"],
+  pcfV: ["PCF, cahier Mobilité, décembre 2025", "https://assets.nationbuilder.com/pcf/pages/36198/attachments/original/1766073432/document_-_cahier_mobilite_ppp.pdf"],
+  vilE: ["La France humaniste, projet économique", "https://lafrancehumaniste.fr/programme/economie.html"],
+  vilA: ["La France humaniste, souveraineté agricole, février 2026", "https://lafrancehumaniste.fr/articles/souverainete-agricole-et-alimentaire.html"],
+  inserm: ["Inserm, pesticides et santé, expertise collective 2021", "https://presse.inserm.fr/en/inserm-publishes-its-latest-collective-expert-review-on-the-health-effects-of-pesticides/60325/"],
+  efsa: ["Autorité européenne de sécurité des aliments, acétamipride, 2024", "https://efsa.europa.eu/en/efsajournal/pub/8759"],
+  sdes: ["Service statistique du ministère de l'Écologie, oiseaux communs", "https://www.statistiques.developpement-durable.gouv.fr/etat-de-la-population-des-oiseaux-communs-en-france-en-2024"],
+  acet: ["Kohen Avocats, la loi sur l'acétamipride et les programmes, 2026", "https://kohenavocats.com/loi-duplomb-acetamipride-glyphosate-presidentielle-2027-candidats-constitution-droit-europeen/"],
+  acetF: ["Franceinfo, les candidats face à l'acétamipride, 2026", "https://www.franceinfo.fr/environnement/loi-duplomb/autoriser-ou-interdire-l-acetamipride-on-a-demande-aux-principaux-candidats-a-la-presidentielle-leur-avis-sur-son-utilisation_8170565.html"],
+  phyto: ["Reporterre, histoire des plans Écophyto", "https://reporterre.net/Pesticides-l-interminable-fiasco-des-plans-Ecophyto"],
+  lrA: ["Les Républicains, livret Agriculture, mars 2026", "https://republicains.fr/wp-content/uploads/2026/03/LR_Agriculture.pdf"],
+  lisA: ["Nouvelle Énergie, carnet Agriculture, juin 2026", "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/AGRICULTURE.pdf"],
+  acad: ["Académie d'agriculture, avis sur les réserves d'eau, 2024", "https://www.academie-agriculture.fr/system/files_force/publications/avis-recommandations/2024/20240221avisacademiquereservessubstitution.pdf"],
+  fuites: ["Office français de la biodiversité, réseaux d'eau, données 2024", "https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-07/cp_sispea_2024_0.pdf"],
+  attE: ["Site de Gabriel Attal, retenues d'eau", "https://attalpresident.fr/programme/mesures/retenues-d-eau-agricoles"],
+  porc: ["FranceAgriMer, bien-être des porcs et des poulets, 2023", "https://www.franceagrimer.fr/content/download/71433/document/ETU-VIA%202023%20bien-etre%20porc-poulet.pdf"],
+  abat: ["Réussir, bilan de la vidéo en abattoir, 2022", "https://www.reussir.fr/controle-par-video-en-abattoir-un-bilan-positif-de-lexperimentation"],
+  dlfE: ["Debout la France, projet environnement", "https://www.debout-la-france.fr/projet/environnement-energie/"],
+  chalut: ["Ifremer, note sur la pêche dans les aires marines protégées, 2025", "https://archimer.ifremer.fr/doc/00948/105947/118904.pdf"],
+  amp: ["Franceinfo, le chalutage dans les aires marines protégées, 2025", "https://www.franceinfo.fr/environnement/biodiversite/protection-des-oceans/unoc-conference-sur-l-ocean/six-questions-pour-comprendre-la-limitation-du-chalutage-de-fond-dans-les-aires-marines-protegees-au-c-ur-du-sommet-de-l-ocean-a-nice_7305261.html"],
+  poisson: ["Reporterre, bilan 2026 de l'Ifremer sur les poissons", "https://reporterre.net/Peche-durable-la-France-marque-le-pas"],
+  reserve: ["Conservation Evidence, effet des réserves marines sans pêche", "https://www.conservationevidence.com/individual-study/8306"],
+  rnE: ["Programme du RN, élections européennes 2024", "https://rassemblementnational.fr/documents/202411-programme-europeennes.pdf"],
+  zemE: ["Programme de Reconquête, élections européennes 2024", "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf"],
+  foret: ["Bofip, droits de succession sur les forêts", "https://bofip.impots.gouv.fr/doctrine/pgp/2237-PGP"],
+  shift: ["The Shift Project, décarboner la santé", "https://theshiftproject.org/app/uploads/2025/01/180423-presentationDecarbonerlasante-THESHIFTPROJECT_compressed.pdf"],
+  sp295: ["Service-public.fr, nationalité d'un enfant né en France de parents étrangers", "https://www.service-public.gouv.fr/particuliers/vosdroits/F34708/0_0?lang=fr"],
+  senM: ["Sénat, rapport sur le droit du sol à Mayotte, mars 2025", "https://senat.fr/rap/l24-466/l24-4661.pdf"],
+  natu: ["Ministère de l'Intérieur, accès à la nationalité en 2025", "https://www.immigration.interieur.gouv.fr/chiffres-de-limmigration-en-france/lacces-a-nationalite-francaise-pour-lannee-2025-moins-dacquisitions-de-nationalite-francaise-par"],
+  zemDS: ["Institut Montaigne, supprimer le droit du sol, campagne de 2022", "https://www.institutmontaigne.org/presidentielle-2022/eric-zemmour/supprimer-le-droit-du-sol-3/"],
+  caf: ["Caf, barème des allocations familiales au 1er avril 2026", "https://www.caf.fr/professionnels/offres-et-services/accompagnement-des-allocataires/bareme-allocations-familiales"],
+  cc90: ["Conseil constitutionnel, décision du 22 janvier 1990", "https://www.conseil-constitutionnel.fr/decision/1990/89269DC.htm"],
+  rip24: ["Vie publique, refus du référendum sur les aides aux étrangers, avril 2024", "https://www.vie-publique.fr/en-bref/293835-conseil-constitutionnel-rejet-du-rip-prestations-sociales-etrangers"],
+  retaCC: ["Public Sénat, réaction au refus du référendum, avril 2024", "https://www.publicsenat.fr/actualites/politique/rip-sur-limmigration-pour-bruno-retailleau-le-conseil-constitutionnel-outrepasse-son-role"],
+  rodw: ["Assemblée nationale, rapport sur l'immigration irrégulière, septembre 2026", "https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B3178.html"],
+  esade: ["EsadeEcPol, effets de la régularisation espagnole de 2005, 2026", "https://www.esade.edu/ecpol/en/spains-new-regularisation-of-immigrants-what-the-evidence-tells-us/"],
+  regu25: ["Euronews, titres de séjour et régularisations en 2025, chiffres du ministère", "https://fr.euronews.com/2026/01/27/immigration-en-france-titres-de-sejour-en-hausse-et-regularisations-en-baisse-en-2025"],
+  cjue: ["Cour de justice de l'UE, arrêt Achughbabian, 2011 (résumé)", "https://asylumlawdatabase.eu/summaries/case/2765"],
+  geneve: ["Club des juristes, conditions de la demande d'asile", "https://www.leclubdesjuristes.com/international/demande-dasile-pour-julien-assange-quels-enjeux-1044/"],
+  asTrav: ["Justice.fr, accès au travail du demandeur d'asile", "https://www.justice.fr/fiche/acces-travail-demandeur-asile"],
+  morts: ["Euronews, morts sur les routes migratoires en 2025, chiffres de l'OIM", "https://fr.euronews.com/2026/04/22/pres-de-8-000-personnes-sont-mortes-ou-ont-disparu-sur-les-routes-migratoires-en-2025-selo"],
+  dares: ["Dares, les métiers des immigrés, 2021", "https://dares.travail-emploi.gouv.fr/sites/default/files/64017dcc9891b3111610af49187ef5e0/Dares-Analyses_Les%20m%C3%A9tiers%20des%20immigr%C3%A9s.pdf"],
+  ce78: ["Conseil d'État, décision GISTI du 8 décembre 1978", "https://www.conseil-etat.fr/decisions-de-justice/jurisprudence/les-grandes-decisions-depuis-1873/conseil-d-etat-8-decembre-1978-g.i.s.t.i.-c.f.d.t.-et-c.g.t"],
+  t25: ["Ministère de l'Intérieur, les titres de séjour en 2025", "https://www.immigration.interieur.gouv.fr/documentation/etudes-et-statistiques/titres-de-sejour-en-2025-protections-subsidiaires-ont-plus-que-double.html"],
+  ined: ["Ined, le regroupement familial, 5 % des titres de séjour, 2026", "https://www.ined.fr/fr/presse/regroupement-familial-en-recul-50-ans-apres-sa-creation-il-ne-represente-plus-que-5-titres"],
+  insee26: ["Insee, immigration, intégration et discriminations, octobre 2026", "https://www.insee.fr/fr/statistiques/8996938"],
+  cepii25: ["CEPII, analyse économique du lien entre immigration et délinquance, décembre 2025", "https://www.cepii.fr/BLOG/bi/post.asp?IDcommunique=1148"],
+  cepii23: ["CEPII, immigration et délinquance : réalités et perceptions, 2023", "https://www.cepii.fr/blog/bi/post.asp?IDcommunique=982"],
+  caeImm: ["Conseil d'analyse économique, immigration et finances publiques", "https://cae-eco.fr/static/pdf/cae-focus072.pdf"],
+  cadu: ["Caducée, médecins à diplôme étranger, chiffres de la Drees et de l'Ordre, 2025", "https://www.caducee.net/actualite-medicale/16679/de-7-a-11-la-progression-continue-des-medecins-formes-hors-de-france.html"],
+  credoc: ["CRÉDOC pour Terra Nova, les Français et l'immigration, mai 2025", "https://www.credoc.fr/download/pdf/Sou/Sou2025-5024.pdf"],
+  cc25: ["Conseil constitutionnel, décision du 7 août 2025 sur l'acétamipride", "https://www.conseil-constitutionnel.fr/decision/2025/2025891DC.htm"],
+  preamb: ["Préambule de la Constitution de 1946, droit d'asile (alinéa 4)", "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/preambule-de-la-constitution-du-27-octobre-1946"],
+  ue288: ["Traité sur le fonctionnement de l'UE, article 288 : un règlement s'impose aux États", "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016E288"],
+  insee23: ["Insee Première n° 2063, niveau de vie et pauvreté en 2023, juillet 2025", "https://www.insee.fr/fr/statistiques/8600989"],
+  inseeEV: ["Insee Première n° 2005, espérance de vie selon le milieu social, juillet 2024", "https://www.insee.fr/fr/statistiques/8220688"],
+  inseeSen: ["Insee, la situation des seniors sur le marché du travail en 2023", "https://www.insee.fr/fr/statistiques/7767123"],
+  inseeCT: ["Insee, conditions de travail en 2019 (enquête Dares, Drees, DGAFP)", "https://www.insee.fr/fr/statistiques/7456903"],
+  inseePat: ["Insee, les hauts patrimoines, 2024", "https://www.insee.fr/fr/statistiques/8272285"],
+  inseeSmic: ["Insee, le salaire minimum de croissance, 2025", "https://www.insee.fr/fr/statistiques/8376870"],
+  inseeVoit: ["Insee Première, les trajets domicile-travail en voiture, 2021", "https://www.insee.fr/fr/statistiques/5013868"],
+  inseeElev: ["Insee, la répartition des élevages sur le territoire, 2024", "https://www.insee.fr/fr/statistiques/7728857"],
+  ocde08: ["OCDE, les retraites et la crise, 2009", "https://oecd-ilibrary.org/fr/les-retraites-et-la-crise_5km4knzzkgkk.pdf"],
+  ocdeSucc: ["OCDE, l'impôt sur les successions dans les pays de l'OCDE, 2021", "https://www.oecd.org/fr/publications/impot-sur-les-successions-dans-les-pays-de-l-ocde_33d40568-fr.html"],
+  dreesSup: ["Drees, les adhérents à la retraite supplémentaire, 2025", "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2030%20-%20Les%20adh%C3%A9rents%20et%20le%20montant%20des%20cotisations%20de%20retraite%20suppl%C3%A9mentaire.pdf"],
+  dreesMV: ["Drees, le non-recours au minimum vieillesse des personnes seules, mai 2022", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/le-non-recours-au-minimum-vieillesse-des"],
+  dreesNV: ["Drees, le niveau de vie au départ à la retraite, mars 2026", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260326-niveau-de-vie-des-retraites"],
+  dreesRSA: ["Drees, le non-recours au RSA fin 2021, mai 2026", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"],
+  dreesMG: ["Drees, les généralistes qui refusent de nouveaux patients, mai 2023", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/les-deux-tiers-des-generalistes-declarent-0"],
+  dreesMG2: ["Drees, Études et résultats n° 1301, mai 2024", "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2024-05/ER1301.pdf"],
+  dreesRAC: ["Drees, comparaison internationale du reste à charge, 2025", "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-10/CNS%20-%20Fiche%2028%20-%20Comparaisons%20internationales%20du%20reste%20%C3%A0%20charge%20des%20m%C3%A9nages.pdf"],
+  dreesCompl: ["Drees, complémentaire santé des bénéficiaires de minima sociaux", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/fin-2018-un-beneficiaire-de-minima-sociaux"],
+  dreesIJ: ["Drees et Assurance maladie, Études et résultats n° 1321 sur les arrêts maladie, décembre 2024", "https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-12/ER1321.pdf"],
+  dreesES: ["Drees, les établissements de santé en 2024, édition 2026", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/panoramas-de-la-drees/260520-Etablissements-de-sant%C3%A9-en-2024"],
+  dreesUrg: ["Drees, la durée de passage aux urgences en 2023, mars 2025", "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/250319_ER_urgences-la-moitie-des-patients-y-restent-plus-de-trois-heures-en-2023"],
+  lcpAme: ["LCP, résumé du rapport sur l'aide médicale d'État, décembre 2023", "https://lcp.fr/actualites/aide-medicale-d-etat-un-dispositif-utile-et-globalement-maitrise-qui-merite-d-etre"],
+  dustmann: ["Dustmann et coauteurs, le salaire minimum allemand, Quarterly Journal of Economics, 2022 (en anglais)", "https://discovery-pp.ucl.ac.uk/10136135/1/Dustmann%20et%20al%202021.pdf"],
+  hcc26: ["Banque des Territoires, rapport 2026 du Haut Conseil pour le climat", "https://www.banquedesterritoires.fr/haut-conseil-pour-le-climat-il-est-urgent-de-prioriser-les-actions-dadaptation-et-de-changer"],
+  ccEpr: ["Vie publique, rapport de la Cour des comptes sur la filière EPR, janvier 2025", "https://www.vie-publique.fr/en-bref/296850-nucleaire-la-filiere-epr-face-des-risques-persistants"],
+  ademeVE: ["Ademe, avis sur les voitures électriques, octobre 2022", "https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/actualites/14983/14983-avis-ademe-voitures-electriques-et-bornes-recharges-octobre-2022.pdf"],
+  inrae: ["INRAE, réduire les pesticides sans perdre en productivité, 2017 (en anglais)", "https://www.inrae.fr/en/news/reducing-pesticide-use-agriculture-without-lowering-productivity"],
+  sdesEau: ["Service statistique du ministère de l'Écologie, l'eau en France, bilan 2024", "https://www.statistiques.developpement-durable.gouv.fr/leau-en-france-ressource-et-utilisation-extrait-du-bilan-environnemental-2024"],
+  ch25: ["programmes-2027.fr, chiffres 2025 du ministère de l'Intérieur", P+"themes/immigration/"],
+  emploi: ["programmes-2027.fr, emploi et travail, décembre 2026", P+"themes/emploi/"]
+};
+const CANDIDATS = {
+  arthaud:"Nathalie Arthaud (LO)", attal:"Gabriel Attal (Renaissance)", bertrand:"Xavier Bertrand (Nous France, pas encore officiellement candidat)",
+  "dupont-aignan":"Nicolas Dupont-Aignan (DLF)", glucksmann:"Raphaël Glucksmann (Place publique)", "le-pen":"Marine Le Pen (RN)",
+  lisnard:"David Lisnard (Nouvelle Énergie)", melenchon:"Jean-Luc Mélenchon (LFI)", philippe:"Édouard Philippe (Horizons)",
+  retailleau:"Bruno Retailleau (LR)", roussel:"Fabien Roussel (PCF)",
+  villepin:"Dominique de Villepin (La France humaniste)", zemmour:"Éric Zemmour (Reconquête)"
+};
+/* Fiches par candidat : "nom/r" = retraites, "nom/f" = fiscalité, "nom/s" = santé, "nom/e" = écologie, "nom/n" = énergie, "nom/a" = agriculture, "nom/m" = immigration. */
+for (const c in CANDIDATS) {
+  const nom = CANDIDATS[c].split(" (")[0];
+  SRC[c+"/r"] = [`programmes-2027.fr, ${nom}, retraites`, P+"candidats/"+c+(c==="zemmour"?"/":"/retraites/")];
+  SRC[c+"/f"] = [`programmes-2027.fr, ${nom}, fiscalité`, P+"candidats/"+c+"/fiscalite/"];
+  SRC[c+"/s"] = [`programmes-2027.fr, ${nom}, santé`, P+"candidats/"+c+"/sante/"];
+  for (const [k,t,u] of [["m","immigration","immigration"],["e","écologie","ecologie"],["n","énergie","energie"],["a","agriculture","agriculture"]]) SRC[c+"/"+k] = [`programmes-2027.fr, ${nom}, ${t}`, P+"candidats/"+c+"/"+u+"/"];
+}
+
+/* ---------- QUESTIONS ----------
+   loi : [texte, sources] = encadré rouge vif avec panneau : contraire à la Constitution, au droit européen ou à une convention, selon une décision de justice ou un texte qui s'impose.
+   terrain : [[texte, sources], ...] au niveau de la question = faits d'études indépendantes, montrés avant la confirmation.
+   avis : [niveau, texte, sources]
+     "grave"  = encadré rouge : à grande échelle, des gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté.
+                Un coût pour l'État ou un écart de richesse seul ne suffit pas. Règle identique pour toutes les options.
+     "neutre" = affiché sans mise en relief.
+   perd / gagne / si : [texte, sources]. Sources séparées par des espaces.
+   pour : [candidat, précision, source, poids]. Poids 1 par défaut, .5 si la proposition ne rejoint l'option qu'en partie.
+   contre : {candidat: source} pour ceux qui rejettent explicitement l'option. */
+/* Candidats retirés qui appellent explicitement à voter pour un candidat du quiz. Leurs idées vont dans rallie:[[nom, "précision", "source"]] de chaque réponse. */
+const RALLIES = {
+  tondelier:{nom:"Marine Tondelier (Les Écologistes)", vers:"melenchon", date:"13 décembre 2026", src:"ralT accLfi"},
+  bouamrane:{nom:"Karim Bouamrane (PS)", vers:"glucksmann", date:"3 décembre 2026", src:"ralB"}
+};
+SRC["tondelier/m"] = ["programmes-2027.fr, Marine Tondelier, immigration", P+"candidats/tondelier/immigration/"];
+for (const t of ["retraites","fiscalite"]) SRC["tondelier/"+t[0]] = ["programmes-2027.fr, Marine Tondelier, "+(t==="retraites"?t:"fiscalité"), P+"candidats/tondelier/"+t+"/"];
+const THEMES = {r:"Retraites", i:"Impôts et inégalités", s:"Santé", e:"Écologie", m:"Immigration et nationalité"};
+const Q = [
+{id:"gel", th:"r", court:"Année blanche", forme:"Dilemme", titre:"Faut-il geler les pensions pendant un an ?",
+ scene:"Les prix ont augmenté de 1,1 %. Pour réduire le déficit, on propose de ne pas augmenter les retraites cette année.",
+ terrain:[["En 2023, la pauvreté touche 15,4 % de la population, un record depuis 1996. Elle progresse surtout chez les familles monoparentales et les enfants ; les retraités sont moins touchés.","insee23"],
+  ["Les retraites coûtent 422 milliards d'euros en 2025, soit 14,1 % de la richesse produite par le pays.","cor"]],
+ options:[
+  {t:"Geler toutes les pensions",
+   avis:["grave","17 millions de retraités perdent du pouvoir d'achat, y compris ceux qui vivent déjà sous le seuil de pauvreté.","dreesR cor"],
+   perd:["Avec 1 500 € de pension, près de 200 € en moins sur l'année. Sans rattrapage, la perte continue ensuite.","calc"],
+   gagne:["Le budget public : 3,7 milliards d'économies. Une somme qu'on peut aussi chercher ailleurs.","ofce calc"],
+   pour:[]},
+  {t:"Geler seulement les pensions au-dessus de 2 000 € environ",
+   avis:["neutre","Les petites pensions sont protégées, mais une veuve locataire à 2 100 € est touchée, pas un retraité à 1 500 € dont le conjoint est aisé.","calc"],
+   perd:["Avec 2 500 € de pension, environ 27 € en moins par mois.","calc"],
+   gagne:["Les retraités modestes, et le budget public, mais moins qu'avec un gel total.","calc"],
+   pour:[["lisnard","ne plus indexer à partir d'au moins 2 000 €, pour financer la capitalisation","lisCap"],["attal","« année blanche » en 2028, avec la promesse de protéger les petites retraites, sans seuil","attP attPr",.5]]},
+  {t:"Augmenter toutes les pensions comme les prix",
+   avis:["neutre","Il faut trouver 3,7 milliards ailleurs : le choix de qui paie devient décisif.","ofce"],
+   perd:["Ceux à qui on demandera cet argent.","calc"],
+   gagne:["Tous les retraités. En euros, surtout les plus aisés : 44 € par mois pour 4 000 €, 11 € pour 1 000 €.","calc"],
+   pour:[["le-pen","indexation garantie pendant cinq ans","mlp"],["arthaud","indexation sur les prix, refus du gel"],["dupont-aignan","indexation sur les prix, refus du gel"],["bertrand","refus de la désindexation"],["melenchon","indexation sur les salaires (texte de 2025)"],["roussel","indexation sur les salaires et les prix (texte de 2025)"]]}],
+ alertes:[["Gabriel Attal : il promet de protéger les petites retraites, mais ne dit pas jusqu'à quel montant. Impossible de savoir qui serait protégé. Les autres prestations sociales seraient gelées aussi.","attP attPr"]]},
+
+{id:"age", th:"r", court:"Âge de départ", forme:"Mise en situation", titre:"Quand Michel pourra-t-il partir ?",
+ scene:"Michel, 61 ans, est carreleur depuis 40 ans. Ses genoux sont usés et son entreprise vient de fermer. Quelle règle pour lui, et pour tous ?",
+ terrain:[["À 35 ans, un homme cadre peut espérer vivre 5,3 ans de plus qu'un ouvrier. Entre 65 et 75 ans, 20 % des ouvriers meurent, contre 12 % des cadres.","inseeEV"],
+  ["Entre 55 et 61 ans, 21 % des personnes ne sont ni en emploi ni à la retraite, souvent pour des raisons de santé ou de handicap. À 61 ans, c'est 24 %.","inseeSen"]],
+ options:[
+  {t:"60 ans avec 40 ans de cotisation",
+   avis:["neutre","Un coût massif : fixer l'âge à 63 ans au lieu de 64 coûterait déjà 13 milliards par an en 2035. À 60 ans, ce serait nettement plus.","cour"],
+   perd:["Ceux qui financent. Si ce sont tous les salariés, des millions de personnes paient.","calc"],
+   gagne:["Michel part tout de suite. Les plus pauvres aussi : leur espérance de vie est de 72 ans chez les hommes, contre 85 ans chez les plus riches.","insee"],
+   rallie:[["tondelier","objectif pour carrières précoces et métiers pénibles","tondelier/r"]],
+   pour:[["melenchon","60 ans avec 40 annuités"],["roussel","60 ans à taux plein"],["le-pen","seulement pour une entrée avant 20 ans",,.5]]},
+  {t:"62 ans",
+   avis:["neutre","Plus de 13 milliards par an à trouver en 2035.","cour"],
+   perd:["Ceux qui financent. Michel doit encore tenir un an.","calc"],
+   gagne:["Les ouvriers, les femmes et les personnes en mauvaise santé : moins de temps sans emploi ni retraite.","cour2"],
+   rallie:[["tondelier","retour immédiat à 62 ans","tondelier/r"]],
+   pour:[["glucksmann","retour à 62 ans, modulé selon le métier"],["le-pen","62 ans et 42 annuités au maximum","mlp"],["melenchon","première étape avant 60 ans","carriva",.5]]},
+  {t:"Vers 65 ans",
+   avis:["grave","Des millions d'actifs travaillent plus longtemps. Les plus modestes y perdent le plus : chez les hommes, ils vivent 13 ans de moins que les plus riches.","insee"],
+   perd:["Michel attend 4 ans. En 2010, un quart des personnes retardées ont touché le chômage au lieu de leur retraite.","ipp"],
+   gagne:["Le budget public : jusqu'à 17,7 milliards par an en 2035.","cour"],
+   pour:[["philippe","65 ans et 45 ans de cotisation"],["lisnard","norme de 65 ans","lisAge"],["retailleau","taux plein à 65 ans, départ possible dès 63 ans avec 7 % en moins par an","lcp"],["bertrand","recul lié à l'espérance de vie, sans âge fixé"],["zemmour","recul de l'âge, sans précision"]],
+   contre:{arthaud:"arthaud/r"}},
+  {t:"Pas d'âge légal, seulement une durée de cotisation",
+   avis:["neutre","Tout dépend de la durée exigée. Les carrières interrompues, plus fréquentes chez les femmes, risquent d'être pénalisées.","calc"],
+   perd:["Avec 43 ans exigés : 67 ans pour qui commence à 24 ans.","calc"],
+   gagne:["61 ans pour qui commence à 18 ans sans interruption. Michel partirait à 64 ans.","calc"],
+   pour:[["attal","durée fixée par les partenaires sociaux"],["villepin","durée et pénibilité"]]}],
+ alertes:[
+  ["Marine Le Pen : contradiction sur la pénalité par trimestre manquant. 2,5 % selon son site, 5 % selon Public Sénat.","mlp ps"],
+  ["Jean-Luc Mélenchon : aucun coût publié pour l'étape à 60 ans.","carriva"],
+  ["Fabien Roussel : environ 100 milliards par an annoncés pour ses mesures retraites, sans recettes détaillées sur la fiche consultée.","roussel/r"],
+  ["Gabriel Attal : aucune durée chiffrée. On ne peut pas savoir qui partirait plus tard.","attal/r"],
+  ["Raphaël Glucksmann et Édouard Philippe : aucun chiffrage trouvé pour leur réforme.","glucksmann/r philippe/r"]]},
+
+{id:"capi", th:"r", court:"Capitalisation", forme:"Cas concret", titre:"Faut-il épargner pour sa propre retraite ?",
+ scene:"Aujourd'hui, tes cotisations paient les retraites du moment. Autre idée : en placer une partie pour toi. Sarah, 25 ans, est au Smic. Denis, 50 ans, gagne 4 500 €.",
+ terrain:[["En 2008, les fonds de pension de l'OCDE ont perdu 23 % en moyenne, inflation déduite, en comptant davantage les plus gros pays. Fin 2009, ils restaient 9 % sous leur niveau de fin 2007.","ocde08"],
+  ["Fin 2023, 17,3 millions de personnes épargnaient déjà pour une retraite supplémentaire. 74 % d'entre elles avaient 40 ans ou plus.","dreesSup"]],
+ options:[
+  {t:"Oui, une part obligatoire pour tous",
+   eco:["Tout dépend de l'endroit où l'argent est placé. La même épargne peut financer le pétrole ou la transition écologique.","calc"],
+   avis:["grave","Des millions d'actifs paient deux fois : les retraites actuelles et leur propre épargne. Besoin estimé : 37 milliards par an.","finfo"],
+   perd:["Denis, qui a peu de temps pour épargner. Sarah, dont chaque euro compte déjà.","calc"],
+   gagne:["Les hauts salaires, qui épargnent plus. Sur quarante ans, le placement peut rapporter davantage, sans garantie.","calc finfo"],
+   pour:[["le-pen","obligatoire, d'abord jusqu'à 52 ans","ps"],["lisnard","obligatoire","lisCap"],["bertrand","étage obligatoire"],["philippe","collective et généralisée, « obligatoire » n'est pas écrit",,.5],["retailleau","25 à 30 % de la retraite des jeunes, caractère obligatoire non précisé","lcp",.5]]},
+  {t:"Oui, mais seulement pour ceux qui le veulent",
+   eco:["Tout dépend de l'endroit où l'argent est placé. La même épargne peut financer le pétrole ou la transition écologique.","calc"],
+   avis:["neutre","Ceux qui n'ont rien à mettre de côté n'en profitent pas. Un chercheur décrit un système à deux vitesses.","finfo"],
+   perd:["Sarah, et tous ceux qui finissent le mois à zéro.","calc"],
+   gagne:["Denis, surtout si l'épargne réduit ses impôts.","calc"],
+   pour:[["attal","part de capitalisation et 1 000 € à la naissance, caractère obligatoire non précisé",,.5],["villepin","livret public ouvert à la naissance",,.5],["dupont-aignan","capital de 10 000 € à la naissance",,.5],["zemmour","une part de capitalisation, sans précision",,.5]]},
+  {t:"Non, garder uniquement le système actuel",
+   avis:["neutre","Si rien d'autre ne change, le niveau de vie des retraités passerait de 100 % à 90 % de la moyenne du pays d'ici 2070.","cor"],
+   perd:["Les futurs retraités, ou les actifs si on augmente les cotisations.","calc"],
+   gagne:["Tout le monde est à l'abri d'une chute de la Bourse, et les droits restent solidaires.","calc"],
+   rallie:[["tondelier","refus de la capitalisation","tondelier/r"]],
+   pour:[["roussel","refus de la capitalisation"]]}],
+ alertes:[
+  ["Marine Le Pen : changement de position. Capitalisation volontaire en juin 2026, obligatoire en novembre.","le-pen/r mlp"],
+  ["Bruno Retailleau : le rendement annoncé d'au moins 4 % est une hypothèse, pas une garantie.","lcp"],
+  ["Gabriel Attal : 1 000 € par naissance, sans coût trouvé.","attal/r"]]},
+
+{id:"petites", th:"r", court:"Petites pensions", forme:"Dilemme", titre:"Qui aider en priorité ?",
+ scene:"Monique a élevé trois enfants, travaillé à temps partiel, puis divorcé. Gérard a travaillé toute sa vie au Smic. Le budget est limité.",
+ terrain:[["Fin 2016, une personne seule sur deux qui avait droit au minimum vieillesse ne le touchait pas. Les femmes y renonçaient plus souvent (52 %) que les hommes (44 %).","dreesMV"],
+  ["Le départ à la retraite fait baisser le taux de pauvreté de 3 à 5 points, d'autant plus qu'il était élevé avant, par exemple chez les chômeurs.","dreesNV"]],
+ options:[
+  {t:"Gérard : pas de retraite sous le Smic pour une carrière complète",
+   avis:["neutre","Les plus pauvres sont oubliés : sans carrière complète, Monique n'a droit à rien de plus.","calc"],
+   perd:["Monique, et beaucoup de femmes aux carrières interrompues.","calc"],
+   gagne:["Gérard : une vie de travail garantit une pension digne.","calc"],
+   pour:[["melenchon","au moins le Smic pour une carrière complète","melS"],["roussel","aucune pension sous le Smic (texte de 2025)"]]},
+  {t:"Monique : relever le minimum vieillesse au seuil de pauvreté",
+   avis:["neutre","L'aide va d'abord aux plus pauvres. 25 % des retraitées divorcées vivant seules sont sous le seuil de pauvreté.","cor"],
+   perd:["Les contribuables. Gérard toucherait à peine plus que Monique.","calc"],
+   gagne:["Monique : le minimum actuel n'atteignait que 74 % du seuil de pauvreté en 2023.","cor"],
+   rallie:[["tondelier","minimums portés progressivement au seuil de pauvreté","tondelier/r"]],
+   pour:[["melenchon","minimum vieillesse au seuil de pauvreté","melS"]]},
+  {t:"Aucun des deux : à chacun selon ce qu'il a cotisé",
+   avis:["grave","Les inégalités de salaire durent jusqu'à la mort. La pension personnelle des femmes est inférieure de 35 % à celle des hommes.","cor"],
+   perd:["Monique, Gérard et des millions de petites retraites.","calc"],
+   gagne:["Les bonnes carrières complètes, et le budget public.","calc"],
+   pour:[]}],
+ alertes:[["David Lisnard propose un minimum vieillesse de 1 000 € par mois, moins que le maximum actuel (1 043,59 €). Il s'ajouterait à un socle versé à tous : le total reste à préciser.","lisProg aspa"]]},
+
+{id:"usure", th:"r", court:"Métiers usants", forme:"Cas concret", titre:"Qui doit pouvoir partir plus tôt ?",
+ scene:"Claire est aide-soignante depuis ses 24 ans et porte des patients tous les jours. Laurent est employé de bureau depuis ses 18 ans. Un seul peut partir avant les autres.",
+ terrain:[["En 2019, 64 % des ouvriers subissent au moins trois contraintes physiques au travail, contre 7 % des cadres. À l'hôpital public, c'est 55 % des salariés.","inseeCT"],
+  ["À 35 ans, l'espérance de vie des hommes diplômés du supérieur dépasse de 8 ans celle des hommes sans diplôme.","inseeEV"]],
+ options:[
+  {t:"Claire, à cause de la pénibilité",
+   eco:["Les produits chimiques font partie des risques usants. Cela peut concerner aussi les salariés exposés aux pesticides.","inserm calc"],
+   avis:["neutre","L'usure est difficile à mesurer : des salariés usés peuvent être oubliés.","calc"],
+   perd:["Laurent, qui a cotisé six ans de plus.","calc"],
+   gagne:["Ceux dont le travail abîme le corps ou le moral.","calc"],
+   rallie:[["tondelier","retour des quatre critères supprimés en 2017","tondelier/r"]],
+   pour:[["glucksmann","métiers pénibles et carrières hachées"],["philippe","pénibilité négociée avec les partenaires sociaux"],["villepin","prise en compte de la pénibilité"],["retailleau","prise en compte de la pénibilité","lcp"],["roussel","départs anticipés pour pénibilité"],["melenchon","mieux compter la pénibilité dans les trimestres","accLfi"],["attal","protection promise, sans détail","attPr",.5]]},
+  {t:"Laurent, parce qu'il a commencé plus tôt",
+   avis:["neutre","Le critère vise mal l'usure : jusqu'à 9 ans d'écart d'âge de départ, pour 2 à 3 ans d'écart d'espérance de vie.","drees"],
+   perd:["Claire, dont le métier est plus dur.","calc"],
+   gagne:["Ceux qui travaillent depuis l'adolescence. La règle est simple.","calc"],
+   pour:[["le-pen","60 ans pour une entrée avant 20 ans","mlp"],["retailleau","63 ans à taux plein pour les carrières longues","lcp"],["philippe","maintien du dispositif actuel"],["roussel","départs anticipés pour carrières longues"],["attal","protection promise, sans détail","attPr",.5]]},
+  {t:"Aucun : la même règle pour tous",
+   avis:["grave","La même règle, mais pas la même retraite : les hommes les plus pauvres vivent 13 ans de moins que les plus riches.","insee"],
+   perd:["Claire, Laurent et tous ceux dont la santé lâche avant l'âge prévu.","calc"],
+   gagne:["Le budget public. La règle est claire.","calc"],
+   pour:[]}],
+ alertes:[["Marine Le Pen : aucune mesure trouvée sur la pénibilité du métier dans les textes consultés.","le-pen/r"]]},
+
+{id:"paie", th:"i", court:"Qui paie ?", forme:"QCM", titre:"Il manque de l'argent pour les retraites. Qui paie en premier ?",
+ scene:"Il manquait 5,1 milliards d'euros en 2025, et l'écart va se creuser.",
+ terrain:[["Les 10 % des ménages les mieux dotés possèdent 47 % du patrimoine. Les 1 % les plus riches en possèdent à eux seuls 15 %.","inseePat"],
+  ["En 2023, le niveau de vie des plus aisés a nettement augmenté grâce aux revenus financiers, tandis que celui des plus modestes a reculé.","insee23"]],
+ options:[
+  {t:"Tous les salariés, avec plus de cotisations",
+   avis:["grave","Des millions de salariés perdent du revenu chaque mois, même au Smic : environ 19 € pour un point de plus.","calc"],
+   perd:["Les petits salaires, qui paient le même pourcentage que les cadres. Pour 7 milliards prélevés, environ 73 000 emplois en moins en cinq ans, selon un modèle.","calc cour"],
+   gagne:["Les retraités : un point payé par les salariés rapporte 6 à 8 milliards par an.","cour"],
+   rallie:[["tondelier","+0,2 point par an","tondelier/r"]],
+   pour:[["melenchon","+0,25 point par an (texte de 2025)"]],
+   contre:{philippe:"philippe/r","le-pen":"mlp"}},
+  {t:"Les hauts salaires et les revenus du capital, avec plus de cotisations",
+   avis:["neutre","Les petits salaires ne sont pas touchés. Mais comme moins de gens paient, un point rapporte moins que s'il était demandé à tous.","calc"],
+   perd:["Les cadres les mieux payés, les actionnaires et les entreprises qui versent des dividendes.","calc"],
+   gagne:["Les retraités, sans baisse de revenu pour les salariés modestes.","calc"],
+   rallie:[["tondelier","1 point de plus au-dessus du plafond de la Sécurité sociale","tondelier/r"]],
+   pour:[["melenchon","cotisations sur les dividendes (texte de 2025)"],["roussel","cotisation sur les revenus financiers des entreprises (texte de 2025)","roussel/f"]],
+   contre:{philippe:"philippe/r","le-pen":"mlp"}},
+  {t:"Les retraités les plus aisés",
+   avis:["neutre","Tout dépend du seuil : trop bas, il frappe des classes moyennes qui ne peuvent plus retravailler.","calc"],
+   perd:["Les retraités au-dessus du seuil.","calc"],
+   gagne:["Les actifs et les petites pensions. Mais les grandes fortunes encore en activité ne paient pas plus.","calc"],
+   pour:[["philippe","contribution plus importante des retraités aisés"],["le-pen","suspension d'aides au-dessus de 3 000 € de pension","ps",.5],["lisnard","fin de l'indexation à partir d'au moins 2 000 €","lisCap",.5]]},
+  {t:"Les fortunes de plus de 100 millions d'euros",
+   avis:["neutre","Environ 1 800 foyers concernés, sur tout le pays. Aujourd'hui, les 0,0002 % les plus riches paient 26 % d'impôt au total, contre 46 % pour les 0,1 %.","senat"],
+   perd:["Ces foyers : jusqu'à 2 millions par an pour une fortune de 100 millions.","calc"],
+   gagne:["Des millions d'actifs et de retraités, à qui on ne demande rien.","calc"],
+   si:["Prévoir un plafond. Sinon, le Conseil constitutionnel pourrait rejeter l'impôt, selon le Sénat. Le rendement est disputé : environ 20 milliards par an selon Zucman, 2 à 3 selon ce rapport.","senat"],
+   rallie:[["tondelier","impôt minimal de 2 % et retour de l'ISF","tondelier/f"]],
+   pour:[["melenchon","impôt minimal de 2 % et retour de l'ISF","melenchon/f"],["glucksmann","effort ciblé sur les très hauts patrimoines","glucksmann/f"],["roussel","« imposer les grosses fortunes »","roussel/f"],["dupont-aignan","impôt sur les très grandes fortunes","dupont-aignan/f"],["villepin","impôt sur le patrimoine dès 2,2 millions","villepin/f",.5],["le-pen","impôt sur la fortune financière à la place de l'IFI","le-pen/f",.5]],
+   contre:{bertrand:"bertrand/f",lisnard:"lisnard/f",zemmour:"zemmour/f",attal:"attal/f"}},
+  {t:"Personne : on accepte le déficit",
+   avis:["neutre","La facture passe aux générations suivantes : le déficit serait multiplié par douze d'ici 2070, de 0,2 % à 2,4 % de la richesse du pays.","cor"],
+   perd:["Les jeunes, et les services publics si la dette coûte plus cher.","calc"],
+   gagne:["Tous ceux à qui on ne demande rien aujourd'hui, y compris les plus riches.","calc"],
+   pour:[]}],
+ alertes:[
+  ["Marine Le Pen : élément faux ou mal rapporté. Suspendre le minimum vieillesse au-dessus de 3 000 € de pension ne peut rien rapporter ou presque : une personne seule n'y a plus droit au-dessus de 1 043,59 €.","ps aspa"],
+  ["Les impôts sur la fortune proposés ne sont pas forcément réservés aux retraites.","calc"],
+  ["Éric Zemmour : la suppression de l'impôt sur la fortune vient d'une page qui pourrait dater de 2022.","zemmour/f"]]},
+
+{id:"heritage", th:"i", court:"Héritage", forme:"Dilemme", titre:"Faut-il taxer davantage les gros héritages ?",
+ scene:"Inès hérite de 13 millions d'euros. Thomas, comme la moitié des Français, recevra moins de 70 000 € dans toute sa vie, ou rien.",
+ terrain:[["Dans les pays de l'OCDE qui les appliquent, les droits de succession rapportent en moyenne 0,5 % des impôts. La France est l'un des quatre pays où ils dépassent 1 %.","ocdeSucc"],
+  ["Les ménages à haut patrimoine sont plus âgés : pour 49 % d'entre eux, la personne de référence a entre 50 et 69 ans, contre 36 % pour l'ensemble des ménages.","inseePat"]],
+ options:[
+  {t:"Oui, taxer davantage les très gros héritages",
+   avis:["neutre","Moins de 10 % des gens héritent de plus de 500 000 € : au-delà de 2 ou 4 millions, très peu de familles sont concernées.","cae"],
+   perd:["Inès. Aujourd'hui, les exonérations profitent surtout aux plus grosses transmissions.","cae"],
+   gagne:["Thomas, si l'argent finance des services publics ou une baisse d'impôt sur le travail.","calc"],
+   rallie:[["tondelier","10 % de plus au-delà de 4 millions","tondelier/f"]],
+   pour:[["melenchon","héritage plafonné à 12 millions (texte de 2025)","melenchon/f"],["glucksmann","taxer au-delà de 2 millions pour baisser la CSG sur les salaires","glucksmann/f"],["villepin","droits progressifs au-delà d'un million","villepin/f",.5]],
+   contre:{attal:"attal/f"}},
+  {t:"Non, baisser ou supprimer les droits de succession",
+   eco:["Une forêt héritée est en grande partie exonérée si elle est gérée durablement pendant 30 ans. Sans droits à payer, cette incitation disparaît.","foret calc"],
+   avis:["neutre","Ceux qui héritent le plus gagnent le plus. La moitié de la population n'y gagne presque rien.","cae"],
+   perd:["Thomas, si les services publics ou d'autres impôts compensent le manque.","calc"],
+   gagne:["Inès d'abord, et les familles qui transmettent une maison, selon les seuils choisis.","calc"],
+   pour:[["zemmour","suppression des droits de succession","zemmour/f"],["attal","donations des grands-parents taxées comme celles des parents","attPr",.5],["retailleau","baisse, et 150 000 € sans droits par enfant de moins de 30 ans","retailleau/f"],["lisnard","taux maximal ramené de 45 % à 20 %","lisnard/f"],["dupont-aignan","suppression sur la résidence principale","dupont-aignan/f"],["le-pen","exonération de l'immobilier jusqu'à 300 000 €","le-pen/f"],["philippe","forte hausse des plafonds de donation","philippe/f",.5],["villepin","aucun droit sous un million","villepin/f",.5]]},
+  {t:"Ne rien changer",
+   avis:["neutre","Les écarts continuent de se creuser : l'héritage pèse 60 % du patrimoine total, contre 35 % au début des années 1970.","cae"],
+   perd:["Thomas : le travail permet de moins en moins de rattraper l'héritage.","calc"],
+   gagne:["Les grandes transmissions, qui gardent leurs exonérations.","cae"],
+   pour:[["attal","aucune hausse d'impôt sur l'héritage","attPr"]]}],
+ alertes:[
+  ["Éric Zemmour, Bruno Retailleau, David Lisnard et Nicolas Dupont-Aignan : aucun coût trouvé pour leurs baisses.","zemmour/f retailleau/f lisnard/f dupont-aignan/f"],
+  ["Jean-Luc Mélenchon : aucune recette chiffrée trouvée pour le plafond à 12 millions.","melenchon/f"]]},
+
+{id:"salaires", th:"i", court:"Salaires", forme:"Mise en situation", titre:"Comment Julie peut-elle mieux vivre de son travail ?",
+ scene:"Julie est caissière à temps plein. Elle gagne le Smic, environ 1 500 € net. Les fins de mois sont difficiles.",
+ terrain:[["Au 1er janvier 2024, 2,7 millions de salariés du privé, soit 14,6 %, ont été augmentés directement par la hausse du Smic.","inseeSmic"],
+  ["En Allemagne, le salaire minimum créé en 2015 a fait monter les bas salaires sans réduire l'emploi. Mais des petites entreprises peu productives ont disparu, et des salariés font des trajets plus longs.","dustmann"]],
+ options:[
+  {t:"Augmenter fortement le Smic",
+   avis:["neutre","Des emplois peuvent disparaître. Pour une hausse de 1,6 % et un gel des aides aux employeurs, des experts estiment déjà la perte à 125 000.","smic"],
+   perd:["Les petites entreprises fragiles, et les salariés qui perdraient leur poste.","calc"],
+   gagne:["Julie, directement sur sa fiche de paie, comme tous les salariés au Smic.","calc"],
+   rallie:[["tondelier","2 000 € brut dès 2027","eco"]],
+   pour:[["arthaud","2 200 € net","eco"],["melenchon","1 700 € net, salaires indexés sur les prix","eco"],["roussel","2 200 € brut, salaires indexés sur les prix","eco"],["glucksmann","1 600 € net en deux ans","eco"]]},
+  {t:"Baisser la CSG ou les cotisations des salariés",
+   avis:["grave","Cet argent finance la santé et les retraites de tout le pays. Sans recette de remplacement, des millions de personnes perdent en protection.","calc"],
+   perd:["Les malades et les retraités si rien ne compense. Sans CSG, Julie gagne environ 170 € par mois, un salarié à 3 000 € brut environ 270 €.","calc"],
+   gagne:["Tous les salariés, tout de suite, sans coût pour l'employeur.","calc"],
+   pour:[["attal","plus de CSG sur les 3 000 premiers euros brut","eco"],["dupont-aignan","Smic à 1 600 € net par baisse des cotisations","eco"],["lisnard","CSG de 9,2 % à 6,6 % et baisse des cotisations","eco"],["zemmour","suppression de la CSG sur le travail","zemmour/f"],["glucksmann","baisse de la CSG payée par les gros héritages","glucksmann/f",.5],["retailleau","plus de cotisations au-delà de 1 623 heures par an","eco",.5]]},
+  {t:"Laisser les entreprises augmenter, en les encourageant",
+   avis:["neutre","Rien n'est garanti : Julie dépend de la décision de son employeur.","calc"],
+   perd:["Les salariés qui ont peu de pouvoir de négociation, souvent les moins payés.","calc"],
+   gagne:["Les salariés des entreprises en bonne santé. Peu de risque pour l'emploi.","calc"],
+   pour:[["le-pen","hausses de 10 % exonérées de cotisations patronales","emploi"],["bertrand","mieux partager les fruits de la croissance, sans chiffre","emploi",.5],["philippe","heures supplémentaires exonérées","emploi",.5],["glucksmann","conférences salariales dans les branches","eco",.5]]}],
+ alertes:[
+  ["Gabriel Attal : sa baisse de la CSG coûterait environ 40 milliards. Elle serait financée par des économies, dont un an de gel des prestations sociales.","attPr"],
+  ["Attention aux comparaisons : Nathalie Arthaud parle de 2 200 € net, Fabien Roussel de 2 200 € brut, ce qui est nettement moins.","eco"],
+  ["Gabriel Attal et Éric Zemmour : recette de remplacement de la CSG non trouvée sur les pages consultées. Même manque pour le coût des hausses de Smic.","eco zemmour/f"]]},
+
+{id:"aides", th:"i", court:"Aides sociales", forme:"Cas concret", titre:"Que faire des aides aux plus pauvres ?",
+ scene:"Karine élève seule deux enfants et touche le RSA. Son voisin Marc travaille au Smic et trouve qu'il ne vit pas beaucoup mieux qu'elle.",
+ terrain:[["Fin 2021, entre 33 % et 37 % des foyers qui avaient droit au RSA ne le touchaient pas, soit environ 561 000 foyers.","dreesRSA"],
+  ["En 2023, 34,3 % des familles monoparentales vivent sous le seuil de pauvreté, en forte hausse.","insee23"]],
+ options:[
+  {t:"Garantir un revenu minimum plus élevé",
+   avis:["neutre","Un coût important pour l'État. 1,9 million de foyers touchent le RSA.","asu"],
+   perd:["Les contribuables. Marc peut trouver l'écart avec son salaire trop faible.","calc"],
+   gagne:["Karine et ses enfants, et tous les foyers les plus pauvres.","calc"],
+   rallie:[["tondelier","garantie d'autonomie à 50 % du Smic net","eco"]],
+   pour:[["melenchon","garantie d'autonomie au seuil de pauvreté","eco"]]},
+  {t:"Fusionner les aides et les plafonner",
+   avis:["grave","L'effort est demandé aux plus pauvres. Une fusion des aides sans argent en plus ferait environ 4 millions de perdants, et autant de gagnants.","asu"],
+   perd:["Les familles au-dessus du plafond, souvent celles avec enfants ou un gros loyer, comme Karine peut-être.","calc"],
+   gagne:["Le budget public. Des démarches plus simples. Marc garde un écart avec les aides, mais ne gagne pas un euro de plus.","calc"],
+   pour:[["attal","allocation unique plafonnée à 75 % du Smic","emploi"],["retailleau","cumul plafonné à 70 % du Smic net","emploi"],["dupont-aignan","aides d'un inactif plafonnées à 70 % du Smic net","emploi"],["lisnard","allocation unique plafonnée","eco"]]},
+  {t:"Garder les montants, mais verser les aides automatiquement",
+   avis:["neutre","Une dépense en plus, mais pour un droit qui existe déjà : environ un million de personnes ne touchent pas le RSA auquel elles ont droit.","asu"],
+   perd:["Les contribuables, qui financent des aides aujourd'hui non réclamées.","calc"],
+   gagne:["Les plus isolés. Karine, elle, garde le même montant.","calc"],
+   pour:[["attal","versement automatique pour les parents seuls","attPr",.5]]}],
+ alertes:[["Le chiffre de 4 millions vient d'une simulation de fusion des aides, pas du projet exact d'un candidat. Les familles concernées par chaque plafond restent à préciser.","asu"]]},
+
+{id:"deserts", th:"s", court:"Trouver un médecin", forme:"Mise en situation", titre:"Comment trouver un médecin pour Odile ?",
+ scene:"Odile, 74 ans, est diabétique. Son médecin est parti à la retraite et personne ne la prend. En France, 6,4 millions d'assurés n'ont pas de médecin traitant.",
+ terrain:[["En 2022, 65 % des généralistes disent devoir refuser de nouveaux patients comme médecin traitant, contre 53 % en 2019.","dreesMG"],
+  ["En 2019, dans les zones qui manquent de médecins, 63 % des généralistes refusaient de nouveaux patients, contre 47 % dans les zones les mieux pourvues.","dreesMG2"]],
+ options:[
+  {t:"Limiter l'installation là où les médecins sont déjà nombreux",
+   avis:["neutre","Cela ne suffit pas seul : chez les infirmiers et les kinés, déjà soumis à une règle de ce type, l'écart entre départements reste de 1 à 3.","senMed"],
+   perd:["Les jeunes médecins, moins libres de choisir leur ville. Odile, s'ils s'installent juste à côté des zones limitées.","calc"],
+   gagne:["Les zones qui manquent de soignants, avec le temps : la répartition des infirmiers et des sages-femmes s'est améliorée.","senMed"],
+   rallie:[["tondelier","autorisation d'installation, liée à un départ dans les zones bien dotées","ecoP"]],
+   pour:[["melenchon","réguler l'installation","accLfi"],["philippe","seulement si un an de négociation échoue","phS",.5]],
+   contre:{attal:"attS",lisnard:"lisS"}},
+  {t:"Obliger chaque médecin à y travailler quelques jours par an",
+   avis:["neutre","Environ 240 000 médecins concernés. Les consultations arrivent vite, mais Odile ne verrait pas toujours le même médecin.","dreesMed calc"],
+   perd:["Les patients habituels, dont le médecin s'absente. Les médecins, qui perdent en liberté.","calc"],
+   gagne:["Odile et les zones sans médecin, sans attendre des années.","calc"],
+   pour:[["philippe","au moins une semaine par an, avec sanction","phS"],["dupont-aignan","consultations régulières de médecins venus de zones bien dotées (texte de 2024)","dlfS",.5]]},
+  {t:"Laisser les médecins choisir, en former plus et les encourager",
+   avis:["neutre","L'effet est lent : le nombre de médecins augmenterait de 40 % d'ici 2040. Odile aura alors 88 ans.","senMed calc"],
+   perd:["Les malades qui attendent, si les nouveaux médecins s'installent là où il y en a déjà.","calc"],
+   gagne:["Les médecins gardent leur liberté. À long terme, tout le monde profite de médecins plus nombreux.","calc"],
+   pour:[["attal","20 000 médecins formés, pas de lieu imposé","attS"],["lisnard","liberté garantie, avantages selon les besoins locaux, deux fois plus d'étudiants","lisS"],["dupont-aignan","bourse contre trois ans en zone sous-dotée","dlfT"],["le-pen","plus d'étudiants en médecine (texte de 2024), installation non précisée","rn24",.5]]},
+  {t:"Embaucher des médecins salariés et ouvrir des centres de santé",
+   eco:["Un centre de santé proche évite de longs trajets en voiture.","calc"],
+   avis:["neutre","Il faut trouver des volontaires : tant que les médecins manquent, ceux qu'on embauche ici ne soignent plus ailleurs.","calc"],
+   perd:["Les contribuables, qui financent salaires et locaux.","calc"],
+   gagne:["Odile : un lieu stable, une équipe, pas de dépassement d'honoraires.","calc"],
+   rallie:[["tondelier","2 000 centres de santé d'ici 2030","ecoP"]],
+   pour:[["melenchon","réseau de centres de santé publics avec médecins salariés","accLfi"],["zemmour","1 000 médecins salariés par l'État","zemS"],["glucksmann","centres, maisons de santé et permanences mobiles (texte de 2025)","glucksmann/s",.5]]}],
+ alertes:[
+  ["Éric Zemmour : 1 000 médecins pour les 6 millions de personnes sans médecin traitant que cite son tract, cela fait un médecin pour 6 000 personnes.","zemS calc"],
+  ["Gabriel Attal et David Lisnard : aucun coût trouvé pour l'augmentation du nombre de médecins formés.","attS lisS"]]},
+
+{id:"remb", th:"s", court:"Remboursement des soins", forme:"Cas concret", titre:"Qui doit payer les soins ?",
+ scene:"Marcel, 78 ans, a une petite retraite et une mutuelle de plus en plus chère. Karim, 30 ans, est cadre : son entreprise paie la moitié de la sienne.",
+ terrain:[["En 2023, la France est le 3e pays de l'OCDE où les ménages paient la plus petite part de leurs soins : 10,2 %, contre 14,8 % en moyenne dans l'Union européenne.","dreesRAC"],
+  ["Fin 2018, un bénéficiaire de minima sociaux sur six n'avait pas de complémentaire santé.","dreesCompl"]],
+ options:[
+  {t:"La Sécu rembourse tout, sans mutuelle",
+   avis:["neutre","Plus de mutuelle à payer, mais des prélèvements en hausse pour la remplacer : 22,5 milliards par an, selon une estimation de 2022.","hcaam"],
+   perd:["Les ménages les plus aisés, les actifs dont les cotisations augmenteraient plus que la mutuelle ne baisse, et les salariés des mutuelles.","hcaam calc"],
+   gagne:["Marcel. Huit ménages sur dix y gagneraient, surtout les personnes âgées ou malades.","hcaam"],
+   rallie:[["tondelier","100 % des soins essentiels, mutuelles pour le reste","ecoP"]],
+   pour:[["melenchon","« 100 % Sécu » et fin des franchises","melS"],["roussel","100 % des soins prescrits, fin des complémentaires","pcfS"]]},
+  {t:"Plafonner ce que chacun paie, selon son revenu",
+   avis:["neutre","Tout dépend du plafond : trop haut, il ne protège que les très gros malades.","calc"],
+   perd:["Ceux qui restent juste sous leur plafond et paient tout jusque-là.","calc"],
+   gagne:["Les personnes âgées et les malades de longue durée, qui paient aujourd'hui le plus.","hcaam"],
+   pour:[["villepin","plafond annuel par ménage, selon le revenu","vilS"]]},
+  {t:"Mettre la Sécu en concurrence avec d'autres assureurs",
+   avis:["neutre","Aux Pays-Bas, où ce modèle existe, chaque adulte paie d'abord 385 € par an de sa poche, sauf chez le généraliste.","nl"],
+   perd:["Marcel, si la même franchise est reprise en France. Il devrait aussi comparer les contrats.","calc"],
+   gagne:["Ceux qui savent choisir leur contrat. Aucun assureur ne pourrait refuser un malade pour les soins de base.","calc"],
+   pour:[["lisnard","panier de soins obligatoire et libre choix de l'organisme","lisC"]]},
+  {t:"Garder la Sécu et les mutuelles comme aujourd'hui",
+   avis:["neutre","Il reste en moyenne 150 € par an à payer après remboursement, mais la santé pèse environ 10 % du revenu des ménages les plus modestes.","rac hcaam"],
+   perd:["Marcel : le prix des mutuelles augmente avec l'âge.","hcaam"],
+   gagne:["Karim, dont l'entreprise paie une partie de la mutuelle.","calc"],
+   pour:[["philippe","ni déremboursement général, ni hausse de ce que paient les patients","phS"]]},
+  {t:"Faire payer un peu plus les patients",
+   avis:["grave","Par rapport à leurs revenus, les ménages modestes font un effort deux fois plus grand que les ménages aisés. Les malades paient le plus.","deremb"],
+   perd:["Marcel, et tous ceux qui renonceraient à se soigner.","calc"],
+   gagne:["Le budget de la Sécu. Les personnes jeunes et en bonne santé paient peu.","calc"],
+   pour:[],
+   contre:{arthaud:"arthaud/s",melenchon:"melS",philippe:"phS"}}],
+ alertes:[
+  ["David Lisnard : il affirme que le système néerlandais coûte deux points de richesse nationale de moins. L'écart est plutôt de 1,5 point selon l'OCDE. Il ne dit pas s'il reprendrait la franchise de 385 €.","lisC ocde nl"],
+  ["Dominique de Villepin : niveau du plafond non donné.","vilS"],
+  ["Jean-Luc Mélenchon et Fabien Roussel : hausse des prélèvements nécessaire non chiffrée sur les pages consultées.","melS pcfS"],
+  ["Marine Le Pen : les soins dentaires seraient remboursés à 100 % du tarif de la Sécu. Ce n'est pas 100 % de la facture, souvent plus élevée.","rn27 calc"]]},
+
+{id:"arrets", th:"s", court:"Arrêts maladie", forme:"Dilemme", titre:"Que changer pour les arrêts maladie courts ?",
+ scene:"Nora, aide à domicile au Smic, a la grippe. Dans le privé, la Sécu ne paie rien les trois premiers jours, mais l'entreprise compense pour deux salariés sur trois.",
+ terrain:[["Hors Covid, les arrêts maladie indemnisés augmentaient de 2,3 % par an entre 2010 et 2019, puis de 3,9 % par an jusqu'en 2023. Le vieillissement des actifs explique une partie de la hausse.","dreesIJ"],
+  ["Les arrêts de plus de six mois sont 7 % des arrêts, mais 45 % de la dépense.","dreesIJ"]],
+ options:[
+  {t:"Un jour jamais payé dans le privé, même par l'entreprise",
+   avis:["grave","Des millions de salariés perdraient du revenu en tombant malades : environ 50 € par arrêt au Smic.","carence calc"],
+   perd:["Nora, et ceux qui iraient travailler malades. Les salariés non couverts ont des arrêts plus longs : 21 jours par an contre 14,5.","carence"],
+   gagne:["Les entreprises qui compensaient. Les arrêts courts reculent : 23 % d'absences en moins dans l'Éducation nationale.","carence calc"],
+   pour:[["retailleau","un jour « que personne ne pourra racheter »","retE"]]},
+  {t:"Trois jours non payés par la Sécu ou l'État, public et privé",
+   avis:["grave","Des millions d'agents publics perdraient deux jours de plus par arrêt, environ 100 € au Smic : aides-soignantes, agents de cantine, enseignants.","calc"],
+   perd:["Les agents publics, qui ont aujourd'hui un seul jour non payé.","calc"],
+   gagne:["Le budget public. La règle est la même pour tous sur le papier, mais le privé garde souvent une compensation.","carence calc"],
+   pour:[["philippe","trois jours de carence pour tous","phT"],["bertrand","même délai dans le public et le privé, durée non précisée","berC",.5]]},
+  {t:"Garder les règles et mieux contrôler les abus",
+   avis:["neutre","Un arrêt justifié reste payé comme aujourd'hui. Mais un salarié vraiment malade peut être contrôlé ou soupçonné à tort.","calc"],
+   perd:["Les fraudeurs, et les médecins très surveillés.","calc"],
+   gagne:["La Sécu, sans baisse de revenu pour les malades.","calc"],
+   pour:[["lisnard","contrôle automatisé des arrêts injustifiés","lisS"],["philippe","contrôle après signalement de l'employeur","phS",.5],["retailleau","réexamens et surveillance des médecins qui prescrivent beaucoup","retE",.5],["attal","« responsabilisation des assurés », contenu non précisé","attPr",.5]]},
+  {t:"Payer tous les arrêts dès le premier jour",
+   avis:["neutre","Le Royaume-Uni l'a fait en avril 2026, avec une indemnité faible. En France, ce serait une dépense en plus, et sans doute plus d'arrêts courts.","ssp carence calc"],
+   perd:["Ceux qui financent la Sécu, et les collègues si les absences courtes augmentent.","calc"],
+   gagne:["Nora : elle se soigne sans perdre d'argent et ne contamine pas les personnes âgées qu'elle aide.","calc"],
+   pour:[["melenchon","salaire payé à 100 %, fin des jours de carence","melS"]]},
+  {t:"Se déclarer malade soi-même quelques jours, sans voir de médecin",
+   avis:["neutre","Le Royaume-Uni le fait depuis 1985, le Portugal depuis 2023. Chaque consultation évitée économise 19 € à la Sécu et libère du temps de médecin.","autoE ameli"],
+   perd:["Les employeurs, si certains en abusent. Les études ne permettent pas de trancher : certaines trouvent plus d'absences, d'autres moins.","cochrane calc"],
+   gagne:["Nora : pas de rendez-vous à chercher avec la grippe. Les autres malades trouvent plus vite un médecin.","calc"],
+   si:["Limiter le nombre par an. C'est la règle au Portugal : trois jours, deux fois par an. Un programme prévoit aussi une limite.","autoE prog"],
+   pour:[["melenchon","pour les arrêts courts, avec une limite par an et des contrôles","melS finfoA"]]}],
+ alertes:[
+  ["Jean-Luc Mélenchon : l'auto-déclaration fait économiser 19 € par consultation évitée. Mais il veut aussi payer l'arrêt à 100 % dès le premier jour, soit environ 50 € par jour au Smic. Coût total non chiffré.","melS ameli bfmA calc"],
+  ["À l'étranger : le Portugal ne paie pas ces jours d'arrêt. L'Allemagne demande un certificat après trois jours, mais son gouvernement a décidé en juillet 2026 de l'exiger dès le premier jour.","autoE finfoA"],
+  ["Édouard Philippe : il ne dit pas si les entreprises pourraient continuer à compenser les trois jours dans le privé.","phT phS"],
+  ["Bruno Retailleau : 4 milliards d'économies annoncés pour tout son plan sur les arrêts maladie, sans détail mesure par mesure.","retE"]]},
+
+{id:"hopital", th:"s", court:"Hôpital", forme:"QCM", titre:"Que faire en premier pour l'hôpital ?",
+ scene:"Nadia attend depuis dix heures aux urgences. Il manque des lits et des infirmiers.",
+ terrain:[["Fin 2024, il reste 367 100 lits d'hospitalisation complète, 45 700 de moins qu'en 2013. Les soins sans nuit à l'hôpital et l'hospitalisation à domicile progressent.","dreesES"],
+  ["En 2023, la moitié des patients passent plus de 3 heures aux urgences, 45 minutes de plus qu'en 2013.","dreesUrg"]],
+ options:[
+  {t:"Embaucher et rouvrir des lits",
+   eco:["La santé pèse environ 8 % de l'empreinte carbone du pays. Des bâtiments isolés et moins de jetable limiteraient l'effet des lits rouverts.","shift calc"],
+   avis:["neutre","Il faut plus d'argent chaque année, alors que les hôpitaux publics sont déjà en déficit de 2,1 % de leurs recettes en 2025.","hop"],
+   perd:["Ceux qui financent la Sécu.","calc"],
+   gagne:["Nadia, et les soignants, moins épuisés.","calc"],
+   rallie:[["tondelier","plus de recrutements et hausse des salaires","ecoP"]],
+   pour:[["melenchon","3 milliards de plus et 10 000 soignants","melB"],["zemmour","40 000 embauches","zemS"],["dupont-aignan","réouverture de lits et de maternités","dlfT"],["arthaud","affecter aux hôpitaux les profits de guerre confisqués","arthaud/f",.5]]},
+  {t:"Donner plus de liberté aux hôpitaux et réduire l'administration",
+   avis:["neutre","Les décisions vont plus vite. Mais sans lits ni soignants en plus, l'attente de Nadia peut rester la même.","calc"],
+   perd:["Les agents administratifs. Les petits hôpitaux, si les plus riches attirent les soignants avec de meilleurs salaires.","calc"],
+   gagne:["Les soignants, s'ils ont moins de paperasse.","calc"],
+   pour:[["philippe","recrutement libre et rémunération au mérite","phS"],["lisnard","suppression des agences régionales de santé, plus de souplesse","lisS"],["le-pen","suppression des agences régionales de santé (texte de 2024)","rn24"],["dupont-aignan","agences régionales remplacées par des directions départementales (texte de 2024)","dlfS",.5],["villepin","hôpitaux plus autonomes, statut privé non lucratif possible","vilS villepin/s",.5]]},
+  {t:"Limiter la hausse des dépenses de santé",
+   avis:["grave","La population vieillit. Si le budget suit moins vite que les besoins, des millions de patients attendent plus ou sont moins bien soignés.","calc"],
+   perd:["Nadia, les malades et les personnes âgées. Les soignants, si la charge de travail augmente.","calc"],
+   gagne:["Les comptes publics : ces dépenses ont augmenté de 4,7 % par an de 2019 à 2025, contre 3,3 % pour la richesse du pays.","ondam"],
+   pour:[["philippe","dépenses au même rythme que la richesse nationale, en « dépensant mieux »","phS",.5]],
+   contre:{bertrand:"berS",retailleau:"retE"}}],
+ alertes:[
+  ["Nicolas Dupont-Aignan : élément contredit. Il estime à 20 milliards la fraude aux fausses cartes Vitale. Toute la fraude sociale est évaluée à 14 milliards, cotisations comprises, et le Sénat parle de « fausse piste » pour les cartes.","dlfS fraude vitale"],
+  ["Édouard Philippe : il promet d'« investir plus pour la santé » et de limiter les dépenses au rythme de la richesse nationale. Les économies qui le permettraient ne sont pas chiffrées.","phS"],
+  ["Éric Zemmour : aucun coût trouvé pour 40 000 embauches.","zemS"]]},
+
+{id:"ame", th:"s", court:"Soins des sans-papiers", forme:"Dilemme", titre:"Faut-il soigner les personnes sans papiers ?",
+ scene:"Un homme sans papiers tousse depuis un mois. Il a très peu de revenus et ne peut pas payer un médecin. Aujourd'hui, l'aide médicale d'État couvre ses soins.",
+ terrain:[["Selon un rapport commandé par le gouvernement, l'aide médicale d'État n'apparaît pas comme un facteur d'attractivité pour les candidats à l'immigration.","lcpAme"],
+  ["Le même rapport estime qu'environ 50 % des personnes qui y ont droit n'en font pas la demande.","lcpAme"]],
+ options:[
+  {t:"Seulement en urgence",
+   avis:["grave","454 000 personnes très pauvres perdraient l'accès aux soins courants. Soignées tard, elles arrivent plus malades à l'hôpital.","ame evin"],
+   perd:["Ces personnes, les hôpitaux déjà sous pression, et tout le monde si une maladie contagieuse est repérée trop tard.","evin"],
+   gagne:["Le budget de l'État, pour une partie du 1,5 milliard dépensé par an. Les urgences resteraient à payer.","ame calc"],
+   si:["Continuer à soigner les maladies contagieuses, comme le prévoient deux programmes.","prog"],
+   pour:[["le-pen","remplacer par une aide médicale d'urgence","rn27"],["lisnard","limiter aux soins vitaux, aux maladies transmissibles et à la grossesse","lisN"],["dupont-aignan","limiter aux urgences et aux maladies contagieuses (texte de 2024)","dlfS"],["zemmour","supprimer l'aide médicale d'État","zemA"]]},
+  {t:"Oui, avec un accord préalable pour les soins non urgents",
+   avis:["neutre","Les soins restent possibles, mais certains seraient retardés ou refusés.","calc"],
+   perd:["Les malades dont le dossier traîne.","calc"],
+   gagne:["Le budget de l'État : 200 millions par an, selon la commission des finances du Sénat.","ame"],
+   pour:[]},
+  {t:"Oui, comme tout le monde",
+   avis:["neutre","Cela coûte 1,5 milliard par an, environ 2 900 € par personne, et la dépense augmente.","ame"],
+   perd:["Les contribuables, qui financent cette aide.","calc"],
+   gagne:["Cet homme, soigné à temps. Ses voisins et ses collègues, mieux protégés des maladies contagieuses.","evin calc"],
+   si:["Prévoir le vrai montant dans le budget. En 2025, la dépense a dépassé de 21 % la somme votée.","ame"],
+   rallie:[["tondelier","garantir l'accès à cette aide","ecoP"]],
+   pour:[["melenchon","intégrer cette aide à la Sécurité sociale","melS"]]}],
+ alertes:[
+  ["Marine Le Pen : 1,1 milliard d'économies annoncé sur une aide qui coûte 1,5 milliard. Il resterait 0,4 milliard pour les urgences, alors que l'hôpital représentait environ 60 % de la dépense en 2023.","rn27 ame evin calc"],
+  ["Éric Zemmour : le tract parle de suppression sans dire ce que deviendraient les soins urgents.","zemA"],
+  ["Bruno Retailleau a défendu la restriction de cette aide en 2023 et 2024. Aucun texte de campagne trouvé pour le confirmer : il n'est donc pas compté.","calc"]]},
+
+{id:"energie", th:"e", court:"Électricité", forme:"QCM", titre:"Comment produire notre électricité ?",
+ scene:"Il faut remplacer le pétrole et le gaz, qui réchauffent le climat. Les centrales nucléaires actuelles vieillissent. Quel choix fais-tu ?",
+ terrain:[["En France métropolitaine, le réchauffement atteint déjà 2,2 °C depuis le début du XXe siècle, et 2,9 °C en été.","hcc26"],
+  ["L'EPR de Flamanville a douze ans de retard et coûte 23,7 milliards en euros de 2023. Le devis de départ, sans l'inflation depuis, était de 3,3 milliards. La Cour des comptes prévoit une rentabilité médiocre.","ccEpr"]],
+ options:[
+  {t:"Construire des centrales nucléaires et développer les renouvelables",
+   avis:["neutre","Les premiers nouveaux réacteurs n'arriveraient pas avant 2038. D'ici là, il faut compter sur les centrales actuelles, les renouvelables et les économies d'énergie.","epr"],
+   perd:["Les générations suivantes, qui géreront les déchets radioactifs. Et le budget public : six réacteurs coûteraient au moins 72,8 milliards, hors intérêts.","epr calc"],
+   gagne:["Le climat. Selon RTE, ce mélange coûterait environ 10 milliards de moins par an que le tout renouvelable, avec de fortes incertitudes.","rte"],
+   pour:[["attal","14 réacteurs et renouvelables accélérés","attal/n"],["philippe","14 réacteurs au total et renouvelables","philippe/n"],["roussel","nucléaire et renouvelables, production doublée d'ici 2050","roussel/n"],["villepin","6 réacteurs et éolien en mer","villepin/n"],["glucksmann","renouvelables en masse, réacteurs actuels prolongés","gluE",.5]]},
+  {t:"Miser sur le nucléaire et arrêter d'aider l'éolien et le solaire",
+   avis:["neutre","Selon RTE, la neutralité carbone en 2050 est impossible sans développer nettement les renouvelables. Le pays brûlerait plus longtemps du pétrole et du gaz.","rte calc"],
+   perd:["Le climat, les ménages qui dépendent du pétrole et du gaz importés, et les salariés de l'éolien et du solaire.","calc"],
+   gagne:["Le budget public à terme : l'aide à l'électricité renouvelable a coûté 7,7 milliards en 2025. Et ceux qui ne veulent pas d'éoliennes près de chez eux.","enr calc"],
+   pour:[["le-pen","relance du nucléaire, abandon de l'éolien","le-pen/n"],["retailleau","fin des aides aux nouveaux parcs, jusqu'à 14 réacteurs","retailleau/n"],["lisnard","6 réacteurs, fin des aides spécifiques","lisnard/n"],["dupont-aignan","nouveaux réacteurs, fin des aides","dupont-aignan/n"],["zemmour","14 réacteurs d'ici 2045, fin des aides","zemmour/n"]]},
+  {t:"Sortir peu à peu du nucléaire et passer au tout renouvelable",
+   avis:["neutre","C'est possible sur le papier, mais avec des techniques pas encore testées à l'échelle d'un pays, selon RTE.","rte"],
+   perd:["Les salariés du nucléaire s'ils ne sont pas reconvertis. Et les consommateurs si le surcoût estimé par RTE, environ 10 milliards par an, se confirme.","rte calc"],
+   gagne:["Les générations suivantes : moins de déchets radioactifs et, à terme, plus aucun risque d'accident de centrale.","calc"],
+   si:["Reconvertir les salariés au fur et à mesure des fermetures, comme le prévoit un programme.","prog"],
+   rallie:[["tondelier","arrêt étalé sur une vingtaine d'années","ecoP"]],
+   pour:[["melenchon","100 % renouvelable au plus tard en 2060, aucun réacteur au-delà de 60 ans, reconversion des salariés","melE"]]}],
+ alertes:[
+  ["Marine Le Pen vise la neutralité carbone avant 2050 et veut abandonner l'éolien. RTE juge cet objectif impossible sans un net développement des renouvelables.","le-pen/e le-pen/n rte"],
+  ["Nicolas Dupont-Aignan, Éric Zemmour et Marine Le Pen comptent 12, 8 et 7 milliards d'économies sur les renouvelables. Or les contrats déjà signés engagent encore l'État pour des années.","dupont-aignan/n zemmour/n le-pen/n enr"],
+  ["Jean-Luc Mélenchon a repoussé le 100 % renouvelable de 2050 à 2060 dans l'édition de novembre 2026.","melenchon/n melE"],
+  ["Raphaël Glucksmann : le projet de son parti soutenait de nouveaux réacteurs en 2025. Son livret de novembre 2026 parle seulement de prolonger ceux qui existent.","glucksmann/n gluE"]]},
+
+{id:"voiture", th:"e", court:"Voitures et trajets", forme:"Mise en situation", titre:"Comment Samira ira-t-elle travailler ?",
+ scene:"Samira vit loin du centre et roule dans une vieille voiture diesel. La grande ville voisine veut limiter ces voitures, car leurs gaz rendent malade. C'est une zone à faibles émissions, ou ZFE.",
+ terrain:[["Sur toute sa vie, une voiture électrique roulant en France a un impact carbone 2 à 3 fois plus faible qu'une voiture thermique semblable, si sa batterie reste raisonnable.","ademeVE"],
+  ["En 2017, 74 % des actifs allaient travailler en voiture. Même pour moins de 5 km, c'était 60 % des trajets.","inseeVoit"]],
+ options:[
+  {t:"Louer des voitures électriques à bas prix aux ménages modestes",
+   avis:["neutre","En 2026, l'État a prévu environ 8 000 € par voiture. Pour un million de voitures, ce serait environ 8 milliards.","lea26 calc"],
+   perd:["Ceux qui ne peuvent pas recharger chez eux. Et la nature, là où l'on extrait les métaux des batteries.","calc"],
+   gagne:["Samira : un loyer fixe et moins de carburant. En 2025, 45 % des voitures sont allées aux 30 % de ménages les plus modestes.","lea25"],
+   rallie:[["tondelier","un million de voitures en cinq ans","ecoP"]],
+   pour:[["glucksmann","un million de voitures à 100 € par mois","gluE"],["villepin","un million de voitures","vilE"],["melenchon","1,4 million de véhicules légers loués d'ici 2032","auto"],["attal","location étendue aux voitures d'occasion, nombre non précisé","auto",.5],["roussel","prime jusqu'à 10 000 € et prêt sans intérêts","pcfV roussel/e",.5]]},
+  {t:"Supprimer les ZFE et garder la vente de voitures à essence après 2035",
+   avis:["neutre","L'air s'améliorerait moins vite. Rien qu'en Île-de-France, sans ZFE, 40 000 personnes de plus dépasseraient la limite de pollution en 2030.","airp"],
+   perd:["Les enfants, les malades et ceux qui vivent près des grands axes. Les particules fines causent environ 40 000 morts par an, toutes origines confondues.","spf calc"],
+   gagne:["Samira : elle garde sa voiture et entre en ville sans contrainte.","calc"],
+   pour:[["le-pen","fin des ZFE et de l'échéance de 2035","rn24 auto"],["dupont-aignan","fin des ZFE et de l'échéance de 2035","dlfV"],["lisnard","fin des ZFE, 2035 non précisé","lisZ",.5],["retailleau","fin des ZFE, 2035 non précisé","auto",.5],["zemmour","fin de l'échéance de 2035, texte de 2024","zemE",.5]]},
+  {t:"Laisser chaque ville décider de créer une ZFE",
+   avis:["neutre","La qualité de l'air dépendrait de la ville. Deux villes voisines pourraient avoir des règles différentes.","calc"],
+   perd:["Samira, si la ville interdit sa voiture sans l'aider à en changer.","calc"],
+   gagne:["Les habitants des villes qui agissent, surtout près des grands axes.","calc"],
+   pour:[["attal","ZFE possibles pour les villes volontaires","attal/e"]]},
+  {t:"Développer d'abord les trains et les cars",
+   avis:["neutre","Cela prend des années et demande des milliards. En attendant, Samira garde sa voiture.","calc"],
+   perd:["Les habitants des endroits où aucune ligne n'est prévue.","calc"],
+   gagne:["Ceux qui n'ont pas de voiture ou ne peuvent plus conduire. Et l'air des villes.","calc"],
+   pour:[["roussel","10 milliards de plus par an pour le rail","pcfV roussel/e"],["villepin","un trajet par heure entre préfectures et sous-préfectures","vilE"],["melenchon","plus de trains, de guichets et de transport à la demande","auto melE"],["glucksmann","trains légers, trains de nuit et billet unique","auto"]]}],
+ alertes:[
+  ["David Lisnard juge les ZFE sans effet positif pour l'environnement. Les calculs d'Airparif pour l'Île-de-France disent le contraire.","lisZ airp"],
+  ["Gabriel Attal veut étendre la location sociale. Premier ministre en 2024, il avait arrêté cette aide après 50 000 ménages et réduit d'autres aides.","auto"],
+  ["Jean-Luc Mélenchon veut avancer la fin des voitures thermiques neuves et suspendre les ZFE actuelles, qu'il juge injustes.","auto melE"]]},
+
+{id:"pesticides", th:"e", court:"Pesticides", forme:"Dilemme", titre:"Quels pesticides autoriser ?",
+ scene:"Paul cultive des betteraves. Des pucerons abîment sa récolte. Un insecticide efficace, dangereux pour les abeilles, est interdit en France sauf exception, mais permis ailleurs en Europe.",
+ terrain:[["Dans un réseau de fermes pilotes, l'INRAE montre qu'on peut fortement réduire les pesticides sans perdre de rendement ni de revenu, à condition de changer nettement de pratiques.","inrae"],
+  ["Selon la même étude, l'usage pourrait baisser de 30 % en moyenne en France sans perte de rentabilité. Les agriculteurs ont besoin d'accompagnement pour y arriver.","inrae"]],
+ options:[
+  {t:"Autoriser ce qui est permis ailleurs en Europe",
+   loi:["Contraire à la Constitution : en 2025, le Conseil constitutionnel a censuré le retour d'un insecticide de cette famille, au nom de la Charte de l'environnement.","cc25"],
+   avis:["grave","Des pesticides interdits reviendraient largement. L'Inserm trouve un lien fort entre l'exposition aux pesticides au travail et plusieurs maladies, dont des cancers et Parkinson.","inserm"],
+   perd:["Les agriculteurs et les riverains les plus exposés. Les abeilles, et les oiseaux des champs, déjà en net déclin.","inserm sdes calc"],
+   gagne:["Paul : une récolte mieux protégée, avec les mêmes produits que ses concurrents européens.","calc"],
+   pour:[["retailleau","tout produit autorisé en Europe, dont l'acétamipride","lrA"],["zemmour","autorisation de l'acétamipride sans dérogation","acetF"],["lisnard","fin des règles plus strictes qu'en Europe","lisN",.5]]},
+  {t:"Garder l'interdiction, avec des exceptions au cas par cas",
+   avis:["neutre","Quatre cultures peuvent demander une exception depuis 2026. En 2024, l'agence européenne a proposé de diviser par cinq la dose jugée sûre de cet insecticide.","acet efsa"],
+   perd:["Les abeilles et les riverains, autour des champs concernés.","calc"],
+   gagne:["Paul, si sa culture obtient l'exception.","calc"],
+   si:["Pour l'acétamipride, la loi de 2026 exige une menace grave sur la récolte, pas d'autre solution suffisante et pas de risque important pour la santé.","acet"],
+   pour:[["attal","exception après avis de l'Anses","acetF"],["philippe","garder la loi actuelle","acetF"],["le-pen","opposée à l'interdiction, exceptions votées par son groupe","acetF",.5]]},
+  {t:"Interdire tout de suite les plus dangereux, sans exception",
+   avis:["neutre","Paul perd une protection immédiatement. Sans solution de remplacement, sa récolte peut baisser et la France importer davantage.","calc"],
+   perd:["Les agriculteurs sans autre solution, surtout les plus endettés.","calc"],
+   gagne:["La santé de ceux qui vivent et travaillent près des champs. L'eau, les abeilles et les oiseaux.","inserm sdes calc"],
+   si:["Interdire aussi les produits importés qui ne respectent pas nos règles, comme le prévoit un programme.","prog"],
+   rallie:[["tondelier","interdiction immédiate des plus nocifs, sortie des autres d'ici 2050","ecoP"]],
+   pour:[["melenchon","glyphosate et néonicotinoïdes, importations comprises","acet"],["glucksmann","glyphosate et néonicotinoïdes","glucksmann/e acetF"]]},
+  {t:"Réduire l'usage de moitié d'ici 2030",
+   avis:["neutre","Cet objectif existe déjà. Prévu pour 2018, il a été repoussé à 2025, puis à 2030.","phyto"],
+   perd:["Les agriculteurs si la baisse est demandée sans aide ni conseil.","calc"],
+   gagne:["Les riverains, l'eau, les insectes et les oiseaux, de plus en plus au fil des années.","calc"],
+   pour:[["villepin","moitié moins d'ici 2030, haies replantées","vilA"]]}],
+ alertes:[
+  ["Édouard Philippe défendait l'interdiction de ces insecticides quand il était Premier ministre. Il accepte maintenant les exceptions.","acetF"],
+  ["Bruno Retailleau : son entourage soutenait les exceptions en septembre 2026. Son projet va plus loin et demande une autorisation. Le droit européen prévoit pourtant un examen par la France.","acetF acet"],
+  ["Jean-Luc Mélenchon et Raphaël Glucksmann : coût de l'aide aux agriculteurs concernés non trouvé sur les pages consultées.","melE glucksmann/e"]]},
+
+{id:"eau", th:"e", court:"Partage de l'eau", forme:"Cas concret", titre:"Qui peut utiliser l'eau quand elle manque ?",
+ scene:"L'été est sec et la rivière très basse. Paul demande une grande réserve, ou méga-bassine : elle serait remplie en hiver en pompant l'eau, pour arroser ses champs en été.",
+ terrain:[["L'agriculture consomme 58 % de l'eau douce consommée en France, et 80 % dans le bassin Adour-Garonne.","sdesEau"],
+  ["Depuis vingt ans, les prélèvements d'eau baissent, sauf ceux de l'agriculture, restés stables en moyenne.","sdesEau"]],
+ options:[
+  {t:"Faciliter la construction de grandes réserves",
+   avis:["neutre","On pompe moins en été. Mais pendant un hiver sec, remplir la réserve peut faire baisser les nappes, selon une étude menée dans les Deux-Sèvres.","acad"],
+   perd:["Les rivières, les poissons et les zones humides les hivers secs. Les agriculteurs qui n'ont pas accès à la réserve.","acad calc"],
+   gagne:["Paul : une récolte plus sûre. Les nappes en été, selon la même étude.","acad calc"],
+   si:["Selon l'Académie d'agriculture : respecter des seuils de pompage été comme hiver, économiser l'eau et la partager équitablement entre tous.","acad"],
+   pour:[["retailleau","stockage reconnu d'intérêt général majeur","lrA"],["lisnard","stocker l'hiver, arroser l'été","lisA"],["philippe","accélérer le stockage agricole","philippe/a"],["zemmour","construire des bassines, texte de 2024","zemE"]]},
+  {t:"Autoriser seulement de petites retenues partagées",
+   avis:["neutre","Chaque retenue change peu la rivière. Mais beaucoup de petites retenues au même endroit finissent par compter.","calc"],
+   perd:["Les agriculteurs dont les cultures demandent beaucoup d'eau.","calc"],
+   gagne:["Paul et ses voisins, qui partagent l'eau stockée.","calc"],
+   pour:[["attal","petites retenues intégrées au paysage","attE"]]},
+  {t:"Arrêter les méga-bassines",
+   avis:["neutre","Paul doit changer de cultures ou accepter de moins bonnes récoltes les étés secs.","calc"],
+   perd:["Les agriculteurs qui irriguent, surtout s'ils sont endettés.","calc"],
+   gagne:["Les rivières, les zones humides et leurs animaux. Les autres habitants qui dépendent de la même eau.","calc"],
+   rallie:[["tondelier","moratoire sur tous les projets","ecoP"]],
+   pour:[["melenchon","moratoire","melenchon/e"],["glucksmann","refus, au profit de solutions locales","glucksmann/e"],["arthaud","opposée aux méga-bassines","arthaud/e"]]},
+  {t:"Réparer d'abord les fuites et réutiliser les eaux usées",
+   avis:["neutre","Un litre d'eau potable sur cinq se perd dans les fuites. Mais cette eau économisée n'arrive pas forcément dans les champs de Paul.","fuites calc"],
+   perd:["Paul, à court terme. Les communes et les usagers, qui paient les travaux.","calc"],
+   gagne:["Les rivières et les nappes, où l'on prélève moins.","calc"],
+   pour:[["attal","1 000 milliards de litres économisés par an d'ici 2035","attPr"],["le-pen","rénovation du réseau","rn24"],["philippe","10 % des eaux usées réutilisées","philippe/a",.5]]}],
+ alertes:[
+  ["L'étude la plus citée sur les grandes réserves porte sur un seul territoire et ne compte pas les effets du changement climatique. Elle ne suffit pas pour conclure dans tout le pays.","acad"],
+  ["Bruno Retailleau : sans réponse de l'administration dans les délais, une réserve serait acceptée d'office.","lrA"]]},
+
+{id:"animaux", th:"e", court:"Animaux d'élevage", forme:"Dilemme", titre:"Comment traiter les animaux d'élevage ?",
+ scene:"Léa élève des porcs dans un grand bâtiment fermé. Ils ne sortent jamais. Elle est endettée et vend à bas prix.",
+ terrain:[["45 % des poules pondeuses vivent en cage. 40 % ont un accès à l'extérieur.","inseeElev"],
+  ["L'élevage de porcs est très concentré : 40 % des exploitations rassemblent 80 % des animaux. Les départements bretons en comptent 7,5 millions.","inseeElev"]],
+ options:[
+  {t:"Interdire l'élevage intensif, les cages et la corrida",
+   avis:["neutre","La viande et les œufs coûteraient plus cher. En Allemagne, un porc mieux logé coûte déjà 20 à 25 € de plus à produire.","porc calc"],
+   perd:["Léa, si sa dette et ses travaux ne sont pas pris en charge. Les familles modestes, si les prix montent.","calc"],
+   gagne:["Des millions d'animaux : de la place et un accès à l'extérieur. Les rivières, avec moins de lisier.","calc"],
+   rallie:[["tondelier","fin des fermes-usines, des cages et de la corrida","ecoP"]],
+   pour:[["melenchon","fin des fermes-usines, des poules et lapins en batterie et de la corrida","melE"]]},
+  {t:"Sortir des cages par étapes, avec toute l'Europe",
+   avis:["neutre","Il faut convaincre les autres pays. Les animaux peuvent attendre longtemps.","calc"],
+   perd:["Les animaux qui restent en cage pendant les négociations.","calc"],
+   gagne:["Les éleveurs : du temps, et les mêmes règles pour leurs concurrents européens.","calc"],
+   pour:[["glucksmann","fin des cages et de l'élevage pour la fourrure","glucksmann/a"]]},
+  {t:"Filmer les abattoirs et créer un label bien-être",
+   avis:["neutre","L'abattage est mieux surveillé, mais la vie en élevage change peu. La vidéo a été jugée utile, sur cinq abattoirs volontaires seulement.","abat calc"],
+   perd:["Les animaux élevés en bâtiment fermé, dont le quotidien change peu. Les petits abattoirs, qui paient l'équipement.","calc"],
+   gagne:["Les animaux à l'abattoir, et les acheteurs mieux informés.","calc"],
+   pour:[["dupont-aignan","vidéo obligatoire et label","dlfE"]]},
+  {t:"Alléger les règles des élevages pour rester compétitif",
+   avis:["neutre","Des élevages plus grands produisent plus de lisier au même endroit. L'eau peut être plus polluée si les contrôles baissent.","calc"],
+   perd:["Les riverains, les rivières et les petits élevages. Les animaux, si leurs conditions de vie passent après les coûts.","calc"],
+   gagne:["Léa : moins de démarches et de frais, et la possibilité de s'agrandir.","calc"],
+   pour:[["retailleau","contrôles lourds réservés aux sites les plus à risque","lrA"],["lisnard","suspendre les règles animales plus strictes qu'en Europe","lisN"],["zemmour","refus de nouvelles règles européennes sur le bien-être animal, texte de 2024","zemE",.5]]}],
+ alertes:[
+  ["Chasse : Jean-Luc Mélenchon et Les Écologistes veulent interdire les pratiques jugées cruelles, comme la chasse à courre. Le parti d'Éric Zemmour défendait la chasse en 2024. Pour les autres, position non trouvée.","melE ecoP zemE"],
+  ["Nicolas Dupont-Aignan veut aussi négocier avec les cultes un abattage avec étourdissement. Cela toucherait la viande halal et casher.","dlfE calc"],
+  ["Marine Le Pen : son programme écologique est annoncé pour plus tard. Sa position de 2027 sur les animaux n'a pas été trouvée.","le-pen/e"]]},
+
+{id:"mer", th:"e", court:"Mers et fonds marins", forme:"Dilemme", titre:"Jusqu'où protéger la mer ?",
+ scene:"Yann pêche au chalut, un grand filet qui racle le fond. Il pêche parfois dans une zone dite « protégée ». Son métier nourrit sa famille, mais il abîme les fonds marins.",
+ terrain:[["En 2024, 80 populations de poissons sur 140 étaient pêchées durablement, contre 18 sur 101 en 2000.","poisson"],
+  ["En volume pêché, la part durable stagne autour de 45 à 50 %, malgré moins de pêche, selon une chercheuse de l'Ifremer.","poisson"]],
+ options:[
+  {t:"Interdire les pêches destructrices et éloigner les navires géants des côtes",
+   avis:["neutre","Yann devrait changer de métier ou de matériel. Les chaluts et les dragues rapportent environ la moitié du poisson pêché dans l'Hexagone.","amp"],
+   perd:["Les marins et les ports qui vivent du chalut, surtout sans aide pour changer.","calc"],
+   gagne:["Les fonds marins, les poissons et les animaux pris par erreur dans les filets. Les petits pêcheurs, si le poisson revient.","chalut calc"],
+   rallie:[["tondelier","pas de chalut près des côtes, fin accélérée dans les aires protégées","ecoP"]],
+   pour:[["melenchon","fin des pêches destructrices, pas de navires-usines à moins de 12 milles","melO"],["glucksmann","pas de méga-chalutiers près des côtes","glucksmann/a"]]},
+  {t:"Agrandir les zones protégées et mieux les protéger",
+   avis:["neutre","Une zone « protégée » ne protège pas toujours : en 2025, 0,1 % des eaux de métropole étaient en protection forte, avec un objectif de 4 %.","amp"],
+   perd:["Yann, s'il pêche dans une zone qui devient interdite.","calc"],
+   gagne:["Les poissons : sans aucune pêche, leur masse est en moyenne près de huit fois plus élevée, selon dix études. Les pêcheurs voisins peuvent aussi y gagner.","reserve"],
+   rallie:[["tondelier","30 % des eaux, avec des zones sans pêche","ecoP"]],
+   pour:[["dupont-aignan","30 % des eaux, dont 15 % en protection forte","dlfE"],["melenchon","protection renforcée et nouvelles zones, sans chiffre","melO"],["glucksmann","faire respecter les zones actuelles","glucksmann/a",.5]]},
+  {t:"Ne pas ajouter de règles pour les pêcheurs",
+   avis:["neutre","Les fonds continueraient de s'abîmer. En 2024, seule la moitié du poisson débarqué venait de populations pêchées durablement.","chalut poisson"],
+   perd:["Les fonds marins et les poissons. Puis les pêcheurs eux-mêmes, si le poisson manque.","calc"],
+   gagne:["Yann, tout de suite : il garde son métier et son matériel.","calc"],
+   pour:[["le-pen","pause réglementaire pour les pêcheurs, texte de 2024","rnE",.5]]}],
+ alertes:[
+  ["Nicolas Dupont-Aignan veut étendre les zones protégées et dissoudre l'Office français de la biodiversité. Il faudra dire qui les surveille.","dlfE dupont-aignan/e"],
+  ["Mines au fond des mers : seuls Jean-Luc Mélenchon et les Écologistes demandent un moratoire dans les programmes consultés.","melO ecoP"]]},
+
+{id:"sol", th:"m", court:"Droit du sol", forme:"Cas concret", titre:"Yanis sera-t-il français ?",
+ scene:"Yanis est né à Lille de parents étrangers, en règle. Il a fait toute sa scolarité en France. Aujourd'hui, il devient français à 18 ans s'il vit en France et y a vécu au moins cinq ans depuis ses 11 ans.",
+ terrain:[["8 millions d'immigrés vivent en France, soit 11,6 % de la population. Un sur trois est devenu français.","insee26"],
+  ["Enfants d'immigrés nés en France : 25 % disent avoir subi une discrimination en cinq ans, contre 17 % de l'ensemble des 18-59 ans.","insee26"]],
+ options:[
+  {t:"Garder la règle actuelle",
+   avis:["neutre","Yanis devient français à 18 ans, ou dès 13 ans si ses parents le demandent. Jusque-là, il est étranger.","sp295"],
+   perd:["Les jeunes nés en France qui ont vécu longtemps ailleurs : ils doivent demander une naturalisation.","sp295"],
+   gagne:["Yanis : il devient français sans longue démarche, dans le pays où il a grandi.","sp295"],
+   pour:[["attal","maintien dans l'Hexagone","attal/m"],["roussel","refus de toute remise en cause","roussel/m"]]},
+  {t:"Rendre français dès la naissance tout enfant né en France, Mayotte comprise",
+   avis:["neutre","Yanis serait français dès sa naissance. À Mayotte, où la règle a été durcie en 2018 puis en 2025, on reviendrait à la même règle que partout.","senM"],
+   perd:["Aucun groupe chiffré. Des enfants nés en France mais élevés ailleurs seraient aussi français.","calc"],
+   gagne:["Les enfants nés et élevés en France : aucun risque de se retrouver sans papiers à 18 ans.","calc"],
+   rallie:[["tondelier","droit du sol garanti, Mayotte comprise","tondelier/m"]],
+   pour:[["melenchon","droit du sol intégral dès la naissance, partout","melenchon/m"]]},
+  {t:"Supprimer le droit du sol : la nationalité se demande par naturalisation",
+   avis:["grave","Yanis resterait étranger dans le pays où il est né et a grandi. Sans titre de séjour à 18 ans, il pourrait être expulsé.","sp295 calc"],
+   perd:["Les jeunes nés en France de parents étrangers. Ils dépendraient d'une naturalisation, accordée au cas par cas, et moins souvent en 2025.","natu"],
+   gagne:["Ceux qui veulent que la nationalité soit toujours une démarche demandée et contrôlée.","calc"],
+   pour:[["le-pen","suppression du droit du sol","le-pen/m"],["retailleau","abolition du droit du sol","retailleau/m"],["dupont-aignan","suppression par référendum, naturalisation après 10 ans","dupont-aignan/m"],["lisnard","fin de l'acquisition automatique","lisnard/m",.5],["zemmour","suppression (texte de 2022)","zemDS",.5]]}],
+ alertes:[
+  ["À Mayotte, le durcissement de 2018 a fait passer les acquisitions par le droit du sol de près de 3 000 à 800 par an, sans freiner les arrivées, selon le Sénat.","senM"],
+  ["Éric Zemmour : aucun programme 2027 publié sur la nationalité. Sa position vient de sa campagne de 2022.","zemDS"],
+  ["Gabriel Attal défend le droit du sol dans l'Hexagone, sans préciser ce qu'il prévoit à Mayotte.","attal/m"],
+  ["Jean-Luc Mélenchon : la mesure vient de l'édition 2025 de son programme.","melenchon/m"]]},
+
+{id:"prestations", th:"m", court:"Aides et nationalité", forme:"Mise en situation", titre:"Aminata doit-elle toucher les allocations familiales ?",
+ scene:"Aminata est aide-soignante, en France depuis trois ans avec un titre de séjour. Elle paie ses impôts et ses cotisations. Elle élève seule ses deux enfants, nés ici.",
+ terrain:[["Selon les études réunies par le Conseil d'analyse économique, les immigrés pèsent peu sur les finances publiques : entre -0,5 % et +0,5 % de la richesse produite.","caeImm"],
+  ["En Île-de-France, 54 % des aides à domicile et 76 % des agents de propreté sont immigrés.","insee26"]],
+ options:[
+  {t:"Les réserver aux Français, ou aux familles dont un parent est français",
+   loi:["Contraire à la Constitution : en 1990, le Conseil constitutionnel a censuré une aide réservée aux Français, au nom de l'égalité.","cc90"],
+   avis:["grave","Aminata perdrait 152 € par mois, alors qu'elle cotise comme ses collègues.","caf cc90"],
+   perd:["Les familles étrangères en règle et leurs enfants, même nés en France. Les Français d'origine étrangère ne sont pas concernés : ils sont français.","calc"],
+   gagne:["Le budget public. Aucun chiffrage indépendant n'a été trouvé.","calc"],
+   pour:[["zemmour","aides non contributives et allocations familiales réservées aux Français","zemmour/m"],["le-pen","allocations familiales réservées aux foyers dont un parent est français","le-pen/m"],["dupont-aignan","suppression des aides non contributives aux étrangers","dupont-aignan/m"]],
+   contre:{arthaud:"arthaud/m"}},
+  {t:"Les verser seulement après cinq ans de résidence ou de travail",
+   loi:["En 2024, le Conseil constitutionnel a refusé une mesure proche : une attente aussi longue porte trop atteinte au droit à la protection sociale.","rip24"],
+   avis:["grave","Aminata perdrait 152 € par mois pendant encore deux ans, alors qu'elle cotise déjà.","caf rip24"],
+   perd:["Les familles étrangères arrivées depuis peu, souvent modestes, pendant cinq ans.","calc"],
+   gagne:["Le budget public. Aucun chiffrage indépendant n'a été trouvé.","calc"],
+   pour:[["retailleau","cinq ans de résidence légale et d'activité","retailleau/m"],["lisnard","cinq ans de résidence régulière","lisnard/m"],["le-pen","cinq ans de travail pour les aides de solidarité","le-pen/m",.5]]},
+  {t:"Aligner les aides aux étrangers sur la moyenne européenne",
+   avis:["neutre","Le niveau visé n'est pas précisé : impossible de dire combien Aminata perdrait.","calc"],
+   perd:["Les familles étrangères en règle, d'un montant encore inconnu.","calc"],
+   gagne:["Le budget public, d'un montant inconnu.","calc"],
+   pour:[["philippe","aides aux étrangers alignées sur la moyenne européenne","philippe/m"]]},
+  {t:"Les mêmes droits pour toutes les personnes en règle",
+   avis:["neutre","C'est la règle actuelle. Aminata garde ses 152 € par mois.","caf"],
+   perd:["Les contribuables, qui financent ces aides.","calc"],
+   gagne:["Aminata et ses enfants. Les familles en règle sont traitées pareil, quelle que soit leur nationalité.","calc"],
+   pour:[["arthaud","opposée à toute préférence nationale","arthaud/m"]]}],
+ alertes:[
+  ["Bruno Retailleau reprend une mesure que le Conseil constitutionnel a refusée à son parti en 2024. Il a jugé alors que le Conseil « outrepasse son rôle ».","rip24 retaCC"],
+  ["Marine Le Pen attend environ 15 milliards d'économies dès la première année. Éric Zemmour annonce 15 à 20 milliards sur les aides. Aucun chiffrage indépendant trouvé.","le-pen/m zemmour/m"]]},
+
+{id:"regul", th:"m", court:"Sans-papiers", forme:"Dilemme", titre:"Que faire pour Moussa, sans papiers ?",
+ scene:"Moussa est arrivé avec un visa, qui a expiré. Depuis cinq ans, il est plongeur dans un restaurant, payé sans contrat. Entre 600 000 et 900 000 personnes vivraient sans papiers en France.",
+ terrain:[["Les étrangers sont 17 % des personnes mises en cause par la police, pour 8 % de la population. L'âge, la pauvreté et des contrôles plus fréquents expliquent une partie de l'écart.","cepii25 cepii23"],
+  ["Aucune des études réunies par le CEPII ne trouve d'effet de l'immigration sur le taux moyen de délinquance. En Italie, obtenir des papiers a divisé par deux le risque d'infraction l'année suivante.","cepii25"]],
+ options:[
+  {t:"Régulariser toutes les personnes sans papiers",
+   avis:["neutre","Entre 600 000 et 900 000 personnes recevraient un titre de séjour. Aucune estimation de l'effet sur les arrivées futures n'a été trouvée.","rodw"],
+   perd:["Les employeurs qui profitent du travail non déclaré.","calc"],
+   gagne:["Toutes ces personnes : un contrat, le salaire minimum, des cotisations, et la fin de la peur des contrôles.","calc"],
+   pour:[["arthaud","régularisation de tous","arthaud/m"]]},
+  {t:"Régulariser ceux qui travaillent, étudient ou ont des enfants à l'école",
+   avis:["neutre","En Espagne, en 2005, près de 600 000 travailleurs ont été régularisés. Chacun a rapporté environ 4 000 € de cotisations par an, sans hausse visible des dépenses ni appel d'air mesuré.","esade"],
+   perd:["Les employeurs qui profitent du travail non déclaré. Ceux qui n'entrent dans aucun critère restent sans papiers.","calc"],
+   gagne:["Moussa : un contrat, des droits et des cotisations pour sa retraite. Les caisses publiques, qui encaissent ces cotisations.","esade"],
+   rallie:[["tondelier","travailleurs, étudiants et parents d'enfants scolarisés","tondelier/m"]],
+   pour:[["melenchon","travailleurs, étudiants et parents d'enfants scolarisés","melenchon/m"],["roussel","travailleurs et familles d'enfants scolarisés","roussel/m"],["glucksmann","travailleurs sans papiers","glucksmann/m",.5]]},
+  {t:"Garder le cas par cas, sans régularisation massive",
+   avis:["neutre","C'est la règle actuelle. En 2025, les régularisations ont baissé de 10 %.","regu25"],
+   perd:["Moussa, s'il n'entre pas dans les critères : il reste payé sans contrat ni protection.","calc"],
+   gagne:["Ceux qui veulent garder le contrôle de chaque dossier.","calc"],
+   pour:[["philippe","pas de régularisation massive sans accord européen","philippe/m"],["attal","régularisations coordonnées en Europe","attal/m",.5]]},
+  {t:"Punir le séjour sans papiers et expulser",
+   loi:["Contraire au droit européen : la Cour de justice de l'Union européenne interdit la prison pour le seul séjour irrégulier, tant que l'expulsion n'a pas été menée.","cjue"],
+   avis:["grave","Moussa risquerait la prison, puis l'expulsion. En 2025, 24 985 personnes ont été éloignées de force, pour 600 000 à 900 000 sans papiers estimés.","ch25 rodw"],
+   perd:["Les personnes sans papiers et leurs familles, parfois installées depuis des années. Les secteurs qui les emploient, comme la restauration.","calc"],
+   gagne:["Ceux qui veulent que le séjour sans titre soit sanctionné.","calc"],
+   pour:[["dupont-aignan","délit de séjour irrégulier, prison ferme","dupont-aignan/m"],["lisnard","délit rétabli, rétention jusqu'à 24 mois","lisnard/m"],["le-pen","délit de séjour irrégulier","le-pen/m"],["zemmour","renvoi des personnes sans papiers","zemmour/m"]]}],
+ alertes:[
+  ["La Cour de justice de l'Union européenne interdit la prison pour le seul séjour irrégulier tant que la procédure d'expulsion n'est pas allée au bout. Nicolas Dupont-Aignan, David Lisnard et Marine Le Pen veulent pourtant ce délit.","cjue"],
+  ["Raphaël Glucksmann veut régulariser les travailleurs et faire appliquer les obligations de quitter le territoire. Il ne dit pas combien de personnes seraient concernées.","glucksmann/m"],
+  ["Nathalie Arthaud : aucun chiffrage ni calendrier trouvé pour la régularisation de tous.","arthaud/m"]]},
+
+{id:"asile", th:"m", court:"Droit d'asile", forme:"Mise en situation", titre:"Comment traiter la demande d'Hamid ?",
+ scene:"Hamid est journaliste. Menacé de mort dans son pays, il a fui et traversé la mer. En 2025, environ 3 400 personnes sont mortes ou ont disparu sur les routes maritimes vers l'Europe.",
+ terrain:[["Au Royaume-Uni, des réfugiés privés du droit de travailler ont fait monter les vols. Des immigrés venus avec un visa de travail les ont fait baisser.","cepii25"],
+  ["27 % des immigrés venus d'Afrique guinéenne ou centrale disent être partis pour fuir l'insécurité ou des troubles politiques.","insee26"]],
+ options:[
+  {t:"N'accepter les demandes que dans une ambassade, avant le départ",
+   loi:["Contraire à la Convention de Genève, pour qui un réfugié est une personne hors de son pays, et au droit d'asile inscrit dans le préambule de la Constitution.","geneve preamb"],
+   avis:["grave","Hamid devrait demander protection depuis le pays même où il est menacé, avant d'avoir pu fuir.","geneve"],
+   perd:["Les personnes persécutées qui ne peuvent pas atteindre une ambassade sans danger.","calc"],
+   gagne:["Ceux qui veulent moins de demandes déposées en France.","calc"],
+   pour:[["le-pen","demandes dans les ambassades et consulats","le-pen/m"],["dupont-aignan","demandes seulement aux frontières","dupont-aignan/m",.5]]},
+  {t:"Trier plus vite, avec une liste de pays sûrs et des centres de retour hors d'Europe",
+   avis:["neutre","Si son pays est classé « sûr », Hamid aurait moins de temps et de garanties pour prouver la menace. Sinon, peu de changement pour lui.","calc"],
+   perd:["Les personnes menacées qui viennent d'un pays classé sûr, comme certains opposants ou certaines minorités.","calc"],
+   gagne:["Ceux qui attendent des décisions plus rapides et plus de départs des personnes refusées.","calc"],
+   pour:[["philippe","pays sûrs votés chaque année, fin de l'asile à vie, centres de retour","philippe/m"],["retailleau","centres de retour dans des pays tiers","retailleau/m",.5]],
+   contre:{attal:"attal/m", roussel:"roussel/m"}},
+  {t:"Créer un sauvetage européen en mer et répartir les demandeurs entre pays",
+   avis:["neutre","Il faut l'accord des autres pays européens, aujourd'hui divisés sur le partage des demandeurs.","calc"],
+   perd:["Les pays qui devraient accueillir plus qu'aujourd'hui.","calc"],
+   gagne:["Hamid et les personnes en mer : moins de morts. Les pays d'arrivée, comme l'Italie ou la Grèce, moins seuls.","morts calc"],
+   rallie:[["tondelier","agence européenne de sauvetage, répartition selon la population et la richesse","tondelier/m"]],
+   pour:[["glucksmann","force européenne de sauvetage, fin du système de Dublin","glucksmann/m"],["melenchon","suspension du système de Dublin","melenchon/m",.5]]},
+  {t:"Laisser travailler les demandeurs d'asile dès leur demande",
+   avis:["neutre","Aujourd'hui, Hamid doit attendre six mois avant de pouvoir demander une autorisation de travail.","asTrav"],
+   perd:["Aucun groupe chiffré.","calc"],
+   gagne:["Hamid : un salaire et moins besoin d'aides. Les employeurs qui manquent de bras.","calc"],
+   rallie:[["tondelier","droit au travail dès le dépôt de la demande","tondelier/m"]],
+   pour:[["glucksmann","droit au travail dès l'enregistrement de la demande","glucksmann/m"]]}],
+ alertes:[
+  ["Marine Le Pen : une demande d'asile déposée depuis le pays d'origine ne correspond pas à la définition du réfugié de la Convention de Genève.","geneve le-pen/m"],
+  ["Jean-Luc Mélenchon veut suspendre seul le règlement de Dublin. Un règlement européen s'impose pourtant à la France tant qu'il n'est pas changé.","melenchon/m ue288"],
+  ["Raphaël Glucksmann veut remplacer ce règlement avec les autres pays européens. Le coût d'un sauvetage européen n'est pas chiffré.","glucksmann/m"]]},
+
+{id:"entrees", th:"m", court:"Combien d'arrivées ?", forme:"QCM", titre:"Combien de personnes accueillir chaque année ?",
+ scene:"En 2025, la France a délivré 384 000 premiers titres de séjour : 31 % pour les études, 24 % pour la famille, 23 % pour protéger des personnes menacées, 14 % pour le travail. Que veux-tu ?",
+ terrain:[["11 % des médecins ont un diplôme obtenu à l'étranger, contre 7 % en 2012. En Île-de-France, plus d'une aide à domicile sur deux est immigrée.","cadu insee26"],
+  ["73 % des Français surestiment la part des immigrés, souvent de deux à trois fois. L'institut qui l'a mesuré y voit l'effet d'un « bombardement médiatico-politique ».","credoc"]],
+ options:[
+  {t:"Arrêter l'immigration légale et renvoyer des étrangers en règle",
+   loi:["Contraire à la Constitution, qui garantit le droit d'asile, et au droit de vivre en famille reconnu par le Conseil d'État.","preamb ce78"],
+   avis:["grave","Des étrangers en règle seraient renvoyés, même après des années de travail et de cotisations, par exemple après un an de chômage. Des familles seraient séparées.","calc"],
+   perd:["Les étrangers en règle et leurs proches, parfois français. Les métiers qui emploient beaucoup d'immigrés : près de 4 employés de maison sur 10.","dares"],
+   gagne:["Ceux qui veulent le moins d'étrangers possible en France.","calc"],
+   pour:[["zemmour","arrêt de l'immigration légale et « remigration »","zemmour/m"]]},
+  {t:"La diviser au moins par deux et suspendre le regroupement familial",
+   loi:["En 1978, le Conseil d'État a annulé une suspension du regroupement familial : vivre en famille est un droit, y compris pour les étrangers en règle.","ce78"],
+   avis:["grave","Des étrangers en règle ne pourraient plus faire venir leur conjoint et leurs enfants pendant cinq ans.","ce78"],
+   perd:["Les familles séparées. Les étudiants étrangers, premier motif d'arrivée, et les universités qui les accueillent.","calc"],
+   gagne:["Ceux qui veulent beaucoup moins d'arrivées.","calc"],
+   pour:[["philippe","division par deux, regroupement familial suspendu","philippe/m"],["lisnard","titres divisés par huit, 80 000 entrées par an","lisnard/m"],["retailleau","forte réduction par référendum","retailleau/m",.5],["le-pen","regroupement familial durci","le-pen/m",.5]]},
+  {t:"Fixer des quotas votés par le Parlement, selon les besoins",
+   avis:["neutre","Le nombre dépendrait des votes. Les personnes menacées ne peuvent pas entrer dans un quota : l'asile est un droit.","geneve calc"],
+   perd:["Les étrangers qui ne correspondent pas aux métiers ou aux pays choisis.","calc"],
+   gagne:["Les secteurs qui manquent de bras, si les quotas suivent leurs besoins.","calc"],
+   pour:[["attal","quotas votés tous les deux ans, système à points","attal/m"],["bertrand","quotas migratoires","bertrand/m"],["dupont-aignan","quotas d'étudiants par filière et par pays","dupont-aignan/m",.5]]},
+  {t:"Faciliter les visas et donner plus souvent des titres de dix ans",
+   avis:["neutre","Ceux qui vivent déjà ici auraient une situation plus stable. Le nombre d'arrivées en plus n'a pas été estimé.","calc"],
+   perd:["Ceux qui veulent moins d'arrivées. Les services d'accueil, si leurs moyens ne suivent pas.","calc"],
+   gagne:["Les étrangers en règle : moins de démarches et moins de risque de perdre leurs papiers.","calc"],
+   pour:[["melenchon","visas facilités, titre de dix ans comme référence","melenchon/m"],["arthaud","liberté de circulation et d'installation","arthaud/m"]]}],
+ alertes:[
+  ["David Lisnard vise 80 000 entrées par an, études comprises. En 2025, les titres pour études étaient à eux seuls environ 118 000.","lisnard/m t25"],
+  ["Éric Zemmour parle de 500 000 entrées légales par an. Le ministère de l'Intérieur compte 384 000 premiers titres de séjour en 2025.","zemmour/m regu25"],
+  ["Édouard Philippe veut suspendre le regroupement familial. Au sens strict, il ne représente que 5 % des titres : cela ne suffit pas à diviser l'immigration par deux.","philippe/m ined"],
+  ["Jean-Luc Mélenchon : aucune estimation du nombre d'arrivées en plus dans son programme.","melenchon/m"]]}
+];
+
+/* ---------- CALCULS ---------- */
+/* Accord d'un candidat sur une question : 1, .5, 0, ou null si sa position est inconnue. */
+function accord(q, choix, c){
+  const p = q.options[choix].pour.find(x => x[0]===c);
+  if (p) return p[3] ?? 1;
+  if (c in (q.options[choix].contre||{})) return 0;
+  return q.options.some((o,n) => n!==choix && o.pour.some(x => x[0]===c)) ? 0 : null;
+}
+/* Classement : part d'accord sur les positions connues. Il faut connaître au moins la moitié des positions pour être classé. */
+function classement(qs, rep){
+  const tous = Object.keys(CANDIDATS).map(c => {
+    const v = qs.map(q => accord(q, rep[q.id], c)).filter(x => x!==null);
+    const pts = v.reduce((a,b) => a+b, 0);
+    return {c, pts, connus:v.length, part:v.length ? pts/v.length : 0, classe:v.length*2 >= qs.length};
+  });
+  return tous.sort((a,b) => b.classe-a.classe || b.part-a.part || b.connus-a.connus || a.c.localeCompare(b.c));
+}
+function tensions(r){
+  const t = [], dep = (r.gel===2)+(r.age<2)+(r.petites<2)+(r.usure<2)+(r.aides!==1)+(r.remb===0)+(r.hopital===0)+(r.arrets===3);
+  if (dep>=3 && r.paie===4) t.push("Tu choisis plusieurs dépenses nouvelles et tu acceptes le déficit. Les générations suivantes paieraient la différence.");
+  if (dep>=3 && r.paie===3) t.push("Tu comptes sur les très grandes fortunes pour plusieurs dépenses. À 20 milliards, cela en finance une partie. À 2 ou 3 milliards, il faudra une autre recette.");
+  if (r.age<2 && r.paie===0) t.push("Un départ plus tôt coûte au moins 13 milliards par an. Un point de cotisation en rapporte au mieux 7,6 : il en faudrait plusieurs.");
+  if (r.age<2 && r.paie===1) t.push("Un départ plus tôt coûte au moins 13 milliards par an. Aucun chiffrage trouvé ne montre que les hauts salaires et le capital suffiraient à les payer.");
+  if (r.age<2 && r.paie===2) t.push("Un départ plus tôt coûte au moins 13 milliards par an : difficile à payer par les seuls retraités aisés.");
+  if (r.gel===0 && r.petites<2) t.push("Tu gèles toutes les pensions et tu relèves les plus petites : une mesure annule en partie l'autre.");
+  if (r.age===2 && r.usure===2) t.push("Tu recules l'âge sans exception : l'effort pèse surtout sur ceux qui vivent le moins longtemps.");
+  if (r.capi===0 && r.paie===0) t.push("Cotisations en hausse et épargne obligatoire s'additionnent sur la même fiche de paie.");
+  if (r.salaires===1 && r.paie===0) t.push("Tu baisses les prélèvements sur les salaires d'un côté et tu les augmentes de l'autre.");
+  if (r.heritage===1 && r.paie===3) t.push("Tu taxes les grandes fortunes de leur vivant, mais tu allèges l'impôt quand elles se transmettent.");
+  if (r.salaires===1 && r.paie===4) t.push("Baisser la CSG en acceptant le déficit creuse un trou de plus dans la protection sociale.");
+  if (r.salaires===1 && (r.remb===0 || r.hopital===0)) t.push("Tu demandes plus à la Sécu ou à l'hôpital, et tu baisses la CSG ou les cotisations qui les financent.");
+  if (r.hopital===0 && r.ame===0) t.push("Tu veux soulager l'hôpital, mais des malades soignés plus tard risquent d'arriver aux urgences.");
+  if (r.usure===0 && r.arrets<2) t.push("Tu protèges les métiers usants pour la retraite, mais ces salariés, souvent plus malades, perdraient plus en cas d'arrêt.");
+  if (r.energie===2 && r.voiture===0) t.push("Tu électrifies les voitures et tu fermes les centrales nucléaires : il faut encore plus d'éolien, de solaire et d'économies d'énergie.");
+  if (r.energie===1 && r.voiture===1) t.push("Tu freines les renouvelables et tu gardes les voitures thermiques : il reste peu de moyens de réduire vite le pétrole et la pollution.");
+  if (r.eau===2 && r.animaux===3) t.push("Tu protèges l'eau des grandes réserves, mais des élevages plus grands produisent plus de lisier, qui peut la polluer.");
+  if (r.pesticides===2 && r.mer===2) t.push("Tu protèges la nature dans les champs, mais tu laisses les pêches qui abîment les fonds marins.");
+  if (r.sol===2 && r.prestations===0) t.push("Tu supprimes le droit du sol et tu réserves les allocations aux Français : des enfants nés et élevés en France n'y auraient droit ni par eux-mêmes ni par leurs parents.");
+  if (r.entrees===2 && r.regul===3) t.push("Tu veux choisir l'immigration selon les besoins de travail, mais tu expulses des personnes qui travaillent déjà ici, comme Moussa.");
+  return t;
+}
+
+/* ---------- AFFICHAGE ---------- Tout reste en mémoire vive : recharger ou fermer la page efface tout. */
+const page = document.getElementById("page");
+const COURT = c => CANDIDATS[c].split(" (")[0];
+let rep, i, revue, notes;
+const $ = s => page.querySelector(s);
+const n = ids => ids.split(" ").map(id => { let k = notes.indexOf(id); if (k<0) k = notes.push(id)-1; return ` <a class="note" href="#n${k+1}" aria-label="Source ${k+1}">(${k+1})</a>`; }).join("");
+function montre(fabrique){
+  notes = [];
+  const html = fabrique().replace(/ ([?:;!»%€])/g, "\u00a0$1").replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // pas de coupure dans « 2 000 € »
+  page.innerHTML = html + (notes.length ? `<section class="notes"><h2>Sources</h2><ol>${notes.map((id,k) => `<li id="n${k+1}">${SRC[id][1] ? `<a href="${SRC[id][1]}" target="_blank" rel="noopener noreferrer">${SRC[id][0]}</a>` : SRC[id][0]}</li>`).join("")}</ol></section>` : "");
+  scrollTo(0,0); const h=$("h1"); h.tabIndex=-1; h.focus({preventScroll:true});
+}
+const clic = (s,f) => page.querySelectorAll(s).forEach(b => b.onclick = () => f(b));
+const entete = q => `<div class="barre"><p><span>${THEMES[q.th]}, ${q.forme==="QCM" ? "QCM" : q.forme.toLowerCase()}</span><span>${i+1} sur ${Q.length}</span></p><progress value="${i+1}" max="${Q.length}" aria-label="Question ${i+1} sur ${Q.length}"></progress></div>`;
+const boutons = (q,sel) => q.options.map((o,k) => `<button class="choix" data-k="${k}" aria-pressed="${k===sel}">${o.t}</button>`).join("");
+const PANNEAU = '<svg viewBox="0 0 24 24" role="img" aria-label="Attention"><path d="M12 1.5 .8 21.5h22.4z" fill="#fff"/><path d="M10.9 8h2.2l-.3 7.5h-1.6zM10.8 17h2.4v2.4h-2.4z" fill="#b0000e"/></svg>';
+const loi = o => o.loi ? `<p class="loi">${PANNEAU}<span>${o.loi[0]}${n(o.loi[1])}</span></p>` : "";
+const terrain = (q,c) => q.terrain ? `<section class="terrain ${c}"><h2>Sur le terrain : ce que disent les études</h2><ul>${q.terrain.map(([t,s]) => `<li>${t}${n(s)}</li>`).join("")}</ul></section>` : "";
+const nb = x => String(x).replace(".",",");
+
+function accueil(){
+  rep = {}; i = 0; revue = false;
+  montre(() => `<div class="accueil"><p class="meta">Présidentielle 2027 : retraites, impôts et inégalités, santé, écologie, immigration et nationalité</p>
+  <h1>Et concrètement, ça change quoi ?</h1>
+  <p class="scene">${Q.length} situations. Tu choisis, tu découvres les conséquences, puis tu confirmes ou tu changes d'avis.</p>
+  <p>À la fin, tu vois quel programme est le plus proche de tes réponses. Les candidats restent cachés jusque-là.</p>
+  <div class="actions"><button class="fort" id="go">Commencer</button></div>
+  <p class="meta">Rien n'est enregistré ni envoyé. Fermer ou recharger la page efface tout.</p>
+  <p class="meta">Positions relevées les 11, 15 et 18 décembre 2026, avant la liste officielle des candidats.</p></div>`);
+  clic("#go", question);
+}
+
+function question(){
+  const q = Q[i];
+  montre(() => `${entete(q)}<div class="duo"><div><h1>${q.titre}</h1><p class="scene">${q.scene}</p></div><div class="suite">${boutons(q)}</div></div>`);
+  clic(".choix", b => { const k=+b.dataset.k; rep[q.id] = {premier:k}; consequences(k); });
+}
+
+function consequences(k){
+  const q = Q[i], o = q.options[k], [niv,txt,src] = o.avis;
+  montre(() => `${entete(q)}<div class="duo effets"><div><h1>${o.t}</h1>
+  ${loi(o)}<div class="avis ${niv}">${txt}${n(src)}</div>
+  <dl><div><dt>Qui y perd</dt><dd>${o.perd[0]}${n(o.perd[1])}</dd></div><div><dt>Qui y gagne</dt><dd>${o.gagne[0]}${n(o.gagne[1])}</dd></div>${o.si ? `<div><dt>À quelle condition</dt><dd>${o.si[0]}${n(o.si[1])}</dd></div>` : ""}</dl>
+  ${terrain(q,"bas")}
+  ${o.eco ? `<p class="eco"><strong>Écologie</strong> : ${o.eco[0]}${n(o.eco[1])}</p>` : ""}
+  <div class="actions"><button class="fort" id="ok">Je confirme</button></div></div>
+  <div class="suite">${terrain(q,"haut")}<h2>Ou changer d'avis</h2>${boutons(q,k)}</div></div>`);
+  clic("#ok", () => { rep[q.id].final = k; if (revue || i===Q.length-1) bilan(); else { i++; question(); } });
+  clic(".choix", b => consequences(+b.dataset.k));
+}
+
+function tableau(l, total){
+  return `<table><thead><tr><th>Candidat</th><th>Accords</th><th>Proximité</th></tr></thead><tbody>${l.map(x =>
+    `<tr><td>${COURT(x.c)}</td><td>${nb(x.pts)} sur ${x.connus} position${x.connus>1?"s":""} connue${x.connus>1?"s":""}</td><td>${x.classe ? Math.round(x.part*100)+" %" : "non classé"}</td></tr>`).join("")}</tbody></table>`;
+}
+function premiers(l){ const c = l.filter(x => x.classe); return c.length && c[0].part>0 ? c.filter(x => x.part===c[0].part) : []; }
+const noms = l => l.map(x => CANDIDATS[x.c]).join(", ");
+const soutiens = l => l.flatMap(x => Object.values(RALLIES).filter(a => a.vers===x.c).map(a => `<p class="meta">${COURT(x.c)} représente aussi ${a.nom} : candidature retirée et ralliement le ${a.date}.${n(a.src)}</p>`)).join("");
+/* Le candidat soutenu réaliserait l'idée seulement s'il la porte aussi. */
+const idee = (o,[c,d,s]) => { const a = RALLIES[c], v = COURT(a.vers); return `<li><strong>${a.nom.split(" (")[0]}</strong>, ralliement à ${v} : ${d}${n(s)}. ${o.pour.some(p => p[0]===a.vers) ? `${v} va dans le même sens : c'est sa candidature qui porte maintenant cette idée.` : `Idée non trouvée chez ${v} : rien ne garantit qu'elle soit reprise.`}</li>`; };
+
+function bilan(){
+  revue = true;
+  const r = Object.fromEntries(Q.map(q => [q.id, rep[q.id].final]));
+  const total = classement(Q, r), tete = premiers(total), t = tensions(r);
+  const change = Q.filter(q => rep[q.id].premier!==rep[q.id].final).length;
+  montre(() => `<h1>Ton résultat</h1>
+  ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${noms(tete)}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
+  <p class="meta">C'est une proximité sur ${Q.length} questions, pas une consigne de vote.</p>
+  <h2>Par catégorie</h2>
+  <div class="resultat">${Object.entries(THEMES).map(([id,nom]) => { const qs = Q.filter(q => q.th===id), l = classement(qs, r), m = premiers(l);
+    return `<section class="theme"><h3>${nom}</h3><p>${m.length ? `Le plus proche : <strong>${noms(m)}</strong>` : "Aucun programme ne ressort nettement."}</p>${soutiens(m)}${tableau(l.filter(x => x.classe).slice(0, Math.max(3, m.length)))}
+    <details><summary>Voir tous les candidats</summary>${tableau(l)}</details></section>`; }).join("")}</div>
+  <h2>Ce que proposent les programmes</h2>
+  <p>Ouvre une question pour comparer les candidats.</p>
+  ${Object.entries(THEMES).map(([id,nom]) => `<section class="rang"><h3>${nom}</h3><div>${Q.filter(q => q.th===id).map(q => detail(q, r[q.id])).join("")}</div></section>`).join("")}
+  <h2>Ce qui coince dans tes choix</h2>
+  ${t.length ? `<ul>${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
+  <p>${change ? `Les conséquences t'ont fait changer d'avis sur ${change} question${change>1?"s":""}.` : "Tu as gardé tous tes premiers choix."}</p>
+  <details><summary>Comment la proximité est calculée</summary>
+  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Un candidat est classé si au moins la moitié de ses positions sont connues.</p>
+  <p>Pendant le test, un encadré rouge signale que beaucoup de gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté. La règle est la même pour toutes les réponses. Dans les autres catégories, une bulle « Écologie » apparaît quand une réponse touche aussi la nature, le climat ou les animaux.</p>
+  <p>Les positions viennent surtout de programmes-2027.fr, un comparateur non officiel. Certains textes datent de 2024 ou 2025. Treize personnalités sont suivies, d'autres se sont déclarées.</p>
+  <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
+  <div class="actions"><button class="fort" id="raz">Tout effacer et recommencer</button></div>`);
+  clic(".lien", b => { i = Q.findIndex(q => q.id===b.dataset.q); question(); });
+  clic("#raz", accueil);
+}
+
+function detail(q, choix){
+  const vus = new Set(q.options.flatMap(o => [...o.pour.map(p => p[0]), ...Object.keys(o.contre||{})]));
+  const absents = Object.keys(CANDIDATS).filter(c => !vus.has(c)).map(COURT);
+  const ordre = [choix, ...q.options.keys()].filter((x,k,a) => a.indexOf(x)===k);
+  const defaut = c => c + "/r"; // hors retraites, la source est toujours écrite en clair
+  return `<details><summary>${q.court} : ${q.options[choix].t}</summary>
+  ${ordre.map(k => { const o = q.options[k];
+    return `<h3${k===choix?' class="mien"':""}>${o.t}${k===choix?" (ton choix)":""}</h3>${loi(o)}
+    ${o.pour.length ? `<ul>${o.pour.map(([c,d,s,p]) => `<li><strong>${COURT(c)}</strong> : ${d}${p===.5?" (accord partiel)":""}${n(s||defaut(c))}</li>`).join("")}</ul>` : `<p class="meta">Aucun candidat trouvé.</p>`}
+    ${o.rallie ? `<ul>${o.rallie.map(x => idee(o,x)).join("")}</ul>` : ""}
+    ${o.contre ? `<p class="meta">S'y opposent : ${Object.entries(o.contre).map(([c,x]) => COURT(c)+n(x)).join(", ")}.</p>` : ""}`; }).join("")}
+  ${absents.length ? `<p class="meta">Position non trouvée : ${absents.join(", ")}.</p>` : ""}
+  ${q.alertes.length ? `<div class="avis peser" style="font-size:1rem"><b>À vérifier : contradictions, erreurs, oublis</b><ul>${q.alertes.map(([x,s]) => `<li>${x}${n(s)}</li>`).join("")}</ul></div>` : ""}
+  <button class="lien" data-q="${q.id}">Refaire cette question</button></details>`;
+}
+
+/* ---------- AUTOCONTRÔLE ---------- Signale dans la console une donnée manquante ou un calcul faux. */
+const bonnes = s => s.split(" ").every(x => SRC[x]);
+for (const q of Q) {
+  for (const o of q.options) {
+    console.assert(["grave","neutre"].includes(o.avis[0]) && bonnes(o.avis[2]), "Avis : "+o.t);
+    if (o.loi) console.assert(o.loi[0] && bonnes(o.loi[1]) && !/\bcalc\b/.test(o.loi[1]), "Loi sans source : "+o.t);
+    if (o.eco) console.assert(o.eco[0] && bonnes(o.eco[1]), "Écologie : "+o.t);
+    if (o.si) console.assert(o.si[0] && bonnes(o.si[1]) && !/\bcalc\b/.test(o.si[1]), "Condition sans source : "+o.t);
+    for (const k of ["perd","gagne"]) console.assert(o[k][0] && bonnes(o[k][1]), `${k} : ${o.t}`);
+    for (const [c,,s] of o.pour) console.assert(CANDIDATS[c] && (!s || bonnes(s)), "Candidat ou source : "+c);
+    for (const [c,x] of Object.entries(o.contre||{})) console.assert(CANDIDATS[c] && bonnes(x) && !o.pour.some(p => p[0]===c), "Pour et contre : "+c);
+  }
+  for (const o of q.options) for (const [c,d,s] of o.rallie||[]) console.assert(RALLIES[c] && CANDIDATS[RALLIES[c].vers] && d && bonnes(s), "Ralliement : "+c);
+  for (const [t,s] of q.terrain||[]) console.assert(t && bonnes(s) && !/\bcalc\b/.test(s), "Terrain : "+q.court);
+  for (const [,s] of q.alertes) console.assert(bonnes(s), "Alerte : "+q.court);
+}
+{ const q = Q.find(x => x.id==="paie");
+  console.assert(accord(q,3,"melenchon")===1 && accord(q,3,"le-pen")===.5 && accord(q,3,"bertrand")===0 && accord(q,3,"arthaud")===null, "Calcul d'accord"); }
+for (const a of Object.values(RALLIES)) console.assert(CANDIDATS[a.vers] && bonnes(a.src), "Ralliement : "+a.nom);
+accueil();
+</script>
+</body>
+</html>
