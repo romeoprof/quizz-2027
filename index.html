@@ -95,7 +95,8 @@ h2{font-size:2rem}
 .choix{padding:1.2rem 1.4rem}
 .effets .choix{padding:.9rem 1.15rem;font-size:1rem}
 .resultat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}
-.theme{background:var(--carte);border-radius:1.4rem;padding:1.5rem 1.6rem;box-shadow:var(--ombre)}
+.general{max-width:52rem}
+.theme,.general{background:var(--carte);border-radius:1.4rem;padding:1.5rem 1.6rem;box-shadow:var(--ombre)}
 .theme h3{font-size:1.4rem;margin-top:0}
 .theme details{box-shadow:none;padding:0;margin-bottom:0}
 .rang{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:2rem;border-top:1px solid var(--filet);padding:1.2rem 0}
@@ -1775,6 +1776,7 @@ function bilan(){
   ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${tete.map(x => cand(x.c, "", CANDIDATS[x.c])).join(", ")}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
   <p class="meta">C'est une proximité sur ${qs.length} questions, pas une consigne de vote.</p>
   <p>Passe la souris sur le nom d'un candidat, ou touche-le, pour voir vos accords et vos désaccords.</p>
+  ${faits.length>1 ? `<h2>Classement général</h2><section class="general">${tableau(total, "")}</section>` : ""}
   <h2>Par catégorie</h2>
   <div class="resultat">${faits.map(([id,nom]) => { const l = classement(qs.filter(q => q.th===id), r), m = premiers(l);
     return `<section class="theme"><h3>${nom}</h3><p>${m.length ? `Le plus proche : <strong>${noms(m)}</strong>` : "Aucun programme ne ressort nettement."}</p>${soutiens(m)}${tableau(l.filter(x => x.classe).slice(0, Math.max(3, m.length)), id)}
@@ -1786,7 +1788,7 @@ function bilan(){
   ${t.length ? `<ul>${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
   <p>${change ? `Les conséquences t'ont fait changer d'avis sur ${change} question${change>1?"s":""}.` : "Tu as gardé tous tes premiers choix."}</p>
   <details><summary>Comment la proximité est calculée</summary>
-  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Un candidat est classé si au moins la moitié de ses positions sont connues. Pendant le test, l'ordre des réponses est tiré au hasard, pour n'avantager personne.</p>
+  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des réponses est tiré au hasard, pour n'avantager personne.</p>
   <p>Pendant le test, un encadré rouge signale que beaucoup de gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté. La règle est la même pour toutes les réponses. Dans les autres catégories, une bulle « Écologie » apparaît quand une réponse touche aussi la nature, le climat ou les animaux.</p>
   <p>Les positions viennent surtout de programmes-2027.fr, un comparateur non officiel. Certains textes datent de 2024 ou 2025. Treize personnalités sont suivies, d'autres se sont déclarées.</p>
   <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
