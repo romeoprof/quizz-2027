@@ -1684,7 +1684,7 @@ function accueil(){
   <div class="actions"><button class="fort" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
   <p class="meta">Rien n'est enregistré ni envoyé. Fermer ou recharger la page efface tout.</p>
   <p class="meta">Positions relevées les 11, 15 et 18 décembre 2026, avant la liste officielle des candidats.</p></div>`);
-  clic("#go", question);
+  clic("#go", () => { qs = melange(Q); question(); });
   clic("#cat", categories);
 }
 
@@ -1695,7 +1695,7 @@ function categories(){
   <div class="actions"><button class="fort" id="go" disabled>Commencer</button><button class="second" id="retour">Retour</button></div></div></div>`);
   const choisies = () => Q.filter(q => $(`[data-th="${q.th}"]`).getAttribute("aria-pressed")==="true");
   clic(".choix", b => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"); $("#go").disabled = !choisies().length; });
-  clic("#go", () => { qs = choisies(); question(); });
+  clic("#go", () => { qs = melange(choisies()); question(); });
   clic("#retour", accueil);
 }
 
@@ -1766,7 +1766,7 @@ const soutiens = l => l.flatMap(x => Object.values(RALLIES).filter(a => a.vers==
 const idee = (o,[c,d,s]) => { const a = RALLIES[c], v = COURT(a.vers); return `<li><strong>${a.nom.split(" (")[0]}</strong>, ralliement à ${v} : ${d}${n(s)}. ${o.pour.some(p => p[0]===a.vers) ? `${v} va dans le même sens : c'est sa candidature qui porte maintenant cette idée.` : `Idée non trouvée chez ${v} : rien ne garantit qu'elle soit reprise.`}</li>`; };
 
 function bilan(){
-  revue = true;
+  revue = true; qs = Q.filter(q => qs.includes(q)); // résultats dans l'ordre habituel
   const r = Object.fromEntries(qs.map(q => [q.id, rep[q.id].final]));
   const faits = Object.entries(THEMES).filter(([id]) => qs.some(q => q.th===id)), manque = Object.entries(THEMES).filter(([id]) => !qs.some(q => q.th===id)).map(x => x[1]);
   const total = classement(qs, r), tete = premiers(total), t = tensions(r);
@@ -1788,7 +1788,7 @@ function bilan(){
   ${t.length ? `<ul>${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
   <p>${change ? `Les conséquences t'ont fait changer d'avis sur ${change} question${change>1?"s":""}.` : "Tu as gardé tous tes premiers choix."}</p>
   <details><summary>Comment la proximité est calculée</summary>
-  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des réponses est tiré au hasard, pour n'avantager personne.</p>
+  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des questions et des réponses est tiré au hasard, pour n'avantager personne.</p>
   <p>Pendant le test, un encadré rouge signale que beaucoup de gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté. La règle est la même pour toutes les réponses. Dans les autres catégories, une bulle « Écologie » apparaît quand une réponse touche aussi la nature, le climat ou les animaux.</p>
   <p>Les positions viennent surtout de programmes-2027.fr, un comparateur non officiel. Certains textes datent de 2024 ou 2025. Treize personnalités sont suivies, d'autres se sont déclarées.</p>
   <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
