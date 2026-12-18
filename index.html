@@ -137,6 +137,17 @@ h2{font-size:2rem}
 .accueil .actions,.suite .actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .second{background:var(--carte);border:1.5px solid var(--bord);border-radius:2rem;padding:.8rem 1.8rem;font-weight:600;min-height:3.2rem}
 @media (hover:hover){.second:hover{background:var(--accent-fond)}}
+.cand{background:none;border:0;min-height:0;margin:-.6rem 0;padding:.6rem 0;text-align:left;font-weight:600;text-decoration:underline dotted 1.5px;text-underline-offset:.25em}
+.gagnant .cand{font-weight:inherit;line-height:inherit;margin:0;padding:0}
+#bulle{position:fixed;inset:auto;margin:0;width:min(28rem,calc(100vw - 2rem));overflow:auto;overscroll-behavior:contain;border:1px solid var(--filet);border-radius:1.1rem;padding:1rem 1.2rem;background:var(--carte);color:var(--encre);box-shadow:0 4px 12px rgba(0,0,0,.1),0 16px 48px rgba(0,0,0,.18);font-size:1rem;line-height:1.4}
+#bulle p{margin:0}
+#bulle ul{list-style:none;padding:0;margin:.6rem 0}
+#bulle li{display:flex;gap:.7rem;margin:.7rem 0}
+#bulle li b{display:block}
+.logo{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid;font-weight:700;font-size:.95rem;line-height:1}
+.logo.oui{background:#0f5c31;border-color:#0f5c31;color:#fff}
+.logo.demi{color:#0f5c31}
+.logo.non{background:var(--rouge);border-color:var(--rouge);color:#fff}
 .fort:disabled{background:var(--filet);color:var(--doux);cursor:not-allowed;filter:none}
 </style>
 </head>
@@ -1648,9 +1659,10 @@ let rep, i, revue, notes, qs, ordres; // qs : questions du test en cours ; ordre
 const melange = l => { const a = [...l]; for (let k=a.length-1; k>0; k--) { const m = Math.floor(Math.random()*(k+1)); [a[k],a[m]] = [a[m],a[k]]; } return a; };
 const $ = s => page.querySelector(s);
 const n = ids => ids.split(" ").map(id => { let k = notes.indexOf(id); if (k<0) k = notes.push(id)-1; return ` <a class="note" href="#n${k+1}" aria-label="Source ${k+1}">(${k+1})</a>`; }).join("");
+const typo = h => h.replace(/ ([?:;!»%€])/g, "\u00a0$1").replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // pas de coupure dans « 2 000 € »
 function montre(fabrique){
   notes = [];
-  const html = fabrique().replace(/ ([?:;!»%€])/g, "\u00a0$1").replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // pas de coupure dans « 2 000 € »
+  const html = typo(fabrique());
   page.innerHTML = html + (notes.length ? `<section class="notes"><h2>Sources</h2><ol>${notes.map((id,k) => `<li id="n${k+1}">${SRC[id][1] ? `<a href="${SRC[id][1]}" target="_blank" rel="noopener noreferrer">${SRC[id][0]}</a>` : SRC[id][0]}</li>`).join("")}</ol></section>` : "");
   scrollTo(0,0); const h=$("h1"); h.tabIndex=-1; h.focus({preventScroll:true});
 }
@@ -1705,9 +1717,46 @@ function consequences(k){
   clic(".choix", b => consequences(+b.dataset.k));
 }
 
-function tableau(l, total){
+/* Accords et désaccords avec un candidat, sur une catégorie ou sur tout le test (th vide). */
+const cand = (c,th,nom) => `<button class="cand" data-c="${c}" data-th="${th}" aria-label="${nom} : voir vos accords et désaccords">${nom}</button>`;
+function face(c, th){
+  const l = qs.filter(q => !th || q.th===th).map(q => ({q, v:accord(q, rep[q.id].final, c)}));
+  const vus = l.filter(x => x.v!==null).sort((a,b) => b.v-a.v), pts = vus.reduce((a,x) => a+x.v, 0);
+  const idees = ({q,v}) => {
+    const choix = q.options[rep[q.id].final], p = (v ? [choix] : q.options).flatMap(o => o.pour.filter(x => x[0]===c).map(x => `${o.t}<br><span class="meta">${x[1]}${n(x[2]||c+"/r")}</span>`));
+    return p.length ? p.join("<br>") : `S'oppose à ton choix : ${choix.t}${n(choix.contre[c])}`; };
+  const logo = v => v===0 ? '<span class="logo non" role="img" aria-label="Désaccord">✕</span>' : `<span class="logo ${v<1?"demi":"oui"}" role="img" aria-label="${v<1?"Accord partiel":"Accord"}">✓</span>`;
+  return typo(`<p><strong>${CANDIDATS[c]}</strong></p><p class="meta">${th ? THEMES[th]+" : " : ""}${nb(pts)} accord${pts>=2?"s":""} sur ${vus.length} position${vus.length>1?"s":""} connue${vus.length>1?"s":""}</p>
+  <ul>${vus.map(x => `<li>${logo(x.v)}<div><b>${x.q.court}${x.v>0&&x.v<1?" (accord partiel)":""}</b>${idees(x)}</div></li>`).join("")}</ul>
+  ${vus.length<l.length ? `<p class="meta">Position non trouvée : ${l.filter(x => x.v===null).map(x => x.q.court).join(", ")}.</p>` : ""}`);
+}
+function bulles(){
+  const b = $("#bulle"); let delai;
+  const ferme = () => { clearTimeout(delai); if (b.isConnected && b.matches(":popover-open")) b.hidePopover(); };
+  const ouvre = e => {
+    clearTimeout(delai);
+    b.innerHTML = face(e.dataset.c, e.dataset.th); b.scrollTop = 0;
+    b.showPopover({source:e});
+    const r = e.getBoundingClientRect(), bas = innerHeight-r.bottom-16, haut = r.top-16, dessous = bas>=Math.min(b.scrollHeight+2, 320) || bas>=haut;
+    b.style.maxHeight = Math.min(dessous ? bas : haut, 544)+"px";
+    b.style.left = Math.max(16, Math.min(r.left, document.documentElement.clientWidth-b.offsetWidth-16))+"px";
+    b.style.top = (dessous ? r.bottom+4 : r.top-4-b.offsetHeight)+"px";
+  };
+  const plusTard = (f,ms) => { clearTimeout(delai); delai = setTimeout(f, ms); };
+  page.querySelectorAll(".cand").forEach(e => {
+    e.onclick = () => ouvre(e);
+    e.onpointerenter = x => { if (x.pointerType==="mouse") plusTard(() => e.isConnected && ouvre(e), 120); };
+    e.onpointerleave = x => { if (x.pointerType==="mouse") plusTard(ferme, 300); };
+  });
+  b.onpointerenter = () => clearTimeout(delai); // laisse le temps d'aller lire ou défiler dans la bulle
+  b.onpointerleave = x => { if (x.pointerType==="mouse") plusTard(ferme, 300); };
+  b.onclick = x => { if (x.target.closest("a")) ferme(); };
+  document.onscroll = ferme;
+}
+
+function tableau(l, th){
   return `<table><thead><tr><th>Candidat</th><th>Accords</th><th>Proximité</th></tr></thead><tbody>${l.map(x =>
-    `<tr><td>${COURT(x.c)}</td><td>${nb(x.pts)} sur ${x.connus} position${x.connus>1?"s":""} connue${x.connus>1?"s":""}</td><td>${x.classe ? Math.round(x.part*100)+" %" : "non classé"}</td></tr>`).join("")}</tbody></table>`;
+    `<tr><td>${cand(x.c, th, COURT(x.c))}</td><td>${nb(x.pts)} sur ${x.connus} position${x.connus>1?"s":""} connue${x.connus>1?"s":""}</td><td>${x.classe ? Math.round(x.part*100)+" %" : "non classé"}</td></tr>`).join("")}</tbody></table>`;
 }
 function premiers(l){ const c = l.filter(x => x.classe); return c.length && c[0].part>0 ? c.filter(x => x.part===c[0].part) : []; }
 const noms = l => l.map(x => CANDIDATS[x.c]).join(", ");
@@ -1723,12 +1772,13 @@ function bilan(){
   const change = qs.filter(q => rep[q.id].premier!==rep[q.id].final).length;
   montre(() => `<h1>Ton résultat</h1>
   ${manque.length ? `<div class="avis peser" role="note"><b>Résultat non significatif</b>Tu as répondu à ${faits.length} catégorie${faits.length>1?"s":""} sur ${Object.keys(THEMES).length}. Non pris en compte : ${manque.join(", ")}. Un programme proche de toi ici peut en être très éloigné sur le reste.</div>` : ""}
-  ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${noms(tete)}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
+  ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${tete.map(x => cand(x.c, "", CANDIDATS[x.c])).join(", ")}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
   <p class="meta">C'est une proximité sur ${qs.length} questions, pas une consigne de vote.</p>
+  <p>Passe la souris sur le nom d'un candidat, ou touche-le, pour voir vos accords et vos désaccords.</p>
   <h2>Par catégorie</h2>
   <div class="resultat">${faits.map(([id,nom]) => { const l = classement(qs.filter(q => q.th===id), r), m = premiers(l);
-    return `<section class="theme"><h3>${nom}</h3><p>${m.length ? `Le plus proche : <strong>${noms(m)}</strong>` : "Aucun programme ne ressort nettement."}</p>${soutiens(m)}${tableau(l.filter(x => x.classe).slice(0, Math.max(3, m.length)))}
-    <details><summary>Voir tous les candidats</summary>${tableau(l)}</details></section>`; }).join("")}</div>
+    return `<section class="theme"><h3>${nom}</h3><p>${m.length ? `Le plus proche : <strong>${noms(m)}</strong>` : "Aucun programme ne ressort nettement."}</p>${soutiens(m)}${tableau(l.filter(x => x.classe).slice(0, Math.max(3, m.length)), id)}
+    <details><summary>Voir tous les candidats</summary>${tableau(l, id)}</details></section>`; }).join("")}</div>
   <h2>Ce que proposent les programmes</h2>
   <p>Ouvre une question pour comparer les candidats.</p>
   ${faits.map(([id,nom]) => `<section class="rang"><h3>${nom}</h3><div>${qs.filter(q => q.th===id).map(q => detail(q, r[q.id])).join("")}</div></section>`).join("")}
@@ -1740,7 +1790,8 @@ function bilan(){
   <p>Pendant le test, un encadré rouge signale que beaucoup de gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté. La règle est la même pour toutes les réponses. Dans les autres catégories, une bulle « Écologie » apparaît quand une réponse touche aussi la nature, le climat ou les animaux.</p>
   <p>Les positions viennent surtout de programmes-2027.fr, un comparateur non officiel. Certains textes datent de 2024 ou 2025. Treize personnalités sont suivies, d'autres se sont déclarées.</p>
   <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
-  <div class="actions"><button class="fort" id="raz">Tout effacer et recommencer</button></div>`);
+  <div class="actions"><button class="fort" id="raz">Tout effacer et recommencer</button></div><div id="bulle" popover tabindex="0" role="dialog" aria-label="Accords et désaccords"></div>`);
+  bulles();
   clic(".lien", b => { i = qs.findIndex(q => q.id===b.dataset.q); question(); });
   clic("#raz", accueil);
 }
