@@ -77,6 +77,7 @@ details[open]{padding-bottom:1.1rem}
 main>:not(.barre){animation:arrive .35s cubic-bezier(.2,.9,.3,1)}
 @media (prefers-reduced-motion:reduce){*,::after{transition:none!important;animation:none!important}button:active{transform:none;opacity:.7}}
 @media (prefers-reduced-transparency:reduce){:root{--verre:var(--fond)}.barre{backdrop-filter:none;-webkit-backdrop-filter:none}}
+.sur{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--accent);margin:0}
 /* Ordinateur : deux colonnes */
 @media (min-width:60rem){
 body{font-size:1.125rem}
@@ -85,6 +86,7 @@ h1{font-size:3.25rem;margin-top:0}
 h2{font-size:2rem}
 .accueil{min-height:calc(100vh - 9rem);display:flex;flex-direction:column;justify-content:center;max-width:52rem}
 .accueil h1{font-size:5rem;line-height:1.03;letter-spacing:-.03em;margin:.2em 0 .35em}
+.sur{font-size:2.6rem}
 .accueil .scene{font-size:1.6rem}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.5rem;align-items:start;padding-top:clamp(3rem,14vh,9rem)}
 .duo.effets{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:3.5rem;padding-top:3rem}
@@ -153,6 +155,7 @@ h2{font-size:2rem}
 }
 @media (min-width:60rem) and (max-height:45rem){
 .accueil{min-height:0}
+.sur{font-size:2.1rem}
 .accueil h1{font-size:3rem;margin:.15em 0 .3em}
 .accueil .scene{font-size:1.2rem}
 .accueil :is(p,dl,.actions){margin-block:.6rem}
@@ -433,6 +436,69 @@ const SRC = {
   yahF: ["Yahoo Actualités, les candidats et les violences sexuelles, juin 2026", "https://fr.news.yahoo.com/mort-de-lyhanna-peines-minimales-loi-integrale-les-propositions-des-presidentiables-pour-lutter-contre-les-violences-sexuelles-084453589.html"],
   vssB: ["PaSiDupes, les candidats et les violences sexuelles, juin 2026", "https://pasidupes.wordpress.com/2026/06/14/presidentielle-quelles-propositions-des-candidats-pour-lutter-contre-les-violences-sexuelles/"],
   subst: ["Direct Politique, les candidats et les droits des personnes trans", "https://directpolitique.substack.com/p/quatre-questions-sur-les-droits-des"],
+  amSen: ["Sénat, la loi en clair sur l'aide à mourir", "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-relative-au-droit-a-laide-a-mourir.html"],
+  amCons: ["Conseil constitutionnel, décision du 14 août 2026 sur l'aide à mourir", "https://www.conseil-constitutionnel.fr/decision/2026/2026910DC.htm"],
+  amOnt: ["Université d'Ottawa, étude sur 2 241 personnes en Ontario", "https://www.uottawa.ca/faculte-medecine/nouvelles/demandes-daide-medicale-mourir-ne-sont-pas-liees-vulnerabilite-socioeconomique-manque-dacces"],
+  amOnu: ["CP24, avis du comité de l'ONU sur les droits des personnes handicapées, 2025 (en anglais)", "https://www.cp24.com/news/canada/2025/04/06/united-nations-report-says-canada-should-repeal-maid-for-people-with-non-terminal-illness/"],
+  amCc: ["Cour des comptes, les soins palliatifs, 2023", "https://www.vie-publique.fr/files/rapport/pdf/290170.pdf"],
+  amPal: ["Le Quotidien du médecin, rapport de la Cour des comptes sur les soins palliatifs, 2023", "https://www.lequotidiendumedecin.fr/sante-societe/politique-de-sante/soins-palliatifs-la-cour-des-comptes-appelle-renforcer-les-moyens-hors-de-lhopital"],
+  hMour: ["Isoloir 2027, positions sur l'aide à mourir", "https://isoloir2027.fr/positions/fin-de-vie"],
+  hAbro: ["Franceinfo, les candidats hostiles à la loi sur la fin de vie, juillet 2026", "https://www.franceinfo.fr/societe/euthanasie/presidentielle-2027-les-candidats-hostiles-a-la-loi-sur-la-fin-de-vie-vont-ils-promettre-de-l-abroger_8108582.html"],
+  hAmKoh: ["Cabinet Kohen, abroger la loi sur l'aide à mourir : positions et droit, 2026", "https://kohenavocats.com/abroger-loi-aide-a-mourir-presidentielle-2027-candidats-constitution-cedh/"],
+  attH: ["Gabriel Attal, sur la loi relative à l'aide à mourir, 2026", "https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau"],
+  lfiH: ["Programme de Jean-Luc Mélenchon, libertés individuelles", "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"],
+  hMvLis: ["MonVote 2027, David Lisnard, avec son entretien du 16 décembre 2026", "https://monvote2027.fr/candidat/lisnard"],
+  hCan: ["Isoloir 2027, positions sur le cannabis et loi actuelle", "https://isoloir2027.fr/positions/cannabis"],
+  caOfdt: ["Observatoire français des drogues, bilan de la légalisation en Amérique du Nord, 2024", "https://www.ofdt.fr/publication/2024/3-minutes-sur-la-legalisation-du-cannabis-aux-etats-unis-et-au-canada-defis-et"],
+  caAnsm: ["Agence du médicament (ANSM), enquête sur le cannabis, 2026", "https://ansm.sante.fr/uploads/2026/09/03/20260903-resume-rapport-enquete-addictovigilance-csp-cannabis-non-medical.pdf"],
+  caOnu: ["ONU Info, rapport de l'Organe international de contrôle des stupéfiants (en anglais)", "https://news.un.org/en/node/1134377"],
+  caCae: ["Conseil d'analyse économique, note sur le cannabis, 2019", "https://www.cae-eco.fr/Cannabis-comment-reprendre-le-controle"],
+  lfiCan: ["Programme de Jean-Luc Mélenchon, addictions et drogues", "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"],
+  hMvArt: ["MonVote 2027, Nathalie Arthaud", "https://monvote2027.fr/candidat/arthaud"],
+  hMvLp: ["MonVote 2027, Marine Le Pen et son parti", "https://monvote2027.fr/candidat/le-pen"],
+  hCnews: ["CNews, les candidats face au trafic de drogue, 17 décembre 2026", "https://www.cnews.fr/france/2026-12-17/presidentielle-2027-guerre-contre-les-dealers-cannabis-consommateurs-que"],
+  hSubCan: ["Direct Politique, les candidats et la lutte contre la drogue", "https://directpolitique.substack.com/p/quatre-questions-sur-la-lutte-contre"],
+  gpOnt: ["EurekAlert, étude sur les naissances en Ontario de 2012 à 2021 (en anglais)", "https://www.eurekalert.org/news-releases/1058424"],
+  gpCam: ["Université de Cambridge, étude sur les enfants nés par don ou GPA, 2023 (en anglais)", "https://www.cam.ac.uk/research/news/assisted-reproduction-kids-grow-up-just-fine-but-it-may-be-better-to-tell-them-early-about"],
+  gpSp: ["Service Public, arrêt de la Cour de cassation du 3 juillet 2026 sur la GPA", "https://www.service-public.gouv.fr/particuliers/actualites/A18994"],
+  gpAtt: ["Franceinfo, Gabriel Attal et la GPA, 2026", "https://www.franceinfo.fr/replay-radio/l-edito-politique/edito-avec-la-gpa-gabriel-attal-veut-s-emparer-du-totem-des-reformes-disruptives_7998872.html"],
+  hMvGlu: ["MonVote 2027, Raphaël Glucksmann", "https://monvote2027.fr/candidat/glucksmann"],
+  gpRn: ["Programme-candidat.fr, Marine Le Pen", "https://programme-candidat.fr/personnalites/marine-le-pen"],
+  hMvRet: ["MonVote 2027, Bruno Retailleau", "https://monvote2027.fr/candidat/retailleau"],
+  gpPhi: ["Shango Média, reprise de Franceinfo : Édouard Philippe dans « L'Heure de vérité », octobre 2026", "https://www.shango.media/france-info-immigration-allocations-familiales-parcoursup-ce-quil-faut-retenir-de-linterview-dedouard-philippe-dans-lemission-lheure-de-verite-sur-france-2-11927357"],
+  gpPcf: ["PCF, discours de Fabien Roussel, été 2025", "https://www.pcf.fr/ue_25_discours_fr"],
+  gpLis: ["Nouvelle Énergie, entretien de David Lisnard, mai 2026", "https://www.unenouvelleenergie.fr/david-lisnard-dans-la-grande-interview-il-faut-augmenter-le-salaire-net-et-cotiser-moins-pour-gagner-plus/"],
+  gpTri: ["Info Chrétienne, les signataires de la tribune contre la GPA « éthique »", "https://www.infochretienne.com/articles/quinze-personnalites-politiques-francaises-sopposent-a-la-gpa-ethique/"],
+  gpDlf: ["Debout la France, projet pour la famille", "https://www.debout-la-france.fr/projet/famille/"],
+  gpZem: ["Programme-candidat.fr, Éric Zemmour", "https://programme-candidat.fr/personnalites/eric-zemmour"],
+  rsBt: ["Banque des Territoires, avis de l'Anses sur les réseaux sociaux, janvier 2026", "https://www.banquedesterritoires.fr/les-reseaux-sociaux-nuisent-gravement-la-sante-des-ados-alerte-lanses"],
+  rsAus: ["Phys.org, bilan de l'interdiction en Australie, décembre 2026 (en anglais)", "https://phys.org/news/2026-12-year-australia-social-media-teens.html"],
+  rsCc: ["Conseil constitutionnel, décision du 14 août 2026 sur les réseaux sociaux", "https://www.conseil-constitutionnel.fr/actualites/communique/decision-n-2026-911-dc-du-14-aout-2026-communique-de-presse"],
+  rsAtt: ["Gabriel Attal, référendum sur les réseaux sociaux, 2026", "https://attalpresident.fr/actualites/dans-la-tribune-dimanche-gabriel-attal-veut-un-referendum-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans"],
+  hRes: ["Isoloir 2027, positions sur les réseaux sociaux avant 15 ans", "https://isoloir2027.fr/positions/reseaux-15-ans"],
+  hMvDup: ["MonVote 2027, Nicolas Dupont-Aignan", "https://monvote2027.fr/candidat/dupont-aignan"],
+  rsVote: ["NosParlementaires, le vote du 21 juillet 2026", "https://nosparlementaires.fr/actualites/reseaux-sociaux-interdits-15-ans-adoption-definitive"],
+  hSer: ["Isoloir 2027, positions sur le service national", "https://isoloir2027.fr/positions/service-national"],
+  snPlan: ["Haut-commissariat au Plan, le coût d'un service national, mai 2025", "https://www.strategie.gouv.fr/files/2025-05/EditoCB-NF01-Service%20national-5mai13h30.pdf"],
+  snCc: ["Cour des comptes, le service national universel, 2024", "https://www.vie-publique.fr/files/rapport/pdf/295374.pdf"],
+  snEco: ["Revue économique, l'effet du service militaire sur l'emploi, 2011", "https://ideas.repec.org/a/cai/recosp/reco_624_0651.html"],
+  snPhi: ["Programme d'Édouard Philippe, défense", "https://www.edouardphilippe.fr/programme/defense"],
+  snDlf: ["Debout la France, projet pour la défense", "https://www.debout-la-france.fr/projet/defense/"],
+  snAtt: ["Gabriel Attal, mesures pour la jeunesse", "https://attalpresident.fr/actualites/gabriel-attal-presente-ses-mesures-pour-la-jeunesse-et-l-avenir-de-la-france"],
+  hSnFi: ["Franceinfo, le retour du service national dans la campagne, novembre 2026", "https://www.franceinfo.fr/replay-radio/le-tour-de-la-question/trente-ans-apres-sa-suppression-le-service-national-redevient-un-enjeu-politique-pour-la-presidentielle_8289488.html"],
+  hSnKoh: ["Cabinet Kohen, le service obligatoire : positions et droit, 2026", "https://kohenavocats.com/service-militaire-obligatoire-retour-presidentielle-2027-candidats-constitution/"],
+  snEnt: ["Entrevue, Bruno Retailleau et le service militaire, septembre 2026", "https://entrevue.fr/entrevue/presidentielle-2027-les-jeunes-lr-reclament-le-retour-du-service-militaire-obligatoire-2/"],
+  avSen: ["Sénat, budget 2027 de l'audiovisuel public", "https://www.senat.fr/rap/a26-161-41/a26-161-41-syn.pdf"],
+  avBig: ["European Political Science Review, étude sur 14 pays (en anglais)", "https://resolve.cambridge.org/core/journals/european-political-science-review/article/big-bird-effect-the-interaction-among-public-broadcasting-public-subsidies-and-political-knowledge/8EC8052F26A223A76ED7D07A386E10D5"],
+  avBjps: ["British Journal of Political Science, information publique et privée, 2012 (en anglais)", "https://resolve.cambridge.org/core/journals/british-journal-of-political-science/article/auntie-knows-best-public-broadcasters-and-current-affairs-knowledge/D4579CE3D1E71564F194768C7B9461F2"],
+  avEur: ["Euronews, les candidats et la liberté d'informer, 7 décembre 2026", "https://fr.euronews.com/2026/12/07/liberte-dinformer-les-principaux-candidats-a-la-presidentielle-passent-leur-grand-oral"],
+  avLis: ["Nouvelle Énergie, David Lisnard et les services publics", "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-privatiser-les-services-publics/"],
+  lfiMed: ["Programme de Jean-Luc Mélenchon, médias", "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"],
+  hAud: ["Isoloir 2027, positions sur l'audiovisuel public", "https://isoloir2027.fr/positions/audiovisuel-public"],
+  avBer: ["Nous France, tribune de Xavier Bertrand, janvier 2026", "https://www.nousfrance.fr/2026/01/xavier-bertrand-la-commission-denquete-parlementaire-sur-laudiovisuel-public-est-instrumentalisee-par-son-rapporteur-a-des-fins-ideologiques-le-monde/"],
+  avAll: ["Franceinfo, les candidats et l'audiovisuel public, 2026", "https://www.franceinfo.fr/economie/medias/audiovisuel-public/presidentielle-2027-les-propositions-de-charles-alloncle-sur-l-audiovisuel-public-peuvent-elles-alimenter-les-programmes-des-candidats-a-l-elysee_7984478.html"],
+  avPcf: ["PCF, « Urgence pour l'audiovisuel public »", "https://www.pcf.fr/urgence_pour_l_audiovisuel_public"],
+  avKoh: ["Cabinet Kohen, privatiser l'audiovisuel public : positions et droit, 2026", "https://kohenavocats.com/privatisation-audiovisuel-public-france-televisions-radio-france-presidentielle-2027-candidats-constitution/"],
   ch25: ["programmes-2027.fr, chiffres 2025 du ministère de l'Intérieur", P+"themes/immigration/"],
   emploi: ["programmes-2027.fr, emploi et travail, décembre 2026", P+"themes/emploi/"]
 };
@@ -470,7 +536,7 @@ const RALLIES = {
 SRC["zemmour/l"] = ["programmes-2027.fr, Éric Zemmour", P+"candidats/zemmour/"]; // pas de fiche logement
 SRC["tondelier/m"] = ["programmes-2027.fr, Marine Tondelier, immigration", P+"candidats/tondelier/immigration/"];
 for (const t of ["retraites","fiscalite"]) SRC["tondelier/"+t[0]] = ["programmes-2027.fr, Marine Tondelier, "+(t==="retraites"?t:"fiscalité"), P+"candidats/tondelier/"+t+"/"];
-const THEMES = {r:"Retraites", i:"Impôts et inégalités", s:"Santé", e:"Écologie", m:"Immigration et nationalité", l:"Logement", d:"Laïcité et discriminations"};
+const THEMES = {r:"Retraites", i:"Impôts et inégalités", s:"Santé", e:"Écologie", m:"Immigration et nationalité", l:"Logement", d:"Laïcité et discriminations", h:"Hors catégorie"};
 const Q = [
 {id:"gel", th:"r", court:"Année blanche", forme:"Dilemme", titre:"Faut-il geler les pensions pendant un an ?",
  scene:"Imagine une hausse des prix de 1,1 %. Pour réduire le déficit, on propose de ne pas augmenter les retraites cette année.", src:"ofce",
@@ -1634,7 +1700,133 @@ const Q = [
    pour:[]}],
  alertes:[
   ["Les fiches de Jean-Luc Mélenchon et Fabien Roussel ne disent pas combien coûterait une AAH au niveau du Smic.","melenchon/g roussel/g"],
-  ["L'engagement de Marine Le Pen ne donne ni montant ni calendrier dans la fiche consultée.","le-pen/g"]]}
+  ["L'engagement de Marine Le Pen ne donne ni montant ni calendrier dans la fiche consultée.","le-pen/g"]]},
+
+{id:"mourir", th:"h", court:"Aide à mourir", forme:"Pour ou contre", titre:"Faut-il garder le droit à l'aide à mourir ?",
+ scene:"Hélène, 68 ans, a un cancer incurable et très avancé. Depuis août 2026, la loi permet à un adulte dans son cas, dont la souffrance ne peut pas être calmée ou est insupportable, de demander une aide à mourir.",
+ src:"amCons",
+ terrain:[["En Ontario, au Canada, les personnes aidées à mourir étaient plus jeunes et plus aisées que les autres personnes décédées. Les trois quarts recevaient déjà des soins palliatifs.","amOnt"],
+  ["En France, la moitié des malades qui ont besoin de soins palliatifs n'en reçoivent pas. Une vingtaine de départements n'ont pas d'unité spécialisée.","amCc amPal"]],
+ options:[
+  {t:"Pour : garder ce droit, avec ses conditions",
+   avis:["neutre","Hélène pourrait demander à mourir. Des médecins vérifieraient ses conditions. Un médecin ou un infirmier peut refuser d'y participer, un pharmacien non.","amCons"],
+   perd:["Les malades isolés ou mal soignés, s'ils demandent à mourir faute d'aide. Un comité de l'ONU a signalé ce risque au Canada, où la loi va plus loin.","amOnu"],
+   gagne:["Les malades en phase avancée ou terminale dont la souffrance ne peut pas être calmée. Leurs proches, qui n'ont plus à les aider hors la loi ou à l'étranger.","amSen calc"],
+   rallie:[["tondelier","instaurer un droit à mourir dans la dignité","ecoP hMour"]],
+   pour:[["melenchon","inscrire ce droit dans la Constitution","lfiH"],["attal","a voté pour, présente cette loi comme « un droit nouveau »","attH hMour"],["glucksmann","« un progrès supplémentaire de la liberté » (2024)","hMour"],["roussel","pour, à condition que cela reste une exception","hMour"],["arthaud","favorable (2022)","hMour"]]},
+  {t:"Contre : supprimer ce droit",
+   avis:["neutre","Hélène garderait le droit aux soins palliatifs et à une sédation jusqu'au décès si sa mort est proche. Elle ne pourrait plus demander à mourir.","amSen calc"],
+   perd:["Les malades dont la souffrance n'est pas calmée. Certains partiraient à l'étranger, s'ils en ont les moyens.","calc"],
+   gagne:["Les personnes malades, âgées ou handicapées qui craignent de se sentir poussées à demander la mort. Les soignants opposés à cet acte.","amOnu calc"],
+   pour:[["zemmour","« J'abrogerai cette loi »","hAbro"],["retailleau","bilan après un an, puis référendum possible","hAbro",.5],["lisnard","juge la loi mauvaise, mais difficile à supprimer","hMvLis",.5],["dupont-aignan","opposé, sans promettre de la supprimer","hMour hAmKoh",.5]]}],
+ alertes:[
+  ["Marine Le Pen a voté contre cette loi, mais son parti indique qu'elle ne la supprimerait pas. Elle n'est donc comptée dans aucune des deux réponses.","hAbro hAmKoh"],
+  ["Gagner une élection ne suffit pas pour supprimer ce droit : il faut une nouvelle loi votée par le Parlement, ou un référendum.","hAmKoh"]]},
+
+{id:"cannabis", th:"h", court:"Cannabis", forme:"Pour ou contre", titre:"Faut-il légaliser le cannabis pour les adultes ?",
+ scene:"Hugo, 27 ans, fume du cannabis le week-end. C'est un délit : il risque une amende de 500 €, et jusqu'à un an de prison. En France, un adulte sur deux a déjà essayé.",
+ src:"hCan",
+ terrain:[["Au Canada, la part des consommateurs qui achètent sur le marché légal est passée de 37 % à 73 % en quatre ans. La consommation des mineurs est stable ou en baisse, celle des adultes augmente.","caOfdt"],
+  ["Parmi les complications graves signalées en France après un usage de cannabis, plus de la moitié sont psychiatriques.","caAnsm"]],
+ options:[
+  {t:"Pour : vente légale, contrôlée par l'État",
+   loi:["Contraire à la Convention de l'ONU de 1961 sur les stupéfiants, selon l'organe chargé de la faire respecter. Le Canada a légalisé malgré cela.","caOnu caOfdt"],
+   avis:["neutre","Hugo achèterait un produit contrôlé, sans amende. La vente aux mineurs resterait interdite. L'État toucherait des taxes, qui pourraient payer la prévention.","caCae calc"],
+   perd:["Les adultes fragiles, car l'usage des adultes tend à augmenter. Les trafiquants, même si une partie du marché noir survit.","caOfdt"],
+   gagne:["Les consommateurs adultes, moins exposés à la police et aux produits coupés. Les habitants, si des points de deal ferment. Le budget de l'État.","caCae calc"],
+   rallie:[["tondelier","vente encadrée par des structures à but non lucratif","ecoP hCan"]],
+   pour:[["melenchon","monopole d'État, recettes pour la prévention","lfiCan"],["arthaud","ne veut plus punir les consommateurs, hésite sur la vente légale (2011 et 2022)","hMvArt hCan",.5],["glucksmann","a signé un appel pour légaliser en 2019, propose aujourd'hui une convention citoyenne","hCan",.5]]},
+  {t:"Contre : garder l'interdiction",
+   avis:["neutre","Hugo risquerait toujours une amende. La France a l'une des politiques les plus dures d'Europe, et ses jeunes sont parmi les plus gros consommateurs.","caCae"],
+   perd:["Les consommateurs sanctionnés, dont le produit reste sans contrôle. Les habitants des quartiers où se tient le trafic.","caCae calc"],
+   gagne:["Les personnes que la peur de la sanction éloigne du produit. Les familles qui craignent que son usage devienne banal.","calc"],
+   pour:[["le-pen","son parti refuse la légalisation","hMvLp"],["retailleau","« totalement contre »","hCnews hCan"],["philippe","refuse de légaliser et de dépénaliser","hCnews hCan"],["zemmour","contre la légalisation","hCan"],["dupont-aignan","pour plus de répression","hCan"],["bertrand","« avec moi, jamais » (2021)","hCan"],["attal","opposé aujourd'hui, voulait un débat en 2020","hSubCan hCan",.5]]}],
+ alertes:[
+  ["Gabriel Attal se disait favorable à un débat sur la légalisation en 2020. Il s'y oppose maintenant.","hCan hSubCan"],
+  ["Raphaël Glucksmann a signé un appel à légaliser en 2019. Son programme ne tranche plus et renvoie à une convention citoyenne.","hCan"],
+  ["David Lisnard parle d'un « véritable sujet de débat » sans donner de position définitive. Il n'est pas compté.","hCnews"]]},
+
+{id:"gpa", th:"h", court:"GPA", forme:"Pour ou contre", titre:"Faut-il autoriser une femme à porter l'enfant d'un couple, sans être payée ?",
+ scene:"Claire est née sans utérus. Sa sœur propose de porter le bébé du couple, sans argent. C'est une gestation pour autrui (GPA) : elle est interdite en France, payée ou non.",
+ terrain:[["En Ontario, au Canada, 8 % des femmes qui portaient l'enfant d'un autre couple ont eu des complications graves, contre 2 % après une grossesse naturelle et 4 % après une fécondation in vitro.","gpOnt"],
+  ["Une étude de Cambridge a suivi des familles jusqu'aux 20 ans des enfants, dont 22 nés de GPA. Elle ne trouve pas de différence de bien-être. Le groupe est petit.","gpCam"]],
+ options:[
+  {t:"Pour : autoriser une GPA non payée et encadrée",
+   avis:["neutre","La sœur de Claire pourrait porter le bébé légalement en France. La loi devrait fixer les frais remboursés, le suivi médical et le droit de changer d'avis.","calc"],
+   perd:["Les femmes qui portent l'enfant, plus exposées à des complications graves. Certaines pourraient subir une pression de leur famille ou un paiement caché.","gpOnt calc"],
+   gagne:["Les femmes sans utérus et les couples d'hommes, qui n'auraient plus à partir à l'étranger. Leurs enfants, dont les parents seraient reconnus dès la naissance.","calc"],
+   pour:[["attal","GPA « éthique », veut ouvrir le débat","gpAtt"],["glucksmann","« Quand elle n'est pas commerciale, je suis pour » (2024)","hMvGlu"]]},
+  {t:"Contre : garder l'interdiction de toute GPA",
+   avis:["neutre","Claire devrait adopter, renoncer ou partir à l'étranger. Depuis juillet 2026, la France doit reconnaître les parents désignés par une justice étrangère sérieuse.","gpSp calc"],
+   perd:["Les couples qui ne peuvent pas avoir d'enfant autrement, surtout ceux qui n'ont pas les moyens de partir.","calc"],
+   gagne:["Les femmes qui pourraient subir une pression pour porter l'enfant d'un autre couple, par exemple parce qu'elles ont peu d'argent.","calc"],
+   pour:[["melenchon","« refuser la gestation pour autrui »","lfiH"],["le-pen","interdiction, sans reconnaître les GPA faites à l'étranger","gpRn"],["retailleau","contre toute GPA","hMvRet"],["philippe","craint « une forme de marchandisation »","gpPhi"],["roussel","« La GPA, on n'en veut pas ! »","gpPcf"],["lisnard","contraire à « la dignité du corps humain »","gpLis gpTri"],["bertrand","a signé un appel contre la GPA « éthique »","gpTri"],["dupont-aignan","« refuser catégoriquement »","gpDlf"],["zemmour","veut l'interdire dans toute l'Europe (2024)","gpZem"]]}],
+ alertes:[
+  ["Marine Le Pen veut refuser toute reconnaissance des GPA faites à l'étranger. En juillet 2026, la Cour de cassation a jugé que l'intérêt de l'enfant impose de reconnaître ses parents, si la justice étrangère offre des garanties.","gpRn gpSp"],
+  ["Gabriel Attal veut ouvrir le débat et laisser la liberté de vote : ce n'est pas la promesse d'une loi.","gpAtt"]]},
+
+{id:"reseaux", th:"h", court:"Réseaux sociaux", forme:"Pour ou contre", titre:"Faut-il interdire les réseaux sociaux aux moins de 15 ans ?",
+ scene:"Inès, 13 ans, passe ses soirées sur son téléphone et dort mal. En France, plus de la moitié des 12 à 17 ans vont sur les réseaux sociaux tous les jours.",
+ src:"rsBt",
+ terrain:[["L'agence sanitaire Anses relie les réseaux sociaux à un mauvais sommeil, une perte d'estime de soi et du harcèlement. Les filles sont plus touchées.","rsBt"],
+  ["L'Australie a interdit les réseaux aux moins de 16 ans. Huit mois après, 91 % des 14-15 ans interrogés n'avaient pas changé leur usage. Le groupe étudié est petit.","rsAus"]],
+ options:[
+  {t:"Pour : interdire l'accès avant 15 ans",
+   loi:["Contraire à la Constitution, selon le Conseil constitutionnel en août 2026 : une interdiction générale limite trop la liberté d'expression et oblige tout le monde à prouver son âge, sans garanties suffisantes.","rsCc"],
+   avis:["neutre","Inès n'aurait plus le droit d'avoir un compte. Tous les utilisateurs, adultes compris, devraient prouver leur âge.","rsCc"],
+   perd:["Les adolescents qui y trouvent de l'aide ou des amis, surtout s'ils sont isolés. Tous les utilisateurs, pour leur vie privée.","rsCc calc"],
+   gagne:["Les plus jeunes, surtout les filles, si l'interdiction est vraiment appliquée. Les parents, qui auraient une règle commune.","rsBt calc"],
+   pour:[["attal","par référendum","rsAtt"],["glucksmann","avec une autorité chargée de protéger les mineurs en ligne","hRes"],["philippe","veut essayer à nouveau, par référendum si besoin","hRes"],["retailleau","a voté l'interdiction en juillet 2026","hRes"]]},
+  {t:"Contre : pas d'interdiction générale",
+   avis:["neutre","Inès garderait son compte. L'Anses conseille plutôt d'imposer aux plateformes des réseaux conçus pour protéger les mineurs.","rsBt"],
+   perd:["Les adolescents fragiles, surtout les filles, si les plateformes ne changent rien. Les parents, seuls pour fixer des limites.","rsBt calc"],
+   gagne:["Les utilisateurs, qui n'auraient pas à prouver leur âge. Les jeunes pour qui ces réseaux sont un lieu d'échange. Les plateformes.","calc"],
+   pour:[["melenchon","a salué la fin de l'interdiction, « victoire majeure pour nos libertés »","hRes"],["lisnard","préfère interdire les mécanismes qui rendent dépendant","hRes"],["dupont-aignan","y voit un prétexte pour censurer","hMvDup"]]}],
+ alertes:[
+  ["Le Conseil constitutionnel a déjà refusé cette interdiction. Un référendum sur une simple loi ne change pas la Constitution, et son usage sur ce sujet est discuté.","rsCc calc"],
+  ["Les députés du RN avaient voté pour en janvier 2026. Ils se sont surtout abstenus en juillet, au nom de l'anonymat. Marine Le Pen n'est pas comptée.","rsVote"]]},
+
+{id:"service", th:"h", court:"Service national", forme:"Pour ou contre", titre:"Faut-il un service national obligatoire pour tous les jeunes ?",
+ scene:"Lina, 19 ans, commence ses études. Depuis août 2026, elle peut s'engager dix mois dans l'armée comme appelée volontaire. Elle n'y est pas obligée.",
+ src:"hSnKoh",
+ terrain:[["Un service militaire obligatoire pour tous coûterait près de 15 milliards d'euros par an. Une formule qui mélange civil et militaire, environ 5 milliards.","snPlan"],
+  ["L'ancien service militaire a fait monter les salaires des jeunes sans diplôme et des bacheliers. Pour les autres, aucun effet net n'a été trouvé.","snEco"]],
+ options:[
+  {t:"Pour : un service obligatoire, militaire ou civil",
+   avis:["neutre","Lina devrait arrêter ses études ou son travail, d'un à dix mois selon les programmes. Il faudrait loger, encadrer et souvent payer toute une génération.","prog calc"],
+   perd:["Les jeunes déjà en études longues ou en emploi, qui commenceraient plus tard. Les contribuables : plusieurs milliards d'euros par an.","snCc calc"],
+   gagne:["Des jeunes sans diplôme, si le service les aide vraiment à trouver un emploi. Les hôpitaux, les secours ou l'armée, qui auraient des bras en plus.","snEco calc"],
+   pour:[["philippe","militaire ou civil, 600 000 jeunes par an","snPhi"],["melenchon","9 mois, payés au Smic, avec droit de refuser les armes","hSer hSnKoh"],["glucksmann","10 mois de service civique, militaire si volontaire","hSer"],["dupont-aignan","3 mois","snDlf"],["lisnard","service militaire d'environ 3 mois","hSer"],["le-pen","service militaire de 3 mois","hSnFi"],["retailleau","« plutôt oui », sans détail","snEnt",.5],["attal","un mois d'engagement civique obligatoire avant 25 ans","snAtt",.5],["bertrand","quelques mois, caractère obligatoire peu clair","hSer",.5]]},
+  {t:"Contre : rester au volontariat",
+   avis:["neutre","Lina continuerait ses études. Les jeunes qui le veulent pourraient toujours s'engager, mais moins de monde serait formé.","calc"],
+   perd:["L'armée, les secours et les associations, qui auraient moins de jeunes. Les jeunes éloignés de l'emploi, souvent moins informés de ces possibilités.","calc"],
+   gagne:["Les jeunes, libres de choisir. Le budget public : plusieurs milliards d'euros par an pourraient servir à l'école ou à la formation.","snPlan calc"],
+   rallie:[["tondelier","plus de services civiques, volontaires et mieux payés","ecoP hSer"]],
+   pour:[["arthaud","refuse le service militaire, « une étape supplémentaire dans la marche à la guerre »","hSer"],["villepin","service citoyen volontaire, ouvert à tous les âges","hSer"],["zemmour","service militaire volontaire pour 10 000 jeunes (2022)","hSer",.5]]}],
+ alertes:[
+  ["Édouard Philippe défendait auparavant un service volontaire. Son programme le rend obligatoire.","hSer snPhi"],
+  ["La Convention européenne des droits de l'homme interdit le travail forcé, mais autorise le service militaire. Pour un service civil obligatoire, des juristes ont un doute : aucune décision ne tranche clairement.","hSnKoh"]]},
+
+{id:"audio", th:"h", court:"Audiovisuel public", forme:"Pour ou contre", titre:"Faut-il vendre la télé et la radio publiques à des groupes privés ?",
+ scene:"Paulette, 78 ans, écoute la radio publique le matin et regarde les informations de sa région le soir. L'État prévoit 3,8 milliards d'euros pour l'audiovisuel public en 2027.",
+ src:"avSen",
+ terrain:[["Dans 14 pays d'Europe, regarder la télé publique améliore les connaissances politiques et réduit les écarts liés au diplôme ou au revenu, si l'État la finance assez.","avBig"],
+  ["Une autre étude compare plusieurs pays : on apprend plus avec l'information publique qu'avec celle du privé, mais toutes les chaînes publiques ne se valent pas.","avBjps"]],
+ options:[
+  {t:"Pour : vendre tout ou une grande partie des chaînes",
+   avis:["neutre","Paulette verrait ses chaînes passer à des groupes privés, financés par la publicité ou par des abonnements. L'État dépenserait moins.","calc"],
+   perd:["Les habitants des régions et les personnes âgées, si les émissions peu rentables s'arrêtent. Les salariés. Les médias privés, si la publicité se partage davantage.","calc"],
+   gagne:["Les contribuables, pour une partie des 3,8 milliards d'euros. Les groupes assez riches pour acheter ces chaînes, qui gagneraient en influence.","avSen calc"],
+   pour:[["le-pen","presque tout, sauf l'outre-mer, l'international et une radio d'urgence","avEur"],["zemmour","privatisation, 4 milliards d'économies annoncés","avEur zemmour/l"],["lisnard","certaines chaînes, comme France 2","avLis",.5]]},
+  {t:"Contre : garder une télé et une radio publiques",
+   avis:["neutre","Paulette garderait ses programmes. Le budget prévu baisse déjà un peu en 2027, donc des émissions pourraient quand même disparaître.","avSen calc"],
+   perd:["Les contribuables, qui paient même sans regarder. Les groupes privés qui voudraient acheter ces chaînes.","calc"],
+   gagne:["Le public, surtout les personnes peu diplômées ou modestes, pour l'accès gratuit à l'information. Les salariés et la création française.","avBig calc"],
+   rallie:[["tondelier","financement durable et indépendance","ecoP hAud"]],
+   pour:[["melenchon","financement par une contribution dédiée et progressive","lfiMed"],["glucksmann","financement stable et indépendance","hAud"],["villepin","financement garanti sur plusieurs années","hAud"],["philippe","juge que vendre serait « dangereux pour le débat public »","avEur"],["bertrand","défend ce service, avec des économies","avBer"],["retailleau","contre la privatisation, mais veut des économies","avAll"],["roussel","financement durable et renforcé","avPcf"]]}],
+ alertes:[
+  ["Éric Zemmour annonce 4 milliards d'euros d'économies. C'est plus que tout l'argent prévu pour l'audiovisuel public en 2027 : 3,8 milliards.","zemmour/l avSen"],
+  ["Une privatisation demande une loi, et l'État ne peut pas vendre au-dessous de la vraie valeur. Elle prendrait donc du temps.","avKoh"]]}
 ];
 
 /* ---------- CALCULS ---------- */
@@ -1691,7 +1883,7 @@ function tensions(r){
 
 /* Avec des jokers, chaque combinaison de réponses est examinée. */
 function toutesTensions(r){
-  const combis = Object.entries(r).sort((a,b) => a[1].length-b[1].length).reduce((l,[id,ks]) => ks.length===1 ? (l.forEach(x => x[id] = ks[0]), l) : l.flatMap(x => ks.map(k => ({...x, [id]:k}))), [{}]);
+  const combis = Object.entries(r).filter(x => x[1].length).sort((a,b) => a[1].length-b[1].length).reduce((l,[id,ks]) => ks.length===1 ? (l.forEach(x => x[id] = ks[0]), l) : l.flatMap(x => ks.map(k => ({...x, [id]:k}))), [{}]);
   return [...new Set(combis.flatMap(tensions))];
 }
 
@@ -1702,7 +1894,7 @@ let rep, i, revue, notes, qs, ordres; // qs : questions du test en cours ; ordre
 const melange = l => { const a = [...l]; for (let k=a.length-1; k>0; k--) { const m = Math.floor(Math.random()*(k+1)); [a[k],a[m]] = [a[m],a[k]]; } return a; };
 const $ = s => page.querySelector(s);
 const n = ids => ids.split(" ").map(id => { let k = notes.indexOf(id); if (k<0) k = notes.push(id)-1; return ` <a class="note" href="#n${k+1}" aria-label="Source ${k+1}">(${k+1})</a>`; }).join("");
-const typo = h => h.replace(/ ([?:;!»%€])/g, "\u00a0$1").replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // pas de coupure dans « 2 000 € »
+const typo = h => h.replace(/ ([?:;!»%€])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0"); // pas de coupure dans « 2 000 € »
 function montre(fabrique){
   notes = [];
   const html = typo(fabrique());
@@ -1712,7 +1904,10 @@ function montre(fabrique){
 const clic = (s,f) => page.querySelectorAll(s).forEach(b => b.onclick = () => f(b));
 const entete = q => `<div class="barre"><p><span>${THEMES[q.th]}, ${q.forme==="QCM" ? "QCM" : q.forme.toLowerCase()}</span><span>${i+1} sur ${qs.length}</span></p><progress value="${i+1}" max="${qs.length}" aria-label="Question ${i+1} sur ${qs.length}"></progress></div>`;
 const finals = q => [].concat(rep[q.id]?.final ?? []);
-const jokerLibre = q => !qs.some(x => x!==q && x.th===q.th && finals(x).length===2); // un par catégorie
+const jokerLibre = q => !qs.some(x => x!==q && x.th===q.th && rep[x.id]?.final && finals(x).length!==1); // un par catégorie : deux réponses, ou aucune hors catégorie
+const boutonJoker = q => !jokerLibre(q) ? "" : q.th==="h" ? '<button class="second" id="abstenir">Joker : m\'abstenir</button>' : '<button class="second" id="joker">Joker : garder 2 réponses</button>';
+const valide = (q,l) => { rep[q.id].final = l; if (revue || i===qs.length-1) bilan(); else { i++; question(); } };
+const abstention = q => clic("#abstenir", () => { rep[q.id] ??= {}; valide(q, []); });
 const boutons = (q,sel,sans) => ordres[q.id].filter(k => k!==sans).map(k => `<button class="choix" data-k="${k}" aria-pressed="${k===sel}">${q.options[k].t}</button>`).join("");
 const PANNEAU = '<svg viewBox="0 0 24 24" role="img" aria-label="Attention"><path d="M12 1.5 .8 21.5h22.4z" fill="#fff"/><path d="M10.9 8h2.2l-.3 7.5h-1.6zM10.8 17h2.4v2.4h-2.4z" fill="#b0000e"/></svg>';
 const loi = o => o.loi ? `<p class="loi">${PANNEAU}<span>${o.loi[0]}${n(o.loi[1])}</span></p>` : "";
@@ -1721,15 +1916,15 @@ const nb = x => String(x).replace(".",",");
 
 function accueil(){
   rep = {}; i = 0; revue = false; qs = Q; ordres = Object.fromEntries(Q.map(q => [q.id, melange(q.options.keys())]));
-  montre(() => `<div class="accueil"><p class="meta">Présidentielle 2027</p>
+  montre(() => `<div class="accueil"><p class="sur">Présidentielle 2027</p>
   <h1>Découvrez avec qui vous êtes d'accord !</h1>
   <p class="scene">${Q.length} situations concrètes, ${Object.keys(THEMES).length} catégories. À chaque réponse, vous voyez qui y perd, qui y gagne et ce que disent les études. Ensuite, vous confirmez ou vous changez d'avis.</p>
   <p>À la fin, vous découvrez le programme le plus proche de vos réponses, ainsi que vos accords et désaccords avec ${Object.keys(CANDIDATS).length} candidats. Leurs noms restent cachés jusque-là.</p>
-  <dl><div><dt>1 joker par catégorie</dt><dd>Un joker permet de garder 2 réponses au lieu d'une. Non utilisé, il est perdu : il ne passe pas à une autre catégorie.</dd></div>
+  <dl><div><dt>1 joker par catégorie</dt><dd>Un joker permet de garder 2 réponses au lieu d'une. Non utilisé, il est perdu : il ne passe pas à une autre catégorie. Dans « Hors catégorie », il permet de s'abstenir.</dd></div>
   <div><dt>Toutes les statistiques sont sourcées</dt><dd>Les numéros entre parenthèses renvoient aux sources, en bas de page. Nos propres calculs sont signalés.</dd></div>
   <div><dt>Vos données ne sont pas collectées</dt><dd>Vos réponses ne sont ni enregistrées ni envoyées. Fermer ou recharger la page efface tout.</dd></div></dl>
   <div class="actions"><button class="fort" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
-  <p class="meta">Positions relevées les 11, 15 et 18 décembre 2026, avant la liste officielle des candidats.</p></div>`);
+  <p class="meta">Positions relevées les 11, 15, 18 et 19 décembre 2026, avant la liste officielle des candidats.</p></div>`);
   clic("#go", () => { qs = melange(Q); question(); });
   clic("#cat", categories);
 }
@@ -1750,7 +1945,8 @@ function question(garde){ // garde : réponse déjà gardée, quand le joker est
   const q = qs[i], joue = garde!==undefined;
   montre(() => `${entete(q)}<div class="duo"><div><h1>${q.titre}</h1><p class="scene">${scene(q)}</p>
   ${joue ? `<p class="joker"><strong>Joker</strong> : tu gardes « ${q.options[garde].t} ». Choisis ta deuxième réponse.</p>` : `<p class="meta">Joker « ${THEMES[q.th]} » : ${jokerLibre(q) ? "disponible" : "déjà utilisé"}</p>`}</div>
-  <div class="suite">${boutons(q, undefined, garde)}${joue ? '<button class="lien" id="annule">Annuler le joker</button>' : ""}</div></div>`);
+  <div class="suite">${boutons(q, undefined, garde)}${joue ? '<button class="lien" id="annule">Annuler le joker</button>' : q.th==="h" ? `<div class="actions">${boutonJoker(q)}</div>` : ""}</div></div>`);
+  abstention(q);
   clic(".choix", b => { const k=+b.dataset.k; if (!joue) rep[q.id] = {premier:k}; consequences(k, garde); });
   clic("#annule", () => consequences(garde));
 }
@@ -1763,9 +1959,10 @@ function consequences(k, garde){
   <dl><div><dt>Qui y perd</dt><dd>${o.perd[0]}${n(o.perd[1])}</dd></div><div><dt>Qui y gagne</dt><dd>${o.gagne[0]}${n(o.gagne[1])}</dd></div>${o.si ? `<div><dt>À quelle condition</dt><dd>${o.si[0]}${n(o.si[1])}</dd></div>` : ""}</dl>
   ${terrain(q,"bas")}
   ${o.eco ? `<p class="eco"><strong>Écologie</strong> : ${o.eco[0]}${n(o.eco[1])}</p>` : ""}
-  <div class="actions"><button class="fort" id="ok">${joue ? "Je confirme les deux" : "Je confirme"}</button>${joue ? '<button class="second" id="annule">Annuler le joker</button>' : jokerLibre(q) ? '<button class="second" id="joker">Joker : garder 2 réponses</button>' : ""}</div></div>
+  <div class="actions"><button class="fort" id="ok">${joue ? "Je confirme les deux" : "Je confirme"}</button>${joue ? '<button class="second" id="annule">Annuler le joker</button>' : boutonJoker(q)}</div></div>
   <div class="suite">${terrain(q,"haut")}<h2>${joue ? "Ou changer la deuxième réponse" : "Ou changer d'avis"}</h2>${boutons(q,k,garde)}</div></div>`);
-  clic("#ok", () => { rep[q.id].final = joue ? [garde,k] : [k]; if (revue || i===qs.length-1) bilan(); else { i++; question(); } });
+  clic("#ok", () => valide(q, joue ? [garde,k] : [k]));
+  abstention(q);
   clic(".choix", b => consequences(+b.dataset.k, garde));
   clic("#joker", () => question(k));
   clic("#annule", () => consequences(garde));
@@ -1774,7 +1971,7 @@ function consequences(k, garde){
 /* Accords et désaccords avec un candidat, sur une catégorie ou sur tout le test (th vide). */
 const cand = (c,th,nom) => `<button class="cand" data-c="${c}" data-th="${th}" aria-label="${nom} : voir vos accords et désaccords">${nom}</button>`;
 function face(c, th){
-  const l = qs.filter(q => !th || q.th===th).map(q => ({q, v:accord(q, finals(q), c)}));
+  const l = qs.filter(q => (!th || q.th===th) && finals(q).length).map(q => ({q, v:accord(q, finals(q), c)}));
   const vus = l.filter(x => x.v!==null).sort((a,b) => b.v-a.v), pts = vus.reduce((a,x) => a+x.v, 0);
   const idees = ({q,v}) => {
     const choix = finals(q).map(k => q.options[k]), rejet = choix.find(o => o.contre?.[c]), p = (v ? choix : q.options).flatMap(o => o.pour.filter(x => x[0]===c).map(x => `${o.t}<br><span class="meta">${x[1]}${n(x[2]||c+"/r")}</span>`));
@@ -1822,16 +2019,17 @@ function bilan(){
   revue = true; qs = Q.filter(q => qs.includes(q)); // résultats dans l'ordre habituel
   const r = Object.fromEntries(qs.map(q => [q.id, finals(q)]));
   const faits = Object.entries(THEMES).filter(([id]) => qs.some(q => q.th===id)), manque = Object.entries(THEMES).filter(([id]) => !qs.some(q => q.th===id)).map(x => x[1]);
-  const total = classement(qs, r), tete = premiers(total), t = toutesTensions(r);
-  const change = qs.filter(q => !r[q.id].includes(rep[q.id].premier)).length;
+  const faites = qs.filter(q => r[q.id].length); // sans les abstentions
+  const total = classement(faites, r), tete = premiers(total), t = toutesTensions(r);
+  const change = faites.filter(q => !r[q.id].includes(rep[q.id].premier)).length;
   montre(() => `<h1>Ton résultat</h1>
   ${manque.length ? `<div class="avis peser" role="note"><b>Résultat non significatif</b>Tu as répondu à ${faits.length} catégorie${faits.length>1?"s":""} sur ${Object.keys(THEMES).length}. Non pris en compte : ${manque.join(", ")}. Un programme proche de toi ici peut en être très éloigné sur le reste.</div>` : ""}
   ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${tete.map(x => cand(x.c, "", CANDIDATS[x.c])).join(", ")}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
-  <p class="meta">C'est une proximité sur ${qs.length} questions, pas une consigne de vote.</p>
+  <p class="meta">C'est une proximité sur ${faites.length} question${faites.length>1?"s":""}, pas une consigne de vote.</p>
   <p>Passe la souris sur le nom d'un candidat, ou touche-le, pour voir vos accords et vos désaccords.</p>
   ${faits.length>1 ? `<h2>Classement général</h2><section class="general">${tableau(total, "")}</section>` : ""}
   <h2>Par catégorie</h2>
-  <div class="resultat">${faits.map(([id,nom]) => { const l = classement(qs.filter(q => q.th===id), r), m = premiers(l);
+  <div class="resultat">${faits.map(([id,nom]) => { const l = classement(faites.filter(q => q.th===id), r), m = premiers(l);
     return `<section class="theme"><h3>${nom}</h3><p>${m.length ? `Le plus proche : <strong>${noms(m)}</strong>` : "Aucun programme ne ressort nettement."}</p>${soutiens(m)}${tableau(l.filter(x => x.classe).slice(0, Math.max(3, m.length)), id)}
     <details><summary>Voir tous les candidats</summary>${tableau(l, id)}</details></section>`; }).join("")}</div>
   <h2>Ce que proposent les programmes</h2>
@@ -1841,7 +2039,7 @@ function bilan(){
   ${t.length ? `<ul>${t.map(x => `<li>${x.replace(/\{(.+?)\}/, (_,s) => n(s))}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
   <p>${change ? `Les conséquences t'ont fait changer d'avis sur ${change} question${change>1?"s":""}.` : "Tu as gardé tous tes premiers choix."}</p>
   <details><summary>Comment la proximité est calculée</summary>
-  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Avec un joker, la plus proche de tes deux réponses compte : il suffit que le candidat défende l'une des deux. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des questions et des réponses est tiré au hasard, pour n'avantager personne.</p>
+  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Avec un joker, la plus proche de tes deux réponses compte : il suffit que le candidat défende l'une des deux. Hors catégorie, le joker sert à s'abstenir : la question ne compte alors pour personne. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des questions et des réponses est tiré au hasard, pour n'avantager personne.</p>
   <p>Pendant le test, un encadré rouge signale que beaucoup de gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté. La règle est la même pour toutes les réponses. Dans les autres catégories, une bulle « Écologie » apparaît quand une réponse touche aussi la nature, le climat ou les animaux.</p>
   <p>Les positions viennent surtout de programmes-2027.fr, un comparateur non officiel. Certains textes datent de 2024 ou 2025. Treize personnalités sont suivies, d'autres se sont déclarées.</p>
   <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
@@ -1856,7 +2054,7 @@ function detail(q, choix){
   const absents = Object.keys(CANDIDATS).filter(c => !vus.has(c)).map(COURT);
   const ordre = [...choix, ...q.options.keys()].filter((x,k,a) => a.indexOf(x)===k);
   const defaut = c => c + "/r"; // hors retraites, la source est toujours écrite en clair
-  return `<details><summary>${q.court} : ${choix.map(k => q.options[k].t).join(" + ")}${choix.length>1 ? " (joker)" : ""}</summary>
+  return `<details><summary>${q.court} : ${choix.map(k => q.options[k].t).join(" + ") || "abstention"}${choix.length!==1 ? " (joker)" : ""}</summary>
   ${ordre.map(k => { const o = q.options[k];
     return `<h3${choix.includes(k)?' class="mien"':""}>${o.t}${choix.includes(k)?" (ton choix)":""}</h3>${loi(o)}
     ${o.pour.length ? `<ul>${o.pour.map(([c,d,s,p]) => `<li><strong>${COURT(c)}</strong> : ${d}${p===.5?" (accord partiel)":""}${n(s||defaut(c))}</li>`).join("")}</ul>` : `<p class="meta">Aucun candidat trouvé.</p>`}
