@@ -138,6 +138,31 @@ h2{font-size:2rem}
 .accueil .actions,.suite .actions{display:flex;flex-wrap:wrap;gap:.8rem}
 .second{background:var(--carte);border:1.5px solid var(--bord);border-radius:2rem;padding:.8rem 1.8rem;font-weight:600;min-height:3.2rem}
 @media (hover:hover){.second:hover{background:var(--accent-fond)}}
+.rappel{border-bottom:1px solid var(--filet);padding:1rem 0 .9rem}
+.rappel p{margin:0;line-height:1.4}
+.rappel p+p{margin-top:.25rem}
+.rappel strong{font-size:1.15rem}
+.joker{background:var(--accent-fond);border-radius:1.1rem;padding:.7rem 1.1rem;margin:.8rem 0}
+.effets .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+@media (min-width:60rem){
+.accueil{max-width:66rem}
+.accueil h1{font-size:4rem}
+.accueil .scene{font-size:1.4rem;margin-bottom:1rem}
+.accueil dl{grid-template-columns:repeat(3,1fr)}
+.rappel{padding:.9rem 0 .8rem}
+}
+@media (min-width:60rem) and (max-height:45rem){
+.accueil{min-height:0}
+.accueil h1{font-size:3rem;margin:.15em 0 .3em}
+.accueil .scene{font-size:1.2rem}
+.accueil :is(p,dl,.actions){margin-block:.6rem}
+.accueil dl>div{padding:.7rem 1.1rem}
+.accueil dd{font-size:1rem}
+.rappel{padding:.6rem 0 .55rem;font-size:1rem}
+.duo.effets{padding-top:.6rem}
+.effets h1{font-size:1.6rem}
+.joker{margin:.5rem 0;padding:.5rem 1rem;font-size:1rem}
+}
 .cand{background:none;border:0;min-height:0;margin:-.6rem 0;padding:.6rem 0;text-align:left;font-weight:600;text-decoration:underline dotted 1.5px;text-underline-offset:.25em}
 .gagnant .cand{font-weight:inherit;line-height:inherit;margin:0;padding:0}
 #bulle{position:fixed;inset:auto;margin:0;width:min(28rem,calc(100vw - 2rem));overflow:auto;overscroll-behavior:contain;border:1px solid var(--filet);border-radius:1.1rem;padding:1rem 1.2rem;background:var(--carte);color:var(--encre);box-shadow:0 4px 12px rgba(0,0,0,.1),0 16px 48px rgba(0,0,0,.18);font-size:1rem;line-height:1.4}
@@ -161,6 +186,12 @@ h2{font-size:2rem}
 const P = "https://programmes-2027.fr/";
 const SRC = {
   calc: ["Calcul ou déduction de cette page"],
+  smicN: ["Service-public, montant du Smic net en 2026", "https://www.service-public.gouv.fr/particuliers/actualites/A17008"],
+  mutE: ["Service-public, la mutuelle d'entreprise, payée au moins à moitié par l'employeur", "https://www.service-public.gouv.fr/particuliers/vosdroits/F20739"],
+  anilL: ["Anil, la loi qui prolonge l'encadrement des loyers jusqu'en novembre 2028", "https://www.anil.org/documentation-experte/analyses-juridiques-jurisprudence/analyses-juridiques-accueil/analyses-juridiques-2026/loi-pour-retrouver-la-confiance-et-lequilibre-dans-les-rapports-locatifs/"],
+  dpeV: ["Portail DPE, le vote de l'Assemblée nationale du 16 décembre 2026", "https://www.portail-dpe.fr/loi-logement-adoptee-nouvelle-lecture-16-decembre-article-6-passoires-thermiques"],
+  donsE: ["Service-public, déclarer des financements étrangers du culte", "https://www.service-public.gouv.fr/associations/vosdroits/F36412"],
+  aahM: ["Mon parcours handicap, montant de l'AAH au 1er avril 2026", "https://www.monparcourshandicap.gouv.fr/actualite/montant-aah"],
   prog: ["Programme d'un ou plusieurs candidats, nommés avec leur source dans tes résultats"],
   ofce: ["OFCE, P. Madec, « Année blanche », juin 2025 (estimation)", "https://www.ofce.fr/blog2024/fr/2025/20250630_PIM/Post_AnneeBlanche.fr.pdf"],
   cor: ["Conseil d'orientation des retraites, rapport annuel, juin 2026", "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france"],
@@ -332,7 +363,7 @@ const SRC = {
   senSru: ["Sénat, enquête de la Cour des comptes sur la loi SRU, mars 2021", "https://www.senat.fr/presse/cp20210310a.html"],
   psSru: ["Public Sénat, les logements intermédiaires dans la loi SRU, 2024", "https://www.publicsenat.fr/actualites/politique/logement-social-la-droite-salue-les-annonces-de-gabriel-attal-la-gauche-denonce-une-declaration-de-guerre-contre-la-loi-sru"],
   anLli: ["Assemblée nationale, question écrite sur le logement intermédiaire, 2024", "https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE14900.pdf"],
-  ushL: ["Banque des Territoires, demandes de logement social, chiffres de l'Union sociale pour l'habitat", "https://www.banquedesterritoires.fr/logement-social-plus-dattributions-en-2025-mais-des-millions-de-demandeurs-toujours-en-attente"],
+  ushL: ["Banque des Territoires, demandes de logement social, chiffres de l'Union sociale pour l'habitat, septembre 2026", "https://www.banquedesterritoires.fr/logement-social-29-millions-de-demandeurs-et-86-milliards-deuros-necessaires-pour-affronter-les"],
   ancols: ["Maire-info, bilan 2025 des attributions de logements sociaux par l'Ancols", "https://www.maire-info.com/logement-social/logement-social-legere-reprise-attributions-en-2025-mais-un-nombre-demandes-qui-continue-progresser-article-30857"],
   ddd: ["Défenseure des droits, avis sur la priorité aux travailleurs dans les HLM, janvier 2025", "https://eno.ombudsman.europa.eu/home/news/archives-2025/maincontent/avis-sur-la-proposition-de-loi-v.html"],
   ue492: ["Règlement européen 492/2011 sur les travailleurs, article 9", "https://www.gisti.org/IMG/pdf/regl_2011-04-05_492-2011.pdf"],
@@ -442,7 +473,7 @@ for (const t of ["retraites","fiscalite"]) SRC["tondelier/"+t[0]] = ["programmes
 const THEMES = {r:"Retraites", i:"Impôts et inégalités", s:"Santé", e:"Écologie", m:"Immigration et nationalité", l:"Logement", d:"Laïcité et discriminations"};
 const Q = [
 {id:"gel", th:"r", court:"Année blanche", forme:"Dilemme", titre:"Faut-il geler les pensions pendant un an ?",
- scene:"Les prix ont augmenté de 1,1 %. Pour réduire le déficit, on propose de ne pas augmenter les retraites cette année.",
+ scene:"Imagine une hausse des prix de 1,1 %. Pour réduire le déficit, on propose de ne pas augmenter les retraites cette année.", src:"ofce",
  terrain:[["En 2023, la pauvreté touche 15,4 % de la population, un record depuis 1996. Elle progresse surtout chez les familles monoparentales et les enfants ; les retraités sont moins touchés.","insee23"],
   ["Les retraites coûtent 422 milliards d'euros en 2025, soit 14,1 % de la richesse produite par le pays.","cor"]],
  options:[
@@ -574,7 +605,7 @@ const Q = [
  alertes:[["Marine Le Pen : aucune mesure trouvée sur la pénibilité du métier dans les textes consultés.","le-pen/r"]]},
 
 {id:"paie", th:"i", court:"Qui paie ?", forme:"QCM", titre:"Il manque de l'argent pour les retraites. Qui paie en premier ?",
- scene:"Il manquait 5,1 milliards d'euros en 2025, et l'écart va se creuser.",
+ scene:"Il manquait 5,1 milliards d'euros en 2025, et l'écart va se creuser.", src:"cor",
  terrain:[["Les 10 % des ménages les mieux dotés possèdent 47 % du patrimoine. Les 1 % les plus riches en possèdent à eux seuls 15 %.","inseePat"],
   ["En 2023, le niveau de vie des plus aisés a nettement augmenté grâce aux revenus financiers, tandis que celui des plus modestes a reculé.","insee23"]],
  options:[
@@ -616,7 +647,7 @@ const Q = [
   ["Éric Zemmour : la suppression de l'impôt sur la fortune vient d'une page qui pourrait dater de 2022.","zemmour/f"]]},
 
 {id:"heritage", th:"i", court:"Héritage", forme:"Dilemme", titre:"Faut-il taxer davantage les gros héritages ?",
- scene:"Inès hérite de 13 millions d'euros. Thomas, comme la moitié des Français, recevra moins de 70 000 € dans toute sa vie, ou rien.",
+ scene:"Inès hérite de 13 millions d'euros. Thomas, comme la moitié des Français, recevra moins de 70 000 € dans toute sa vie, ou rien.", src:"cae",
  terrain:[["Dans les pays de l'OCDE qui les appliquent, les droits de succession rapportent en moyenne 0,5 % des impôts. La France est l'un des quatre pays où ils dépassent 1 %.","ocdeSucc"],
   ["Les ménages à haut patrimoine sont plus âgés : pour 49 % d'entre eux, la personne de référence a entre 50 et 69 ans, contre 36 % pour l'ensemble des ménages.","inseePat"]],
  options:[
@@ -643,7 +674,7 @@ const Q = [
   ["Jean-Luc Mélenchon : aucune recette chiffrée trouvée pour le plafond à 12 millions.","melenchon/f"]]},
 
 {id:"salaires", th:"i", court:"Salaires", forme:"Mise en situation", titre:"Comment Julie peut-elle mieux vivre de son travail ?",
- scene:"Julie est caissière à temps plein. Elle gagne le Smic, environ 1 500 € net. Les fins de mois sont difficiles.",
+ scene:"Julie est caissière à temps plein. Elle gagne le Smic, environ 1 500 € net. Les fins de mois sont difficiles.", src:"smicN",
  terrain:[["Au 1er janvier 2024, 2,7 millions de salariés du privé, soit 14,6 %, ont été augmentés directement par la hausse du Smic.","inseeSmic"],
   ["En Allemagne, le salaire minimum créé en 2015 a fait monter les bas salaires sans réduire l'emploi. Mais des petites entreprises peu productives ont disparu, et des salariés font des trajets plus longs.","dustmann"]],
  options:[
@@ -692,7 +723,7 @@ const Q = [
  alertes:[["Le chiffre de 4 millions vient d'une simulation de fusion des aides, pas du projet exact d'un candidat. Les familles concernées par chaque plafond restent à préciser.","asu"]]},
 
 {id:"deserts", th:"s", court:"Trouver un médecin", forme:"Mise en situation", titre:"Comment trouver un médecin pour Odile ?",
- scene:"Odile, 74 ans, est diabétique. Son médecin est parti à la retraite et personne ne la prend. En France, 6,4 millions d'assurés n'ont pas de médecin traitant.",
+ scene:"Odile, 74 ans, est diabétique. Son médecin est parti à la retraite et personne ne la prend. En France, 6,4 millions d'assurés n'ont pas de médecin traitant.", src:"senMed",
  terrain:[["En 2022, 65 % des généralistes disent devoir refuser de nouveaux patients comme médecin traitant, contre 53 % en 2019.","dreesMG"],
   ["En 2019, dans les zones qui manquent de médecins, 63 % des généralistes refusaient de nouveaux patients, contre 47 % dans les zones les mieux pourvues.","dreesMG2"]],
  options:[
@@ -725,7 +756,7 @@ const Q = [
   ["Gabriel Attal et David Lisnard : aucun coût trouvé pour l'augmentation du nombre de médecins formés.","attS lisS"]]},
 
 {id:"remb", th:"s", court:"Remboursement des soins", forme:"Cas concret", titre:"Qui doit payer les soins ?",
- scene:"Marcel, 78 ans, a une petite retraite et une mutuelle de plus en plus chère. Karim, 30 ans, est cadre : son entreprise paie la moitié de la sienne.",
+ scene:"Marcel, 78 ans, a une petite retraite et une mutuelle de plus en plus chère. Karim, 30 ans, est cadre : son entreprise paie la moitié de la sienne.", src:"mutE",
  terrain:[["En 2023, la France est le 3e pays de l'OCDE où les ménages paient la plus petite part de leurs soins : 10,2 %, contre 14,8 % en moyenne dans l'Union européenne.","dreesRAC"],
   ["Fin 2018, un bénéficiaire de minima sociaux sur six n'avait pas de complémentaire santé.","dreesCompl"]],
  options:[
@@ -763,7 +794,7 @@ const Q = [
   ["Marine Le Pen : les soins dentaires seraient remboursés à 100 % du tarif de la Sécu. Ce n'est pas 100 % de la facture, souvent plus élevée.","rn27 calc"]]},
 
 {id:"arrets", th:"s", court:"Arrêts maladie", forme:"Dilemme", titre:"Que changer pour les arrêts maladie courts ?",
- scene:"Nora, aide à domicile au Smic, a la grippe. Dans le privé, la Sécu ne paie rien les trois premiers jours, mais l'entreprise compense pour deux salariés sur trois.",
+ scene:"Nora, aide à domicile au Smic, a la grippe. Dans le privé, la Sécu ne paie rien les trois premiers jours, mais l'entreprise compense pour deux salariés sur trois.", src:"carence",
  terrain:[["Hors Covid, les arrêts maladie indemnisés augmentaient de 2,3 % par an entre 2010 et 2019, puis de 3,9 % par an jusqu'en 2023. Le vieillissement des actifs explique une partie de la hausse.","dreesIJ"],
   ["Les arrêts de plus de six mois sont 7 % des arrêts, mais 45 % de la dépense.","dreesIJ"]],
  options:[
@@ -1037,7 +1068,7 @@ const Q = [
   ["Mines au fond des mers : seuls Jean-Luc Mélenchon et les Écologistes demandent un moratoire dans les programmes consultés.","melO ecoP"]]},
 
 {id:"sol", th:"m", court:"Droit du sol", forme:"Cas concret", titre:"Yanis sera-t-il français ?",
- scene:"Yanis est né à Lille de parents étrangers, en règle. Il a fait toute sa scolarité en France. Aujourd'hui, il devient français à 18 ans s'il vit en France et y a vécu au moins cinq ans depuis ses 11 ans.",
+ scene:"Yanis est né à Lille de parents étrangers, en règle. Il a fait toute sa scolarité en France. Aujourd'hui, il devient français à 18 ans s'il vit en France et y a vécu au moins cinq ans depuis ses 11 ans.", src:"sp295",
  terrain:[["8 millions d'immigrés vivent en France, soit 11,6 % de la population. Un sur trois est devenu français.","insee26"],
   ["Enfants d'immigrés nés en France : 25 % disent avoir subi une discrimination en cinq ans, contre 17 % de l'ensemble des 18-59 ans.","insee26"]],
  options:[
@@ -1096,7 +1127,7 @@ const Q = [
   ["Marine Le Pen attend environ 15 milliards d'économies dès la première année. Éric Zemmour annonce 15 à 20 milliards sur les aides. Aucun chiffrage indépendant trouvé.","le-pen/m zemmour/m"]]},
 
 {id:"regul", th:"m", court:"Sans-papiers", forme:"Dilemme", titre:"Que faire pour Moussa, sans papiers ?",
- scene:"Moussa est arrivé avec un visa, qui a expiré. Depuis cinq ans, il est plongeur dans un restaurant, payé sans contrat. Entre 600 000 et 900 000 personnes vivraient sans papiers en France.",
+ scene:"Moussa est arrivé avec un visa, qui a expiré. Depuis cinq ans, il est plongeur dans un restaurant, payé sans contrat. Entre 600 000 et 900 000 personnes vivraient sans papiers en France.", src:"rodw",
  terrain:[["Les étrangers sont 17 % des personnes mises en cause par la police, pour 8 % de la population. L'âge, la pauvreté et des contrôles plus fréquents expliquent une partie de l'écart.","cepii25 cepii23"],
   ["Aucune des études réunies par le CEPII ne trouve d'effet de l'immigration sur le taux moyen de délinquance. En Italie, obtenir des papiers a divisé par deux le risque d'infraction l'année suivante.","cepii25"]],
  options:[
@@ -1128,7 +1159,7 @@ const Q = [
   ["Nathalie Arthaud : aucun chiffrage ni calendrier trouvé pour la régularisation de tous.","arthaud/m"]]},
 
 {id:"asile", th:"m", court:"Droit d'asile", forme:"Mise en situation", titre:"Comment traiter la demande d'Hamid ?",
- scene:"Hamid est journaliste. Menacé de mort dans son pays, il a fui et traversé la mer. En 2025, environ 3 400 personnes sont mortes ou ont disparu sur les routes maritimes vers l'Europe.",
+ scene:"Hamid est journaliste. Menacé de mort dans son pays, il a fui et traversé la mer. En 2025, environ 3 400 personnes sont mortes ou ont disparu sur les routes maritimes vers l'Europe.", src:"morts",
  terrain:[["Au Royaume-Uni, des réfugiés privés du droit de travailler ont fait monter les vols. Des immigrés venus avec un visa de travail les ont fait baisser.","cepii25"],
   ["27 % des immigrés venus d'Afrique guinéenne ou centrale disent être partis pour fuir l'insécurité ou des troubles politiques.","insee26"]],
  options:[
@@ -1162,7 +1193,7 @@ const Q = [
   ["Raphaël Glucksmann veut remplacer ce règlement avec les autres pays européens. Le coût d'un sauvetage européen n'est pas chiffré.","glucksmann/m"]]},
 
 {id:"entrees", th:"m", court:"Combien d'arrivées ?", forme:"QCM", titre:"Combien de personnes accueillir chaque année ?",
- scene:"En 2025, la France a délivré 384 000 premiers titres de séjour : 31 % pour les études, 24 % pour la famille, 23 % pour protéger des personnes menacées, 14 % pour le travail. Que veux-tu ?",
+ scene:"En 2025, la France a délivré 384 000 premiers titres de séjour : 118 000 pour les études, 92 600 pour des raisons humanitaires, 51 000 pour le travail, et le reste pour la famille ou d'autres motifs. Que veux-tu ?", src:"regu25",
  terrain:[["11 % des médecins ont un diplôme obtenu à l'étranger, contre 7 % en 2012. En Île-de-France, plus d'une aide à domicile sur deux est immigrée.","cadu insee26"],
   ["73 % des Français surestiment la part des immigrés, souvent de deux à trois fois. L'institut qui l'a mesuré y voit l'effet d'un « bombardement médiatico-politique ».","credoc"]],
  options:[
@@ -1195,7 +1226,7 @@ const Q = [
   ["Jean-Luc Mélenchon : aucune estimation du nombre d'arrivées en plus dans son programme.","melenchon/m"]]},
 
 {id:"loyers", th:"l", court:"Loyers", forme:"Mise en situation", titre:"Qui doit fixer le loyer d'Inès ?",
- scene:"Inès, caissière, cherche un studio à louer dans une grande ville. Dans environ 70 communes, un plafond limite les loyers, à titre d'essai, jusqu'en novembre 2028. Ailleurs, le propriétaire fixe le prix de départ.",
+ scene:"Inès, caissière, cherche un studio à louer dans une grande ville. Dans environ 70 communes, un plafond limite les loyers, à titre d'essai, jusqu'en novembre 2028. Ailleurs, le propriétaire fixe le prix de départ.", src:"ippL anilL",
  terrain:[["Là où les loyers sont plafonnés, ils ont baissé de 2 à 4 % en deux ans, puis jusqu'à 5 %. Mais la baisse ne va pas surtout aux plus modestes, et la règle est souvent contournée.","ippL"],
   ["À Paris, aucun effet durable sur le nombre de logements à louer n'a été trouvé entre 2018 et 2025. Dans d'autres territoires, les annonces ont baissé, sans cause prouvée.","apur ippL"]],
  options:[
@@ -1226,7 +1257,7 @@ const Q = [
   ["Bruno Retailleau compte sur la fin de l'encadrement pour remettre des logements en location. Les études n'ont pas prouvé que l'encadrement en retire.","retailleau/l ippL apur"]]},
 
 {id:"sru", th:"l", court:"Part de logements sociaux", forme:"Cas concret", titre:"Les villes doivent-elles avoir des HLM ?",
- scene:"Une ville riche a 6 % de logements sociaux. La loi l'oblige à atteindre 20 ou 25 %, sinon elle paie. Le maire dit manquer de terrains. En France, 2,87 millions de ménages attendent un logement social.",
+ scene:"Une ville riche a 6 % de logements sociaux. La loi l'oblige à atteindre 20 ou 25 %, sinon elle paie. Le maire dit manquer de terrains. En France, 2,9 millions de ménages attendent un logement social.", src:"senSru ushL",
  terrain:[["De 2017 à 2019, plus de la moitié des logements sociaux ont été construits dans les communes soumises à cette obligation.","amf"],
   ["Selon la Cour des comptes, la loi pousse bien à construire, mais elle est appliquée de façon inégale et change peu le mélange entre riches et pauvres.","senSru"]],
  options:[
@@ -1246,7 +1277,7 @@ const Q = [
    gagne:["Les communes qui manquent de terrains ou paient des pénalités.","calc"],
    pour:[["retailleau","objectifs négociés entre le préfet et les intercommunalités","retailleau/l"],["lisnard","fin de l'obligation, objectif plafonné sur les constructions neuves","lisnard/l"],["villepin","20 à 30 % de logements sociaux ou intermédiaires dans le neuf","villepin/l",.5]]},
   {t:"Supprimer l'obligation",
-   avis:["grave","Les ménages modestes perdraient une règle qui pousse à construire des logements pour eux, alors que 2,87 millions attendent déjà.","senSru ushL"],
+   avis:["grave","Les ménages modestes perdraient une règle qui pousse à construire des logements pour eux, alors que 2,9 millions attendent déjà.","senSru ushL"],
    perd:["Les ménages modestes, surtout ceux qui travaillent dans des villes riches.","calc"],
    gagne:["Les communes en retard : plus de pénalités.","calc"],
    pour:[["le-pen","abrogation de la loi SRU","lpL"]]}],
@@ -1314,7 +1345,7 @@ const Q = [
   ["Nicolas Dupont-Aignan veut sécuriser les propriétaires, mais fait payer la garantie aux locataires.","dupont-aignan/l"]]},
 
 {id:"passoires", th:"l", court:"Logements mal isolés", forme:"Dilemme", titre:"Peut-on louer une passoire thermique ?",
- scene:"Maxime loue un appartement glacial et dépense beaucoup en chauffage. La loi interdit de relouer les logements classés G depuis 2025, puis F en 2028. Le 16 décembre, les députés ont gardé ces dates, avec un délai en cas de travaux. Le Sénat doit encore voter.",
+ scene:"Maxime loue un appartement glacial et dépense beaucoup en chauffage. La loi interdit de relouer les logements classés G depuis 2025, puis F en 2028. Le 16 décembre, les députés ont gardé ces dates, avec un délai en cas de travaux. Le Sénat doit encore voter.", src:"dpeV",
  terrain:[["Rénover tous les logements très mal isolés éviterait environ 2 200 morts par an et près de 10 milliards d'euros de dépenses et de pertes liées à la santé.","cgdd"],
   ["Début 2026, 841 000 logements loués par des propriétaires privés sont classés F ou G, soit 10 % de ces logements.","onre"]],
  options:[
@@ -1348,7 +1379,7 @@ const Q = [
   ["Jean-Luc Mélenchon ne dit pas combien de logements sortiraient de la location en attendant les travaux.","lfiL"]]},
 
 {id:"vides", th:"l", court:"Logements vides", forme:"Dilemme", titre:"Que faire des logements vides ?",
- scene:"Environ 350 000 personnes n'ont pas de domicile. 1,1 million de logements privés sont vides depuis au moins deux ans, dont 300 000 là où les logements manquent.",
+ scene:"Environ 350 000 personnes n'ont pas de domicile. 1,1 million de logements privés sont vides depuis au moins deux ans, dont 300 000 là où les logements manquent.", src:"reml vac",
  terrain:[["La taxe créée en 1999 a fait baisser la part de logements vides de 13 % là où elle s'appliquait, surtout ceux vides depuis longtemps.","segu"],
   ["Dans un essai français avec tirage au sort, donner d'abord un logement à des sans-abri malades a réduit leurs jours d'hôpital, sans coûter plus cher au total.","chez"]],
  options:[
@@ -1441,7 +1472,7 @@ const Q = [
   ["Gabriel Attal défend la liberté de culte des adultes, mais sa proposition sur les enfants vise le voile et non les signes de toutes les religions.","attal/g const58"]]},
 
 {id:"cultes", th:"d", court:"État et religions", forme:"Cas concret", titre:"L'État doit-il payer ou contrôler les cultes ?",
- scene:"Depuis 1905, l'État ne paie aucun culte. En Alsace-Moselle, il paie encore des prêtres, pasteurs et rabbins. Un lieu de culte doit aussi déclarer les dons étrangers à partir de 10 000 €.",
+ scene:"Depuis 1905, l'État ne paie aucun culte. En Alsace-Moselle, il paie encore des prêtres, pasteurs et rabbins. Un lieu de culte doit aussi déclarer les dons étrangers qui dépassent 15 300 € par an.", src:"an7183 donsE",
  terrain:[["En 2017, l'État a payé environ 39 millions d'euros pour 1 254 emplois liés aux cultes en Alsace-Moselle. L'islam n'en fait pas partie.","an3811 an7183"],
   ["En 2013, le Conseil constitutionnel a jugé ce régime permis par la Constitution. Il n'a pas dit qu'elle l'imposait.","cc13"]],
  options:[
@@ -1576,7 +1607,7 @@ const Q = [
   ["Sauf pour Jean-Luc Mélenchon et Nicolas Dupont-Aignan, les positions citées ici viennent d'un seul article de presse.","subst"]]},
 
 {id:"aah", th:"d", court:"Vivre avec un handicap", forme:"Cas concret", titre:"Combien pour vivre quand on ne peut pas travailler ?",
- scene:"Thomas, 35 ans, a un handicap lourd et ne peut pas travailler. Il touche l'allocation aux adultes handicapés (AAH) : 1 041 € par mois au maximum, moins que le seuil de pauvreté.",
+ scene:"Thomas, 35 ans, a un handicap lourd et ne peut pas travailler. Il touche l'allocation aux adultes handicapés (AAH) : 1 041 € par mois au maximum, moins que le seuil de pauvreté.", src:"aahM aahQ",
  terrain:[["En 2022, 33 % des personnes qui touchent l'AAH vivaient sous le seuil de pauvreté.","aahQ"],
   ["45 % des allocataires ont des difficultés qui touchent leur bien-être au quotidien. Plus de 1,3 million de personnes reçoivent cette aide.","aahQ"]],
  options:[
@@ -1608,7 +1639,12 @@ const Q = [
 
 /* ---------- CALCULS ---------- */
 /* Accord d'un candidat sur une question : 1, .5, 0, ou null si sa position est inconnue. */
+/* Avec un joker, choix contient deux réponses : la plus proche du candidat compte. */
 function accord(q, choix, c){
+  const v = [].concat(choix).map(k => accordUne(q, k, c)).filter(x => x!==null);
+  return v.length ? Math.max(...v) : null;
+}
+function accordUne(q, choix, c){
   const p = q.options[choix].pour.find(x => x[0]===c);
   if (p) return p[3] ?? 1;
   if (c in (q.options[choix].contre||{})) return 0;
@@ -1626,10 +1662,10 @@ function classement(qs, rep){
 function tensions(r){
   const t = [], dep = (r.gel===2)+(r.age<2)+(r.petites<2)+(r.usure<2)+(r.aides===0 || r.aides===2)+(r.remb===0)+(r.hopital===0)+(r.arrets===3);
   if (dep>=3 && r.paie===4) t.push("Tu choisis plusieurs dépenses nouvelles et tu acceptes le déficit. Les générations suivantes paieraient la différence.");
-  if (dep>=3 && r.paie===3) t.push("Tu comptes sur les très grandes fortunes pour plusieurs dépenses. À 20 milliards, cela en finance une partie. À 2 ou 3 milliards, il faudra une autre recette.");
-  if (r.age<2 && r.paie===0) t.push("Un départ plus tôt coûte au moins 13 milliards par an. Un point de cotisation en rapporte au mieux 7,6 : il en faudrait plusieurs.");
-  if (r.age<2 && r.paie===1) t.push("Un départ plus tôt coûte au moins 13 milliards par an. Aucun chiffrage trouvé ne montre que les hauts salaires et le capital suffiraient à les payer.");
-  if (r.age<2 && r.paie===2) t.push("Un départ plus tôt coûte au moins 13 milliards par an : difficile à payer par les seuls retraités aisés.");
+  if (dep>=3 && r.paie===3) t.push("Tu comptes sur les très grandes fortunes pour plusieurs dépenses. À 20 milliards, cela en finance une partie. À 2 ou 3 milliards, il faudra une autre recette.{senat}");
+  if (r.age<2 && r.paie===0) t.push("Un départ plus tôt coûte au moins 13 milliards par an. Un point de cotisation en rapporte au mieux 7,6 : il en faudrait plusieurs.{cour}");
+  if (r.age<2 && r.paie===1) t.push("Un départ plus tôt coûte au moins 13 milliards par an. Aucun chiffrage trouvé ne montre que les hauts salaires et le capital suffiraient à les payer.{cour}");
+  if (r.age<2 && r.paie===2) t.push("Un départ plus tôt coûte au moins 13 milliards par an : difficile à payer par les seuls retraités aisés.{cour}");
   if (r.gel===0 && r.petites<2) t.push("Tu gèles toutes les pensions et tu relèves les plus petites : une mesure annule en partie l'autre.");
   if (r.age===2 && r.usure===2) t.push("Tu recules l'âge sans exception : l'effort pèse surtout sur ceux qui vivent le moins longtemps.");
   if (r.capi===0 && r.paie===0) t.push("Cotisations en hausse et épargne obligatoire s'additionnent sur la même fiche de paie.");
@@ -1653,6 +1689,12 @@ function tensions(r){
   return t;
 }
 
+/* Avec des jokers, chaque combinaison de réponses est examinée. */
+function toutesTensions(r){
+  const combis = Object.entries(r).sort((a,b) => a[1].length-b[1].length).reduce((l,[id,ks]) => ks.length===1 ? (l.forEach(x => x[id] = ks[0]), l) : l.flatMap(x => ks.map(k => ({...x, [id]:k}))), [{}]);
+  return [...new Set(combis.flatMap(tensions))];
+}
+
 /* ---------- AFFICHAGE ---------- Tout reste en mémoire vive : recharger ou fermer la page efface tout. */
 const page = document.getElementById("page");
 const COURT = c => CANDIDATS[c].split(" (")[0];
@@ -1669,7 +1711,9 @@ function montre(fabrique){
 }
 const clic = (s,f) => page.querySelectorAll(s).forEach(b => b.onclick = () => f(b));
 const entete = q => `<div class="barre"><p><span>${THEMES[q.th]}, ${q.forme==="QCM" ? "QCM" : q.forme.toLowerCase()}</span><span>${i+1} sur ${qs.length}</span></p><progress value="${i+1}" max="${qs.length}" aria-label="Question ${i+1} sur ${qs.length}"></progress></div>`;
-const boutons = (q,sel) => ordres[q.id].map(k => `<button class="choix" data-k="${k}" aria-pressed="${k===sel}">${q.options[k].t}</button>`).join("");
+const finals = q => [].concat(rep[q.id]?.final ?? []);
+const jokerLibre = q => !qs.some(x => x!==q && x.th===q.th && finals(x).length===2); // un par catégorie
+const boutons = (q,sel,sans) => ordres[q.id].filter(k => k!==sans).map(k => `<button class="choix" data-k="${k}" aria-pressed="${k===sel}">${q.options[k].t}</button>`).join("");
 const PANNEAU = '<svg viewBox="0 0 24 24" role="img" aria-label="Attention"><path d="M12 1.5 .8 21.5h22.4z" fill="#fff"/><path d="M10.9 8h2.2l-.3 7.5h-1.6zM10.8 17h2.4v2.4h-2.4z" fill="#b0000e"/></svg>';
 const loi = o => o.loi ? `<p class="loi">${PANNEAU}<span>${o.loi[0]}${n(o.loi[1])}</span></p>` : "";
 const terrain = (q,c) => q.terrain ? `<section class="terrain ${c}"><h2>Sur le terrain : ce que disent les études</h2><ul>${q.terrain.map(([t,s]) => `<li>${t}${n(s)}</li>`).join("")}</ul></section>` : "";
@@ -1677,12 +1721,14 @@ const nb = x => String(x).replace(".",",");
 
 function accueil(){
   rep = {}; i = 0; revue = false; qs = Q; ordres = Object.fromEntries(Q.map(q => [q.id, melange(q.options.keys())]));
-  montre(() => `<div class="accueil"><p class="meta">Présidentielle 2027 : retraites, impôts et inégalités, santé, écologie, immigration et nationalité, logement, laïcité et discriminations</p>
-  <h1>Et concrètement, ça change quoi ?</h1>
-  <p class="scene">${Q.length} situations. Tu choisis, tu découvres les conséquences, puis tu confirmes ou tu changes d'avis.</p>
-  <p>À la fin, tu vois quel programme est le plus proche de tes réponses. Les candidats restent cachés jusque-là.</p>
+  montre(() => `<div class="accueil"><p class="meta">Présidentielle 2027</p>
+  <h1>Découvrez avec qui vous êtes d'accord !</h1>
+  <p class="scene">${Q.length} situations concrètes, ${Object.keys(THEMES).length} catégories. À chaque réponse, vous voyez qui y perd, qui y gagne et ce que disent les études. Ensuite, vous confirmez ou vous changez d'avis.</p>
+  <p>À la fin, vous découvrez le programme le plus proche de vos réponses, ainsi que vos accords et désaccords avec ${Object.keys(CANDIDATS).length} candidats. Leurs noms restent cachés jusque-là.</p>
+  <dl><div><dt>1 joker par catégorie</dt><dd>Un joker permet de garder 2 réponses au lieu d'une. Non utilisé, il est perdu : il ne passe pas à une autre catégorie.</dd></div>
+  <div><dt>Toutes les statistiques sont sourcées</dt><dd>Les numéros entre parenthèses renvoient aux sources, en bas de page. Nos propres calculs sont signalés.</dd></div>
+  <div><dt>Vos données ne sont pas collectées</dt><dd>Vos réponses ne sont ni enregistrées ni envoyées. Fermer ou recharger la page efface tout.</dd></div></dl>
   <div class="actions"><button class="fort" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
-  <p class="meta">Rien n'est enregistré ni envoyé. Fermer ou recharger la page efface tout.</p>
   <p class="meta">Positions relevées les 11, 15 et 18 décembre 2026, avant la liste officielle des candidats.</p></div>`);
   clic("#go", () => { qs = melange(Q); question(); });
   clic("#cat", categories);
@@ -1699,33 +1745,40 @@ function categories(){
   clic("#retour", accueil);
 }
 
-function question(){
-  const q = qs[i];
-  montre(() => `${entete(q)}<div class="duo"><div><h1>${q.titre}</h1><p class="scene">${q.scene}</p></div><div class="suite">${boutons(q)}</div></div>`);
-  clic(".choix", b => { const k=+b.dataset.k; rep[q.id] = {premier:k}; consequences(k); });
+const scene = q => q.scene + (q.src ? n(q.src) : "");
+function question(garde){ // garde : réponse déjà gardée, quand le joker est joué
+  const q = qs[i], joue = garde!==undefined;
+  montre(() => `${entete(q)}<div class="duo"><div><h1>${q.titre}</h1><p class="scene">${scene(q)}</p>
+  ${joue ? `<p class="joker"><strong>Joker</strong> : tu gardes « ${q.options[garde].t} ». Choisis ta deuxième réponse.</p>` : `<p class="meta">Joker « ${THEMES[q.th]} » : ${jokerLibre(q) ? "disponible" : "déjà utilisé"}</p>`}</div>
+  <div class="suite">${boutons(q, undefined, garde)}${joue ? '<button class="lien" id="annule">Annuler le joker</button>' : ""}</div></div>`);
+  clic(".choix", b => { const k=+b.dataset.k; if (!joue) rep[q.id] = {premier:k}; consequences(k, garde); });
+  clic("#annule", () => consequences(garde));
 }
 
-function consequences(k){
-  const q = qs[i], o = q.options[k], [niv,txt,src] = o.avis;
-  montre(() => `${entete(q)}<div class="duo effets"><div><h1>${o.t}</h1>
+function consequences(k, garde){
+  const q = qs[i], o = q.options[k], [niv,txt,src] = o.avis, joue = garde!==undefined;
+  montre(() => `${entete(q)}<section class="rappel"><p><strong>${q.titre}</strong></p><p>${scene(q)}</p></section>
+  <div class="duo effets"><div><h1>${o.t}</h1>${joue ? `<p class="joker"><strong>Joker</strong> : tu gardes aussi « ${q.options[garde].t} ».</p>` : ""}
   ${loi(o)}<div class="avis ${niv}">${txt}${n(src)}</div>
   <dl><div><dt>Qui y perd</dt><dd>${o.perd[0]}${n(o.perd[1])}</dd></div><div><dt>Qui y gagne</dt><dd>${o.gagne[0]}${n(o.gagne[1])}</dd></div>${o.si ? `<div><dt>À quelle condition</dt><dd>${o.si[0]}${n(o.si[1])}</dd></div>` : ""}</dl>
   ${terrain(q,"bas")}
   ${o.eco ? `<p class="eco"><strong>Écologie</strong> : ${o.eco[0]}${n(o.eco[1])}</p>` : ""}
-  <div class="actions"><button class="fort" id="ok">Je confirme</button></div></div>
-  <div class="suite">${terrain(q,"haut")}<h2>Ou changer d'avis</h2>${boutons(q,k)}</div></div>`);
-  clic("#ok", () => { rep[q.id].final = k; if (revue || i===qs.length-1) bilan(); else { i++; question(); } });
-  clic(".choix", b => consequences(+b.dataset.k));
+  <div class="actions"><button class="fort" id="ok">${joue ? "Je confirme les deux" : "Je confirme"}</button>${joue ? '<button class="second" id="annule">Annuler le joker</button>' : jokerLibre(q) ? '<button class="second" id="joker">Joker : garder 2 réponses</button>' : ""}</div></div>
+  <div class="suite">${terrain(q,"haut")}<h2>${joue ? "Ou changer la deuxième réponse" : "Ou changer d'avis"}</h2>${boutons(q,k,garde)}</div></div>`);
+  clic("#ok", () => { rep[q.id].final = joue ? [garde,k] : [k]; if (revue || i===qs.length-1) bilan(); else { i++; question(); } });
+  clic(".choix", b => consequences(+b.dataset.k, garde));
+  clic("#joker", () => question(k));
+  clic("#annule", () => consequences(garde));
 }
 
 /* Accords et désaccords avec un candidat, sur une catégorie ou sur tout le test (th vide). */
 const cand = (c,th,nom) => `<button class="cand" data-c="${c}" data-th="${th}" aria-label="${nom} : voir vos accords et désaccords">${nom}</button>`;
 function face(c, th){
-  const l = qs.filter(q => !th || q.th===th).map(q => ({q, v:accord(q, rep[q.id].final, c)}));
+  const l = qs.filter(q => !th || q.th===th).map(q => ({q, v:accord(q, finals(q), c)}));
   const vus = l.filter(x => x.v!==null).sort((a,b) => b.v-a.v), pts = vus.reduce((a,x) => a+x.v, 0);
   const idees = ({q,v}) => {
-    const choix = q.options[rep[q.id].final], p = (v ? [choix] : q.options).flatMap(o => o.pour.filter(x => x[0]===c).map(x => `${o.t}<br><span class="meta">${x[1]}${n(x[2]||c+"/r")}</span>`));
-    return p.length ? p.join("<br>") : `S'oppose à ton choix : ${choix.t}${n(choix.contre[c])}`; };
+    const choix = finals(q).map(k => q.options[k]), rejet = choix.find(o => o.contre?.[c]), p = (v ? choix : q.options).flatMap(o => o.pour.filter(x => x[0]===c).map(x => `${o.t}<br><span class="meta">${x[1]}${n(x[2]||c+"/r")}</span>`));
+    return p.length ? p.join("<br>") : `S'oppose à ton choix : ${rejet.t}${n(rejet.contre[c])}`; };
   const logo = v => v===0 ? '<span class="logo non" role="img" aria-label="Désaccord">✕</span>' : `<span class="logo ${v<1?"demi":"oui"}" role="img" aria-label="${v<1?"Accord partiel":"Accord"}">✓</span>`;
   return typo(`<p><strong>${CANDIDATS[c]}</strong></p><p class="meta">${th ? THEMES[th]+" : " : ""}${nb(pts)} accord${pts>=2?"s":""} sur ${vus.length} position${vus.length>1?"s":""} connue${vus.length>1?"s":""}</p>
   <ul>${vus.map(x => `<li>${logo(x.v)}<div><b>${x.q.court}${x.v>0&&x.v<1?" (accord partiel)":""}</b>${idees(x)}</div></li>`).join("")}</ul>
@@ -1767,10 +1820,10 @@ const idee = (o,[c,d,s]) => { const a = RALLIES[c], v = COURT(a.vers); return `<
 
 function bilan(){
   revue = true; qs = Q.filter(q => qs.includes(q)); // résultats dans l'ordre habituel
-  const r = Object.fromEntries(qs.map(q => [q.id, rep[q.id].final]));
+  const r = Object.fromEntries(qs.map(q => [q.id, finals(q)]));
   const faits = Object.entries(THEMES).filter(([id]) => qs.some(q => q.th===id)), manque = Object.entries(THEMES).filter(([id]) => !qs.some(q => q.th===id)).map(x => x[1]);
-  const total = classement(qs, r), tete = premiers(total), t = tensions(r);
-  const change = qs.filter(q => rep[q.id].premier!==rep[q.id].final).length;
+  const total = classement(qs, r), tete = premiers(total), t = toutesTensions(r);
+  const change = qs.filter(q => !r[q.id].includes(rep[q.id].premier)).length;
   montre(() => `<h1>Ton résultat</h1>
   ${manque.length ? `<div class="avis peser" role="note"><b>Résultat non significatif</b>Tu as répondu à ${faits.length} catégorie${faits.length>1?"s":""} sur ${Object.keys(THEMES).length}. Non pris en compte : ${manque.join(", ")}. Un programme proche de toi ici peut en être très éloigné sur le reste.</div>` : ""}
   ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${tete.map(x => cand(x.c, "", CANDIDATS[x.c])).join(", ")}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
@@ -1785,10 +1838,10 @@ function bilan(){
   <p>Ouvre une question pour comparer les candidats.</p>
   ${faits.map(([id,nom]) => `<section class="rang"><h3>${nom}</h3><div>${qs.filter(q => q.th===id).map(q => detail(q, r[q.id])).join("")}</div></section>`).join("")}
   <h2>Ce qui coince dans tes choix</h2>
-  ${t.length ? `<ul>${t.map(x => `<li>${x}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
+  ${t.length ? `<ul>${t.map(x => `<li>${x.replace(/\{(.+?)\}/, (_,s) => n(s))}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
   <p>${change ? `Les conséquences t'ont fait changer d'avis sur ${change} question${change>1?"s":""}.` : "Tu as gardé tous tes premiers choix."}</p>
   <details><summary>Comment la proximité est calculée</summary>
-  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des questions et des réponses est tiré au hasard, pour n'avantager personne.</p>
+  <p>Un accord vaut 1 point, un accord partiel un demi-point, un désaccord 0. Une position introuvable ne compte pas. Avec un joker, la plus proche de tes deux réponses compte : il suffit que le candidat défende l'une des deux. Un candidat est classé si sa position est connue sur au moins la moitié des questions posées. Pendant le test, l'ordre des questions et des réponses est tiré au hasard, pour n'avantager personne.</p>
   <p>Pendant le test, un encadré rouge signale que beaucoup de gens modestes ou fragiles perdent du revenu, de la santé ou une protection, ou restent dans la pauvreté. La règle est la même pour toutes les réponses. Dans les autres catégories, une bulle « Écologie » apparaît quand une réponse touche aussi la nature, le climat ou les animaux.</p>
   <p>Les positions viennent surtout de programmes-2027.fr, un comparateur non officiel. Certains textes datent de 2024 ou 2025. Treize personnalités sont suivies, d'autres se sont déclarées.</p>
   <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
@@ -1801,11 +1854,11 @@ function bilan(){
 function detail(q, choix){
   const vus = new Set(q.options.flatMap(o => [...o.pour.map(p => p[0]), ...Object.keys(o.contre||{})]));
   const absents = Object.keys(CANDIDATS).filter(c => !vus.has(c)).map(COURT);
-  const ordre = [choix, ...q.options.keys()].filter((x,k,a) => a.indexOf(x)===k);
+  const ordre = [...choix, ...q.options.keys()].filter((x,k,a) => a.indexOf(x)===k);
   const defaut = c => c + "/r"; // hors retraites, la source est toujours écrite en clair
-  return `<details><summary>${q.court} : ${q.options[choix].t}</summary>
+  return `<details><summary>${q.court} : ${choix.map(k => q.options[k].t).join(" + ")}${choix.length>1 ? " (joker)" : ""}</summary>
   ${ordre.map(k => { const o = q.options[k];
-    return `<h3${k===choix?' class="mien"':""}>${o.t}${k===choix?" (ton choix)":""}</h3>${loi(o)}
+    return `<h3${choix.includes(k)?' class="mien"':""}>${o.t}${choix.includes(k)?" (ton choix)":""}</h3>${loi(o)}
     ${o.pour.length ? `<ul>${o.pour.map(([c,d,s,p]) => `<li><strong>${COURT(c)}</strong> : ${d}${p===.5?" (accord partiel)":""}${n(s||defaut(c))}</li>`).join("")}</ul>` : `<p class="meta">Aucun candidat trouvé.</p>`}
     ${o.rallie ? `<ul>${o.rallie.map(x => idee(o,x)).join("")}</ul>` : ""}
     ${o.contre ? `<p class="meta">S'y opposent : ${Object.entries(o.contre).map(([c,x]) => COURT(c)+n(x)).join(", ")}.</p>` : ""}`; }).join("")}
@@ -1827,6 +1880,7 @@ for (const q of Q) {
     for (const [c,x] of Object.entries(o.contre||{})) console.assert(CANDIDATS[c] && bonnes(x) && !o.pour.some(p => p[0]===c), "Pour et contre : "+c);
   }
   for (const o of q.options) for (const [c,d,s] of o.rallie||[]) console.assert(RALLIES[c] && CANDIDATS[RALLIES[c].vers] && d && bonnes(s), "Ralliement : "+c);
+  console.assert(q.src ? bonnes(q.src) && !/\bcalc\b/.test(q.src) : !/%|million|milliard/.test(q.scene), "Mise en situation sans source : "+q.court);
   for (const [t,s] of q.terrain||[]) console.assert(t && bonnes(s) && !/\bcalc\b/.test(s), "Terrain : "+q.court);
   for (const [,s] of q.alertes) console.assert(bonnes(s), "Alerte : "+q.court);
 }
