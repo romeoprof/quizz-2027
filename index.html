@@ -191,6 +191,32 @@ h2{font-size:2rem}
 const P = "https://programmes-2027.fr/";
 const SRC = {
   calc: ["Calcul ou déduction de cette page"],
+  fp24: ["Insee et DGAFP, l'emploi dans la fonction publique en 2024, février 2026", "https://www.fonction-publique.gouv.fr/toutes-les-publications/lemploi-dans-la-fonction-publique-en-2024"],
+  fsEmp: ["France Stratégie, l'emploi public dans 19 pays, 2017", "https://www.strategie-plan.gouv.fr/files/files/Presse/CP%202017/2017-12-19_Comment%20la%20France%20se%20compare-t-elle%20en%20mati%C3%A8re%20d%E2%80%99emploi%20public.pdf"],
+  senEff: ["Sénat, question et réponse sur le rapport de la Cour des comptes « Les effectifs de l'État », 2010", "https://www.senat.fr/questions/base/2010/qSEQ100111729.html"],
+  dddS: ["Défenseur des droits, enquête sur l'accès aux droits et les services publics, 2025", "https://juridique.defenseurdesdroits.fr/doc_num.php?explnum_id=22933"],
+  ccFS: ["Cour des comptes, le programme France services, 2024", "https://www.ccomptes.fr/sites/default/files/2024-08/20240904-Programme-France-Services.pdf"],
+  onape: ["Caf, Observatoire national de la petite enfance, 2025", "https://www.caf.fr/sites/default/files/medias/061/PARTENAIRES/NOS-PUBLICATIONS/CNAF_ONAPE_EDITION_2025.pdf"],
+  senT: ["Sénat, la concurrence entre trains et l'argent public, résumé, mai 2026", "https://www.senat.fr/fileadmin/Commissions/Finances/2025-2026/Controles/Controle_concurrence_ferroviaire__essentiel_post_commission.pdf"],
+  senTr: ["Sénat, la concurrence entre trains et l'argent public, rapport complet, 2026", "https://www.senat.fr/rap/r25-633/r25-633_mono.html"],
+  reg1370: ["Règlement européen 1370/2007 sur les transports publics de voyageurs", "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02007R1370-20171224"],
+  senA: ["Sénat, rapport sur la fin des contrats d'autoroutes, octobre 2024", "https://www.senat.fr/fileadmin/Presse/Documents_pdf/Rapport_provisoire_autoroutes.pdf"],
+  caraA: ["Caradisiac, les autoroutes et les péages, décembre 2026", "https://www.caradisiac.com/peages-comment-un-impot-sur-les-autoroutes-a-mis-le-feu-a-la-presidentielle-225625.htm"],
+  yahA: ["Yahoo Actualités, la hausse des péages dans la campagne, décembre 2026", "https://fr.news.yahoo.com/sport/hausse-prix-autoroutes-s-invite-150206606.html"],
+  cc82: ["Conseil constitutionnel, décision sur les nationalisations, 1982", "https://www.conseil-constitutionnel.fr/decision/1982/81132DC.htm"],
+  lisF: ["Nouvelle Énergie, le nombre de fonctionnaires, 2026", "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-le-nombre-de-fonctionnaires/"],
+  phiCP: ["Édouard Philippe, programme pour les comptes publics", "https://www.edouardphilippe.fr/programme/comptes-publics"],
+  phiT: ["Édouard Philippe à Toulouse, le service public, novembre 2026", "https://www.edouardphilippe.fr/actualites/a-toulouse-edouard-philippe-defend-un-service-public-plus-simple-et-plus-proche"],
+  phiF: ["Édouard Philippe, programme pour la famille", "https://www.edouardphilippe.fr/programme/famille"],
+  artB: ["Lutte ouvrière, brochure de Nathalie Arthaud, juin 2026", "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"],
+  rouSP: ["PCF, tract sur les services publics, octobre 2026", "https://assets.nationbuilder.com/pcf/pages/44585/attachments/original/1791210591/tract_service_public.pdf"],
+  att180: ["Public Sénat, Gabriel Attal et le nombre de fonctionnaires, juillet 2026", "https://www.publicsenat.fr/actualites/politique/reduction-de-nombre-de-fonctionnaires-le-virage-a-180-degres-de-gabriel-attal"],
+  attConv: ["Renaissance, conventions thématiques, juillet 2025", "https://doc.parti.re/Conventions-thematiques_Nouvelle-donne.pdf"],
+  attGar: ["Gabriel Attal, livret garde d'enfant", "https://attalpresident.fr/programme/mesures/livret-garde-d-enfant"],
+  retF: ["Les Républicains, propositions pour les familles, mai 2026", "https://republicains.fr/wp-content/uploads/2026/05/LR_Famille_vFinale.pdf"],
+  melSP: ["L'Avenir en commun, édition 2026, services publics et territoires", "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre3/"],
+  melRu: ["Jean-Luc Mélenchon, plan Ruralités, octobre 2026", "https://melenchon2027.fr/wp-content/uploads/2026/10/plan_RURALITE_web.pdf"],
+  melF: ["L'Avenir en commun, édition 2026, petite enfance", "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre3/"],
   ccPriv: ["Cour des comptes, l'enseignement privé sous contrat, 2023", "https://www.vie-publique.fr/files/rapport/pdf/289657.pdf"],
   vwAN: ["Assemblée nationale, rapport sur le financement public de l'enseignement privé, 2024", "https://questions.assemblee-nationale.fr/dyn/16/rapports/cion-cedu/l16b2423_rapport-information.pdf"],
   projD: ["Ministère de l'Éducation nationale (DEPP), projections du nombre d'élèves jusqu'en 2035, 2026", "https://www.education.gouv.fr/sites/default/files/document/education-nationale-depp-ni-2026-09-pdf-508061.pdf"],
@@ -581,7 +607,7 @@ const RALLIES = {
 SRC["zemmour/l"] = ["programmes-2027.fr, Éric Zemmour", P+"candidats/zemmour/"]; // pas de fiche logement
 SRC["tondelier/m"] = ["programmes-2027.fr, Marine Tondelier, immigration", P+"candidats/tondelier/immigration/"];
 for (const t of ["retraites","fiscalite"]) SRC["tondelier/"+t[0]] = ["programmes-2027.fr, Marine Tondelier, "+(t==="retraites"?t:"fiscalité"), P+"candidats/tondelier/"+t+"/"];
-const THEMES = {r:"Retraites", i:"Impôts et inégalités", s:"Santé", e:"Écologie", m:"Immigration et nationalité", l:"Logement", d:"Laïcité et discriminations", c:"Éducation", h:"Hors catégorie"};
+const THEMES = {r:"Retraites", i:"Impôts et inégalités", s:"Santé", e:"Écologie", m:"Immigration et nationalité", l:"Logement", d:"Laïcité et discriminations", c:"Éducation", p:"Services publics", h:"Hors catégorie"};
 const Q = [
 {id:"gel", th:"r", court:"Année blanche", forme:"Dilemme", titre:"Faut-il geler les pensions pendant un an ?",
  scene:"Imagine une hausse des prix de 1,1 %. Pour réduire le déficit, on propose de ne pas augmenter les retraites cette année.", src:"ofce",
@@ -1863,6 +1889,137 @@ const Q = [
  alertes:[
   ["Bruno Retailleau et Éric Zemmour : aujourd'hui, un contrat d'apprentissage n'est possible qu'à partir de 15 ans, après la 3e. Leur proposition demande une loi.","retEc zemC appS"]]},
 
+{id:"agents", th:"p", court:"Nombre d'agents publics", forme:"Dilemme", titre:"Faut-il plus ou moins d'agents publics ?",
+ scene:"Infirmières, professeurs, policiers, employés de mairie : la France compte 5,9 millions d'agents publics. Faut-il en réduire le nombre pour faire des économies, ou embaucher là où il en manque ?", src:"fp24",
+ terrain:[["La France a 89 emplois publics pour 1 000 habitants, contre 40 au Japon et 159 en Norvège (2015). Mais elle confie moins de missions au privé que d'autres pays, ce qui réduit l'écart réel.","fsEmp"],
+  ["Entre 2007 et 2010, près de 100 000 postes de l'État ont été supprimés. La Cour des comptes a critiqué une règle marquée par « le court terme » et demandé de partir des besoins.","senEff"]],
+ options:[
+  {t:"Supprimer 250 000 à 450 000 postes en cinq ans, en ne remplaçant pas tous les départs",
+   avis:["neutre","À 400 000 postes, environ un agent public sur quinze ne serait pas remplacé. Personne ne serait licencié, mais il faudrait faire autant avec moins de monde, ou réduire des services.","calc"],
+   perd:["Les habitants, si les postes supprimés sont à l'hôpital, à la mairie ou au guichet. Les agents qui restent, avec plus de travail.","calc"],
+   gagne:["Les finances publiques : un programme chiffre l'économie à 25 milliards d'euros pour 400 000 postes. Les agents restants, si une partie de l'argent augmente leur salaire.","prog calc"],
+   pour:[["retailleau","400 000 départs à la retraite non remplacés, 25 milliards d'euros d'économies","retE"],["lisnard","400 000 à 450 000 postes en moins, en commençant par l'administratif, agents mieux payés","lisF"],["philippe","250 000 postes en moins, dans les fonctions de bureau, sans licenciement","phiCP"]]},
+  {t:"Supprimer 100 000 postes, sans toucher à l'école, à l'armée, à la justice ni à la police",
+   avis:["neutre","Environ un agent public sur soixante ne serait pas remplacé. L'effort porterait sur les autres services de l'État et sur les collectivités.","calc"],
+   perd:["Les usagers des autres services, par exemple les mairies ou les impôts, qui auraient moins d'agents.","calc"],
+   gagne:["Les élèves, les victimes et les policiers, dont les services garderaient leurs postes. Les finances publiques, avec une économie plus petite.","calc"],
+   pour:[["attal","100 000 postes en moins dans l'État et les collectivités, quatre ministères protégés","attP"]]},
+  {t:"Embaucher dans les hôpitaux, les écoles et les transports",
+   avis:["neutre","Les services qui manquent de personnel seraient renforcés. La dépense augmenterait chaque année, il faudrait la financer.","calc"],
+   perd:["Les contribuables ou les finances publiques, selon la façon de payer ces salaires.","calc"],
+   gagne:["Les patients, les élèves et les voyageurs, avec plus de personnel. Les agents, moins débordés.","calc"],
+   pour:[["arthaud","« des centaines de milliers d'emplois à créer tout de suite » dans les hôpitaux, l'école et les transports","artB"],["roussel","« recruter massivement », titulariser les contractuels, salaires en hausse de 30 %","rouSP"],["melenchon","10 000 postes à l'école et 10 000 soignants pour commencer","melB"]]}],
+ alertes:[
+  ["Gabriel Attal veut supprimer 100 000 postes. En 2022, ministre des Comptes publics, il jugeait « pas crédible » d'en supprimer 125 000 « sans préciser » lesquels.","att180"],
+  ["Bruno Retailleau parlait de 200 000 à 250 000 postes en février 2026. Il en annonce 400 000 depuis octobre.","att180 retE"],
+  ["Nathalie Arthaud et Fabien Roussel veulent embaucher massivement, sans donner de nombre total ni de coût dans les textes consultés.","artB rouSP"]]},
+
+{id:"guichets", th:"p", court:"Guichets et démarches", forme:"Mise en situation", titre:"Comment aider ceux qui n'arrivent pas à faire leurs démarches en ligne ?",
+ scene:"Colette, 79 ans, vit seule dans un village et n'a pas d'ordinateur. Elle a peut-être droit à une aide, mais la demande se fait surtout sur internet. Le guichet le plus proche a fermé. Comment l'État doit-il l'aider ?",
+ terrain:[["En 2024, 61 % des habitants ont du mal à faire leurs démarches, contre 39 % en 2016. Près d'un sur quatre a déjà renoncé à demander un droit.","dddS"],
+  ["Une maison France services réunit plusieurs administrations au même endroit. Les usagers en sont satisfaits à plus de 90 %, mais certaines sont déjà débordées.","ccFS"]],
+ options:[
+  {t:"Rouvrir de vrais guichets partout, à moins de 30 minutes de chez soi",
+   avis:["neutre","Colette pourrait parler à un agent de chaque service et remplir un papier. Il faudrait des locaux et beaucoup d'agents en plus.","calc"],
+   perd:["Les finances publiques, qui paieraient ces lieux même quand peu de gens y viennent.","calc"],
+   gagne:["Les personnes âgées, pauvres ou loin des villes. En se rendant sur place, 72 % des gens règlent leur problème, contre 56 % par courrier.","dddS"],
+   rallie:[["tondelier","un accueil physique à 15 minutes partout en France","ecoP"]],
+   pour:[["melenchon","services publics essentiels à 15 ou 30 minutes, formulaires papier maintenus","melSP melRu"],["glucksmann","accès garanti aux services essentiels « à proximité de chez lui »","gluP"],["roussel","argent aux collectivités pour développer les services de proximité","rouSP",.5]]},
+  {t:"Ouvrir plus de maisons France services, où un seul agent aide pour toutes les démarches",
+   avis:["neutre","Colette irait au même endroit pour sa retraite, ses impôts ou sa santé. L'agent l'aide, mais ne décide pas à la place de chaque administration.","ccFS calc"],
+   perd:["Ceux dont le dossier est compliqué, qu'il faut renvoyer vers l'administration concernée. Les agents des maisons déjà débordées.","ccFS calc"],
+   gagne:["Les habitants des petites villes et des campagnes : 82 % des demandes y sont traitées en face à face.","ccFS"],
+   si:["Recruter dans les maisons déjà débordées. Sinon, elles ne peuvent pas accueillir plus de monde, selon la Cour des comptes.","ccFS"],
+   rallie:[["tondelier","500 nouvelles maisons France services et des unités mobiles","ecoP"]],
+   pour:[["villepin","développer les maisons France services, aider les mairies rurales","vilS"],["dupont-aignan","une maison dans chaque préfecture et sous-préfecture","dlfT"]]},
+  {t:"Envoyer un agent chez les personnes âgées ou seules, et régler les démarches simples par intelligence artificielle",
+   avis:["neutre","Un agent viendrait chez Colette. Les autres auraient une réponse rapide par ordinateur, avec un risque d'erreur quand le cas sort de l'ordinaire.","calc"],
+   perd:["Ceux qui sont mal à l'aise avec internet sans être âgés ni seuls : la moitié des habitants ne fait pas ses démarches en ligne sans aide.","dddS"],
+   gagne:["Les personnes qui ne peuvent plus se déplacer. Celles qui sont à l'aise en ligne, avec des réponses plus rapides.","calc"],
+   pour:[["philippe","« le service public à la maison » pour les personnes seules ou âgées, démarches simples par IA","phiT"],["attal","assistant IA « Albert » ouvert à tous, avec un agent pour les cas particuliers","attConv",.5]]}],
+ alertes:[
+  ["Édouard Philippe veut envoyer des agents à domicile et supprimer 250 000 postes de bureau. Il compte sur l'intelligence artificielle, sans dire combien d'agents iraient sur le terrain.","phiT phiCP"],
+  ["Jean-Luc Mélenchon promet des services à 15 ou 30 minutes de chaque logement. Aucun coût trouvé dans les textes consultés.","melSP melRu"]]},
+
+{id:"creches", th:"p", court:"Garde des jeunes enfants", forme:"Mise en situation", titre:"Comment créer des places de garde pour les jeunes enfants ?",
+ scene:"Nora élève seule son fils de 10 mois. On lui propose un emploi, mais elle ne trouve ni crèche ni assistante maternelle. En France, il y a environ 61 places de garde pour 100 enfants de moins de 3 ans.", src:"onape",
+ terrain:[["Dans les familles les plus modestes, 24 % des enfants de moins de 3 ans vont en crèche ou chez une assistante maternelle, contre 74 % dans les autres familles aidées par la Caf.","onape"],
+  ["Il manque du personnel : en 2024, 40 % des crèches avaient au moins un poste vide. Cela représente 13 700 emplois à temps plein.","onape"]],
+ options:[
+  {t:"Ouvrir des crèches publiques gratuites et ne plus aider les crèches privées à but lucratif",
+   avis:["neutre","Nora ne paierait rien si elle obtient une place publique. Mais les crèches privées qui vivent des aides pourraient fermer avant que les places publiques soient prêtes.","calc"],
+   perd:["Les familles qui ont une place dans une crèche privée à but lucratif. Les finances publiques, qui paieraient tout.","calc"],
+   gagne:["Les parents modestes et les mères seules, pour qui la crèche deviendrait gratuite et plus facile à trouver.","onape calc"],
+   rallie:[["tondelier","soutenir le service public de la petite enfance, un mode de garde pour chaque parent qui reprend un emploi","ecoP"]],
+   pour:[["melenchon","500 000 places, crèches publiques gratuites, plus d'aides au privé lucratif","melF"],["roussel","un service public gratuit de la petite enfance","pcfS"]]},
+  {t:"Financer plus de places partout, publiques ou privées, avec des contrôles",
+   avis:["neutre","Nora aurait plus de chances de trouver une place, mais elle paierait selon ses revenus. Il faudrait d'abord recruter assez de professionnels.","onape calc"],
+   perd:["Les finances publiques. Les familles, si des places ouvrent sans assez de personnel qualifié pour s'occuper des enfants.","calc"],
+   gagne:["Les parents qui veulent travailler : 35 % des enfants iraient en crèche si le premier choix des parents était respecté, contre 18 % en 2021.","onape"],
+   pour:[["attal","90 000 places en cinq ans, un livret d'épargne pour les financer","attPr attGar"],["dupont-aignan","100 000 places en cinq ans et un chèque garde selon les revenus","gpDlf"],["glucksmann","droit à une place de garde, crèches privées « sous contrat » et mieux encadrées","gluP"],["philippe","un « plan Marshall » pour la garde d'enfants, sans détail","phiF",.5]]},
+  {t:"Aider les entreprises à payer des places pour leurs salariés, avec des règles allégées pour ouvrir plus vite",
+   avis:["neutre","Nora aurait une place si son employeur participe. Les petites crèches ouvriraient plus vite, avec moins de règles à respecter.","calc"],
+   perd:["Les parents au chômage, indépendants ou dont l'employeur ne participe pas. Les tout-petits, si des règles allégées baissent la qualité de l'accueil.","calc"],
+   gagne:["Les salariés dont l'entreprise participe. Les crèches privées, qui se développent déjà plus vite que les autres.","onape calc"],
+   pour:[["retailleau","plus d'avantages fiscaux pour les employeurs, règles allégées pour les micro-crèches","retF"]]}],
+ alertes:[
+  ["Jean-Luc Mélenchon veut 500 000 places de plus, soit presque 40 % de places en plus, alors que 13 700 postes sont déjà vides en crèche.","melF onape"],
+  ["Édouard Philippe annonce un « plan Marshall » pour la garde d'enfants, sans nombre de places ni coût.","phiF"],
+  ["Fabien Roussel veut un service public gratuit, sans nombre de places ni coût dans le texte consulté.","pcfS"]]},
+
+{id:"trains", th:"p", court:"Trains", forme:"QCM", titre:"Quelle priorité pour les trains ?",
+ scene:"La SNCF n'est plus seule : d'autres entreprises font rouler des TGV et des trains régionaux. Le réseau vieillit, et il manque 1,5 milliard d'euros par an pour le rénover. Que faire en premier ?", src:"senT",
+ terrain:[["Quand une région met ses trains en concurrence, le coût baisse souvent de 20 à 30 %. La plupart en profitent pour faire rouler plus de trains au même prix.","senT"],
+  ["Pour les TGV, la concurrence menace les lignes peu rentables. Aujourd'hui, la SNCF les paie avec les bénéfices des grandes lignes.","senT"]],
+ options:[
+  {t:"Revenir à une seule entreprise publique, la SNCF, sans concurrents",
+   avis:["neutre","La SNCF redeviendrait la seule à faire rouler les trains. Les lignes rentables pourraient payer pour les petites, mais les régions ne pourraient plus choisir l'entreprise.","senT calc"],
+   loi:["Contraire au droit européen : depuis décembre 2023, les contrats de trains régionaux doivent être mis en concurrence, sauf exceptions limitées. La France ne peut pas changer seule cette règle.","senTr reg1370"],
+   perd:["Les régions, qui font baisser les coûts en comparant les offres. Les voyageurs des lignes où un concurrent propose déjà des trains.","senT calc"],
+   gagne:["Les habitants des villes moyennes, si l'argent des grandes lignes continue de payer leurs TGV. Les voyageurs, avec un seul billet et un seul service.","senT calc"],
+   rallie:[["tondelier","suspendre l'obligation de concurrence et rendre les lignes à la SNCF","ecoP"]],
+   pour:[["melenchon","renationaliser la SNCF, refuser la mise en concurrence","melE"],["roussel","une entreprise publique intégrée, fin de la concurrence","pcfV",.5],["dupont-aignan","supprimer l'ouverture à la concurrence, garder les lignes non rentables","dlfT"]]},
+  {t:"Investir d'abord dans les petites lignes et les trains de nuit",
+   avis:["neutre","Des lignes menacées seraient rénovées et des trains ajoutés. Les travaux prennent des années : le prix des billets ne baisserait pas tout de suite.","calc"],
+   perd:["Les finances publiques : la seule remise en état du réseau demande déjà 1,5 milliard d'euros de plus par an.","senT"],
+   gagne:["Les habitants des campagnes et des petites villes, surtout ceux qui n'ont pas de voiture.","calc"],
+   rallie:[["tondelier","90 % des habitants à moins de 30 minutes d'une gare bien desservie","ecoP"]],
+   pour:[["glucksmann","plan rail avec les régions, trains légers à la campagne, trains de nuit","gluP"],["melenchon","rouvrir des lignes du quotidien, plus de trains","melE",.5],["lisnard","plan d'investissement routier et ferroviaire pour les zones isolées","lisProg",.5],["villepin","une liaison par heure entre préfecture et sous-préfectures, à prix unique","vilE",.5]]},
+  {t:"Baisser d'abord le prix des billets avec de l'argent public",
+   avis:["neutre","Un billet à 50 € coûterait 35 € avec une baisse de 30 %. Plus de voyageurs prendraient le train : sans rames en plus, ils seraient plus serrés.","calc"],
+   perd:["Les finances publiques, qui compenseraient la baisse. Le réseau, si cet argent manque pour l'entretenir.","calc"],
+   gagne:["Les familles et les jeunes qui renoncent au train à cause du prix.","calc"],
+   pour:[["roussel","billets 30 % moins chers, vers la gratuité des trains régionaux","pcfV"],["melenchon","baisser le prix des billets, tarifs accessibles","accLfi melE",.5],["glucksmann","billet unique à prix fixe, d'abord pour les jeunes et les plus pauvres","gluP",.5]]}],
+ alertes:[
+  ["Fabien Roussel dit que la concurrence dégrade le service. Le Sénat est plus nuancé : elle fait baisser les coûts des trains régionaux, mais menace les TGV peu rentables.","pcfV senT"],
+  ["Jean-Luc Mélenchon, Fabien Roussel et Nicolas Dupont-Aignan veulent supprimer la concurrence. Il faudrait d'abord changer une règle européenne, avec l'accord d'autres pays.","melE pcfV dlfT reg1370"]]},
+
+{id:"autoroutes", th:"p", court:"Autoroutes", forme:"QCM", titre:"Qui doit gérer les autoroutes et leurs péages ?",
+ scene:"Les autoroutes appartiennent à l'État, mais des entreprises privées les gèrent et encaissent les péages depuis 2006. Leurs contrats se terminent entre 2031 et 2036. Il faut donc décider de la suite.", src:"senA",
+ terrain:[["Les sociétés d'autoroutes pourraient encaisser jusqu'à 40 milliards d'euros de plus que prévu. L'autorité de contrôle juge cet écart important, mais normal pour ce type de contrat.","senA"],
+  ["L'État touche environ 36 % des péages par les impôts. Si l'autoroute devenait gratuite, les contribuables paieraient l'entretien à la place des automobilistes et des camions étrangers.","senA"]],
+ options:[
+  {t:"Reprendre les autoroutes tout de suite, avant la fin des contrats",
+   avis:["neutre","L'État fixerait les péages plus tôt. Mais il devrait dédommager les entreprises : environ 50 milliards d'euros selon la presse.","caraA"],
+   perd:["Les contribuables, si l'État paie des milliards pour des contrats qui s'arrêtent dans quelques années. Un rapport du Sénat juge le risque juridique excessif.","senA"],
+   gagne:["Les automobilistes, si l'État baisse les péages. L'État, qui garderait les bénéfices des dernières années.","calc"],
+   pour:[["melenchon","renationaliser et annuler les hausses de prix passées","melE"],["dupont-aignan","reprise sans indemnité, péages supprimés d'ici 2030","dlfV"],["roussel","nationaliser les autoroutes, sans calendrier","pcfV",.5],["le-pen","renationaliser, sans calendrier trouvé pour 2027","caraA yahA",.5]]},
+  {t:"Attendre la fin des contrats, puis confier les autoroutes à un service public",
+   avis:["neutre","Dès 2031, l'État récupérerait les autoroutes une par une, sans racheter les contrats. Les péages actuels continueraient jusque-là.","senA"],
+   perd:["Les automobilistes, qui paieraient encore les tarifs actuels pendant des années. L'État, qui prendrait ensuite les risques : travaux, baisse du trafic.","senA"],
+   gagne:["Les finances publiques : les bénéfices des péages iraient à l'État et plus à des actionnaires. Ils pourraient aussi aider à payer les trains.","senA senT"],
+   rallie:[["tondelier","renationaliser progressivement, l'argent servant aux transports","ecoP"]],
+   pour:[["villepin","gestion publique à la fin des contrats","vilE"]]},
+  {t:"Garder des entreprises privées, avec des contrats plus courts et des bénéfices limités",
+   avis:["neutre","À partir de 2031, de nouveaux contrats seraient signés. L'État pourrait revoir les tarifs plus souvent si les bénéfices sont trop élevés. Un rapport du Sénat défend cette solution.","senA"],
+   perd:["Les automobilistes, qui continueraient de payer des péages dont une part va à des actionnaires.","calc"],
+   gagne:["L'État, qui laisse les travaux et les risques aux entreprises. Les usagers de la route, car le réseau actuel est bien entretenu.","senA"],
+   pour:[]}],
+ alertes:[
+  ["Dominique de Villepin veut rendre les autoroutes au public. C'est son gouvernement qui les a privatisées en 2006.","vilE caraA"],
+  ["Nicolas Dupont-Aignan veut reprendre les autoroutes sans indemnité. Le Conseil constitutionnel exige pourtant une « juste et préalable indemnité » quand l'État prend un bien privé.","dlfV cc82"],
+  ["Marine Le Pen veut que l'État reprenne les autoroutes. Le rachat coûterait environ 50 milliards d'euros selon la presse. Aucun texte trouvé pour 2027 ne dit quand ni comment le payer.","yahA caraA"]]},
+
 {id:"mourir", th:"h", court:"Aide à mourir", forme:"Pour ou contre", titre:"Faut-il garder le droit à l'aide à mourir ?",
  scene:"Hélène, 68 ans, a un cancer incurable et très avancé. Depuis août 2026, la loi permet à un adulte dans son cas, dont la souffrance ne peut pas être calmée ou est insupportable, de demander une aide à mourir.",
  src:"amCons",
@@ -2039,6 +2196,8 @@ function tensions(r){
   if (r.passoires<2 && r.voiture===0) t.push("Tu électrifies les voitures, mais tu laisses louer des logements qui gaspillent beaucoup d'énergie.");
   if (r.voile===0 && r.embauche<3) t.push("Tu veux lutter contre les discriminations à l'embauche, mais tu interdis dans la rue une tenue liée à une seule religion.");
   if (r.voile===0 && r.controles===0) t.push("Tu veux encadrer les contrôles d'identité, mais une amende pour le voile en demanderait beaucoup de nouveaux.");
+  if (r.agents===0 && (r.hopital===0 || r.postes===1)) t.push("Tu veux embaucher à l'hôpital ou à l'école, mais tu supprimes au moins 250 000 postes d'agents publics : il faudrait en supprimer encore plus ailleurs.");
+  if (r.agents===0 && r.guichets<2) t.push("Tu veux plus de guichets avec des agents, mais tu réduis fortement le nombre d'agents publics.");
   return t;
 }
 
@@ -2091,7 +2250,7 @@ function accueil(){
   <div><dt>Toutes les statistiques sont sourcées</dt><dd>Les numéros entre parenthèses renvoient aux sources, en bas de page. Nos propres calculs sont signalés.</dd></div>
   <div><dt>Vos données ne sont pas collectées</dt><dd>Vos réponses ne sont ni enregistrées ni envoyées. Fermer ou recharger la page efface tout.</dd></div></dl>
   <div class="actions"><button class="fort" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
-  <p class="meta">Positions relevées les 11, 15, 18, 19 et 22 décembre 2026, avant la liste officielle des candidats.</p></div>`);
+  <p class="meta">Positions relevées le 23 décembre 2026, avant la liste officielle des candidats.</p></div>`);
   clic("#go", () => { qs = melange(Q); question(); });
   clic("#cat", categories);
 }
