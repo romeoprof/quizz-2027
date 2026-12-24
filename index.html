@@ -179,6 +179,8 @@ h2{font-size:2rem}
 .logo.oui{background:#0f5c31;border-color:#0f5c31;color:#fff}
 .logo.demi{color:#0f5c31}
 .logo.non{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.code{display:block;width:100%;max-width:15rem;font:inherit;font-size:2rem;font-weight:650;letter-spacing:.4em;text-indent:.4em;text-align:center;color:var(--encre);background:var(--carte);border:1.5px solid var(--bord);border-radius:1rem;padding:.6rem;margin:.5rem 0}
+.code:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .fort:disabled{background:var(--filet);color:var(--doux);cursor:not-allowed;filter:none}
 </style>
 </head>
@@ -3357,7 +3359,7 @@ function toutesTensions(r){
 /* ---------- AFFICHAGE ---------- Tout reste en mémoire vive : recharger ou fermer la page efface tout. */
 const page = document.getElementById("page");
 const COURT = c => CANDIDATS[c].split(" (")[0];
-let rep, i, revue, notes, qs, ordres; // qs : questions du test en cours ; ordres : ordre d'affichage des réponses, tiré au hasard
+let rep, i, notes, qs, ordres; // qs : questions du test en cours ; ordres : ordre d'affichage des réponses, tiré au hasard
 const melange = l => { const a = [...l]; for (let k=a.length-1; k>0; k--) { const m = Math.floor(Math.random()*(k+1)); [a[k],a[m]] = [a[m],a[k]]; } return a; };
 const $ = s => page.querySelector(s);
 const n = ids => ids.split(" ").map(id => { let k = notes.indexOf(id); if (k<0) k = notes.push(id)-1; return ` <a class="note" href="#n${k+1}" aria-label="Source ${k+1}">(${k+1})</a>`; }).join("");
@@ -3379,7 +3381,8 @@ const entete = q => `<div class="barre"><p><span>${THEMES[q.th]}, ${q.forme==="Q
 const finals = q => [].concat(rep[q.id]?.final ?? []);
 const jokerLibre = q => !qs.some(x => x!==q && x.th===q.th && rep[x.id]?.final && finals(x).length!==1); // un par catégorie : deux réponses, ou aucune hors catégorie
 const boutonJoker = q => !jokerLibre(q) ? "" : q.th==="h" ? '<button class="second" id="abstenir">Joker : m\'abstenir</button>' : '<button class="second" id="joker">Joker : garder 2 réponses</button>';
-const valide = (q,l) => { rep[q.id].final = l; if (revue || i===qs.length-1) bilan(); else { i++; question(); } };
+const suite = () => { i = qs.findIndex(q => !rep[q.id]?.final); if (i<0) bilan(); else { garder().catch(() => {}); question(); } }; // première question sans réponse, sinon le résultat
+const valide = (q,l) => { rep[q.id].final = l; suite(); };
 const abstention = q => clic("#abstenir", () => { rep[q.id] ??= {}; valide(q, []); });
 const boutons = (q,sel,sans) => ordres[q.id].filter(k => k!==sans).map(k => `<button class="choix" data-k="${k}" aria-pressed="${k===sel}">${q.options[k].t}</button>`).join("");
 const PANNEAU = '<svg viewBox="0 0 24 24" role="img" aria-label="Attention"><path d="M12 1.5 .8 21.5h22.4z" fill="#fff"/><path d="M10.9 8h2.2l-.3 7.5h-1.6zM10.8 17h2.4v2.4h-2.4z" fill="#b0000e"/></svg>';
@@ -3387,18 +3390,90 @@ const loi = o => o.loi ? `<p class="loi">${PANNEAU}<span>${o.loi[0]}${n(o.loi[1]
 const terrain = (q,c) => q.terrain ? `<section class="terrain ${c}"><h2>Sur le terrain : ce que disent les études</h2><ul>${q.terrain.map(([t,s]) => `<li>${t}${n(s)}</li>`).join("")}</ul></section>` : "";
 const nb = x => String(x).replace(".",",");
 
+/* ---------- SAUVEGARDE ---------- Dans ce navigateur seulement, chiffrée avec le code à 4 chiffres. Rien n'est envoyé.
+   shortcut: 10 000 codes possibles, protège des proches mais pas d'un spécialiste qui a l'appareil ; allonger le code si besoin. */
+const COFFRE = "quizz-2027";
+let ouvert = null, file = Promise.resolve(); // ouvert : progression en cours ; file : écritures l'une après l'autre
+const enTexte = o => btoa(String.fromCharCode(...new Uint8Array(o))), enOctets = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const lire = () => { try { return JSON.parse(localStorage.getItem(COFFRE)) ?? {}; } catch { return {}; } };
+const existe = () => Object.keys(lire().p ?? {}).length>0;
+async function ouvrir(code){ // etat absent : aucune progression avec ce code
+  const c = lire(), sel = c.sel ?? enTexte(crypto.getRandomValues(new Uint8Array(16)));
+  const brut = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const cle = await crypto.subtle.deriveKey({name:"PBKDF2", hash:"SHA-256", salt:enOctets(sel), iterations:600000}, brut, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+  for (const [place,[iv,d]] of Object.entries(c.p ?? {})) {
+    try { return {cle, sel, place, etat:JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:enOctets(iv)}, cle, enOctets(d))))}; } catch {} // autre code
+  }
+  return {cle, sel, place:enTexte(crypto.getRandomValues(new Uint8Array(9)))};
+}
+const ensuite = f => file = file.catch(() => {}).then(f);
+function garder(){
+  if (!ouvert) return Promise.resolve();
+  const {cle,sel,place} = ouvert, etat = JSON.stringify({qs:qs.map(q => q.id), rep, ordres:Object.fromEntries(qs.map(q => [q.id, ordres[q.id]]))});
+  return ensuite(async () => {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), d = await crypto.subtle.encrypt({name:"AES-GCM", iv}, cle, new TextEncoder().encode(etat));
+    localStorage.setItem(COFFRE, JSON.stringify({sel, p:{...lire().p, [place]:[enTexte(iv), enTexte(d)]}}));
+  });
+}
+const effacer = place => ensuite(() => { const c = lire(); delete c.p?.[place]; if (Object.keys(c.p ?? {}).length) localStorage.setItem(COFFRE, JSON.stringify(c)); else localStorage.removeItem(COFFRE); });
+function restaurer(etat){ // une question retirée ou modifiée depuis est ignorée ou reposée
+  qs = etat.qs.map(id => Q.find(q => q.id===id)).filter(Boolean);
+  for (const q of qs) {
+    const max = q.options.length, r = etat.rep[q.id];
+    if (etat.ordres[q.id]?.length===max) ordres[q.id] = etat.ordres[q.id];
+    if (r?.final && [r.premier ?? 0, ...r.final].every(k => k<max)) rep[q.id] = r;
+  }
+}
+function code(nouveau){ // nouveau : questions du test à commencer ; vide : reprendre un test
+  montre(() => `<div class="duo"><div><h1>${nouveau ? "Choisis ton code à 4 chiffres" : "Quel est ton code à 4 chiffres ?"}</h1>
+  <p class="scene">${nouveau ? "Ta progression se sauvegarde toute seule. Pour la retrouver, il suffira d'entrer ce code." : "Tu reprendras là où tu en étais."}</p>
+  ${nouveau ? "<p>Reviens sur le même appareil, avec le même navigateur. Sur iPhone, la sauvegarde peut disparaître après une semaine sans visite.</p><p>Retiens bien ce code : s'il est oublié, personne ne peut le retrouver. N'utilise pas celui de ta carte bancaire.</p>" : ""}</div>
+  <div class="suite"><label for="code"><strong>Ton code</strong></label><input class="code" id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="dit"><p id="dit" role="alert"></p>
+  <div class="actions"><button class="fort" id="go" disabled>${nouveau ? "Commencer" : "Reprendre"}</button>${nouveau ? '<button class="second" id="sans">Continuer sans sauvegarder</button>' : '<button class="second" id="oter" disabled>Effacer ma progression</button>'}<button class="second" id="retour">Retour</button></div></div></div>`);
+  const champ = $("#code"), dit = t => { $("#dit").textContent = t; }, libre = () => { for (const b of [$("#go"), $("#oter")]) if (b) b.disabled = champ.value.length!==4; };
+  champ.oninput = () => { champ.value = champ.value.replace(/\D/g,""); dit(""); if ($("#oter")) $("#oter").textContent = "Effacer ma progression"; libre(); };
+  champ.onkeydown = e => { if (e.key==="Enter") $("#go").click(); };
+  const essai = async f => { // code vérifié, puis f ; l'écran a pu changer entre-temps
+    $("#go").disabled = true; if ($("#oter")) $("#oter").disabled = true; dit("Un instant…");
+    try { const o = await ouvrir(champ.value); if (champ.isConnected) await f(o); }
+    catch { ouvert = null; if (champ.isConnected) dit("Ce navigateur refuse la sauvegarde. " + (nouveau ? "Tu peux continuer sans sauvegarder." : "Essaie sans navigation privée.")); }
+    if (champ.isConnected) libre();
+  };
+  const inconnu = "Aucune progression avec ce code sur cet appareil. Vérifie les 4 chiffres.";
+  clic("#go", () => essai(async o => {
+    if (nouveau) {
+      if (o.etat) return dit("Ce code a déjà une progression sur cet appareil. Choisis un autre code, ou reviens à l'accueil pour la reprendre.");
+      qs = nouveau; ouvert = o; await garder();
+    } else {
+      if (!o.etat) return dit(inconnu);
+      restaurer(o.etat); ouvert = o;
+    }
+    if (champ.isConnected) suite(); else ouvert = null;
+  }));
+  clic("#oter", b => essai(async o => {
+    if (!o.etat) return dit(inconnu);
+    if (!b.textContent.startsWith("Oui")) { b.textContent = "Oui, effacer"; return dit("Tes réponses seront perdues. Appuie encore une fois pour confirmer."); }
+    await effacer(o.place); accueil();
+  }));
+  clic("#sans", () => { qs = nouveau; suite(); });
+  clic("#retour", accueil);
+  champ.focus({preventScroll:true});
+}
+
 function accueil(){
-  rep = {}; i = 0; revue = false; qs = Q; ordres = Object.fromEntries(Q.map(q => [q.id, melange(q.options.keys())]));
+  const reprise = existe();
+  ouvert = null; rep = {}; i = 0; qs = Q; ordres = Object.fromEntries(Q.map(q => [q.id, melange(q.options.keys())]));
   montre(() => `<div class="accueil"><p class="sur">Présidentielle 2027</p>
   <h1>Découvrez avec qui vous êtes d'accord !</h1>
   <p class="scene">${Q.length} questions concrètes, ${Object.keys(THEMES).length} catégories. À chaque réponse, vous voyez qui y perd, qui y gagne et ce que disent les études. Ensuite, vous confirmez ou vous changez d'avis.</p>
   <p>À la fin, vous découvrez le programme le plus proche de vos réponses, ainsi que vos accords et désaccords avec ${Object.keys(CANDIDATS).length} candidats. Leurs noms restent cachés jusque-là.</p>
   <dl><div><dt>1 joker par catégorie</dt><dd>Un joker permet de garder 2 réponses au lieu d'une. Non utilisé, il est perdu : il ne passe pas à une autre catégorie. Dans « Hors catégorie », il permet de s'abstenir.</dd></div>
   <div><dt>Toutes les statistiques sont sourcées</dt><dd>Les numéros entre parenthèses renvoient aux sources, en bas de page. Nos propres calculs sont signalés.</dd></div>
-  <div><dt>Vos données ne sont pas collectées</dt><dd>Vos réponses ne sont ni enregistrées ni envoyées. Fermer ou recharger la page efface tout.</dd></div></dl>
-  <div class="actions"><button class="fort" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
+  <div><dt>Vos réponses restent chez vous</dt><dd>Elles ne sont jamais envoyées. Votre progression est gardée dans ce navigateur, protégée par un code à 4 chiffres que vous choisissez.</dd></div></dl>
+  <div class="actions">${reprise ? '<button class="fort" id="reprendre">Reprendre mon test</button>' : ""}<button class="${reprise ? "second" : "fort"}" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
   <p class="meta">Positions relevées le 23 décembre 2026, avant la liste officielle des candidats.</p></div>`);
-  clic("#go", () => { qs = melange(Q); question(); });
+  clic("#go", () => code(melange(Q)));
+  clic("#reprendre", () => code());
   clic("#cat", categories);
 }
 
@@ -3409,7 +3484,7 @@ function categories(){
   <div class="actions"><button class="fort" id="go" disabled>Commencer</button><button class="second" id="retour">Retour</button></div></div></div>`);
   const choisies = () => Q.filter(q => $(`[data-th="${q.th}"]`).getAttribute("aria-pressed")==="true");
   clic(".choix", b => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")!=="true"); $("#go").disabled = !choisies().length; });
-  clic("#go", () => { qs = melange(choisies()); question(); });
+  clic("#go", () => code(melange(choisies())));
   clic("#retour", accueil);
 }
 
@@ -3489,7 +3564,8 @@ const soutiens = l => l.flatMap(x => Object.values(RALLIES).filter(a => a.vers==
 const idee = (o,[c,d,s]) => { const a = RALLIES[c], v = COURT(a.vers); return `<li><strong>${a.nom.split(" (")[0]}</strong>, ralliement à ${v} : ${d}${n(s)}. ${o.pour.some(p => p[0]===a.vers) ? `${v} va dans le même sens : c'est sa candidature qui porte maintenant cette idée.` : `Idée non trouvée chez ${v} : rien ne garantit qu'elle soit reprise.`}</li>`; };
 
 function bilan(){
-  revue = true; qs = Q.filter(q => qs.includes(q)); // résultats dans l'ordre habituel
+  qs = Q.filter(q => qs.includes(q)); // résultats dans l'ordre habituel
+  garder().catch(() => {});
   const r = Object.fromEntries(qs.map(q => [q.id, finals(q)]));
   const faits = Object.entries(THEMES).filter(([id]) => qs.some(q => q.th===id)), manque = Object.entries(THEMES).filter(([id]) => !qs.some(q => q.th===id)).map(x => x[1]);
   const faites = qs.filter(q => r[q.id].length); // sans les abstentions
@@ -3519,7 +3595,7 @@ function bilan(){
   <div class="actions"><button class="fort" id="raz">Tout effacer et recommencer</button></div><div id="bulle" popover tabindex="0" role="dialog" aria-label="Accords et désaccords"></div>`);
   bulles();
   clic(".lien", b => { i = qs.findIndex(q => q.id===b.dataset.q); question(); });
-  clic("#raz", accueil);
+  clic("#raz", async () => { if (ouvert) await effacer(ouvert.place).catch(() => {}); accueil(); });
 }
 
 function detail(q, choix){
