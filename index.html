@@ -3427,7 +3427,7 @@ function restaurer(etat){ // une question retirée ou modifiée depuis est ignor
 function code(nouveau){ // nouveau : questions du test à commencer ; vide : reprendre un test
   montre(() => `<div class="duo"><div><h1>${nouveau ? "Choisis ton code à 4 chiffres" : "Quel est ton code à 4 chiffres ?"}</h1>
   <p class="scene">${nouveau ? "Ta progression se sauvegarde toute seule. Pour la retrouver, il suffira d'entrer ce code." : "Tu reprendras là où tu en étais."}</p>
-  ${nouveau ? "<p>Reviens sur le même appareil, avec le même navigateur. Sur iPhone, la sauvegarde peut disparaître après une semaine sans visite.</p><p>Retiens bien ce code : s'il est oublié, personne ne peut le retrouver. N'utilise pas celui de ta carte bancaire.</p>" : ""}</div>
+  ${nouveau ? "<p>Reviens sur le même appareil, avec le même navigateur. Sur iPhone, la sauvegarde peut disparaître après une semaine sans visite.</p><p>Retiens bien ce code : s'il est oublié, personne ne peut le retrouver.</p>" : ""}</div>
   <div class="suite"><label for="code"><strong>Ton code</strong></label><input class="code" id="code" type="text" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="dit"><p id="dit" role="alert"></p>
   <div class="actions"><button class="fort" id="go" disabled>${nouveau ? "Commencer" : "Reprendre"}</button>${nouveau ? '<button class="second" id="sans">Continuer sans sauvegarder</button>' : '<button class="second" id="oter" disabled>Effacer ma progression</button>'}<button class="second" id="retour">Retour</button></div></div></div>`);
   const champ = $("#code"), dit = t => { $("#dit").textContent = t; }, libre = () => { for (const b of [$("#go"), $("#oter")]) if (b) b.disabled = champ.value.length!==4; };
