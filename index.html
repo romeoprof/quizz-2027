@@ -182,6 +182,55 @@ h2{font-size:2rem}
 .code{display:block;width:100%;max-width:15rem;font:inherit;font-size:2rem;font-weight:650;letter-spacing:.4em;text-indent:.4em;text-align:center;color:var(--encre);background:var(--carte);border:1.5px solid var(--bord);border-radius:1rem;padding:.6rem;margin:.5rem 0}
 .code:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .fort:disabled{background:var(--filet);color:var(--doux);cursor:not-allowed;filter:none}
+.portes{display:grid;gap:1rem;margin:1.8rem 0}
+.porte{display:block;width:100%;text-align:left;background:var(--carte);border:1.5px solid var(--bord);border-radius:1.4rem;padding:1.5rem 1.6rem;box-shadow:var(--ombre)}
+.porte strong{display:block;font-size:1.5rem;letter-spacing:-.016em;line-height:1.2;color:var(--accent);margin-bottom:.35rem}
+@media (hover:hover){.porte:hover{background:var(--accent-fond)}}
+.choix:disabled{color:var(--doux);background:none;box-shadow:none;cursor:not-allowed}
+.choix small{white-space:nowrap;font-weight:500;color:var(--doux);font-size:.95rem}
+.hemi{position:relative;max-width:44rem;margin:1rem auto}
+.hemi svg{display:block;width:100%;height:auto}
+.mur{fill:none;stroke:var(--bord);stroke-width:9;stroke-linejoin:round}
+.tribune{fill:var(--filet)}
+.travee{cursor:pointer;outline:none;-webkit-user-select:none;user-select:none}
+.zone{fill:transparent}
+.rangee{fill:none;stroke:#8fb3b6;stroke-width:21;stroke-dasharray:7 3;transition:stroke .2s}
+.plaque{fill:var(--carte);stroke:var(--bord);stroke-width:2.5;stroke-linejoin:round;transition:fill .2s}
+.travee text{font-size:37px;font-weight:700;fill:var(--encre);text-anchor:middle;dominant-baseline:central}
+.travee[aria-disabled] .rangee{stroke:var(--filet)}
+.travee[aria-disabled] .plaque{fill:var(--fond)}
+.travee[aria-disabled] text{fill:var(--doux)}
+.travee.vu .rangee{stroke:var(--accent)}
+.travee.vu .plaque{fill:var(--accent);stroke:var(--accent)}
+.travee.vu text{fill:#fff}
+.nom{text-align:center;min-height:4.8em;margin:1rem 0 0}
+.nom strong{display:block;font-size:1.35rem;line-height:1.2}
+.doigt{display:none}
+@media (hover:none){.doigt{display:inline}.souris{display:none}}
+.fiche{max-width:52rem}
+.fiche>details>summary{font-size:1.2rem}
+.fiche>details>summary small{margin-left:auto;font-weight:500;color:var(--doux);font-size:.9rem;white-space:nowrap}
+.mesure{box-shadow:none;border:1px solid var(--filet);margin:.6rem 0}
+.mesure>summary{align-items:flex-start}
+.mesure>summary::after{margin-top:.45rem}
+.mesure>summary>span{flex:1;min-width:0}
+.mesure small{display:block;font-weight:500;color:var(--doux);font-size:.95rem;line-height:1.4}
+.mesure .sujet{color:var(--accent);font-weight:650;font-size:.9rem}
+.rouge{border:2px solid var(--rouge);background:var(--rouge-fond)}
+.mesure .effet{display:block;color:var(--rouge);font-weight:650;margin-top:.4rem}
+.mesure p{margin:.5rem 0}
+.mesure dl{margin:.7rem 0 0;gap:.6rem}
+.mesure dl>div{box-shadow:none;border:1px solid var(--filet);padding:.7rem 1rem}
+.bloc{background:var(--carte);border-radius:1.1rem;padding:.9rem 1.2rem;margin:.7rem 0;box-shadow:var(--ombre)}
+.bloc p{margin:.25rem 0}
+.bloc .etat{font-weight:650}
+.dit{display:block;background:var(--carte);border:1px solid var(--bord);border-radius:.9rem;padding:.7rem 1rem;margin:.7rem 0;font-weight:400;font-size:1rem;line-height:1.45}
+.dit b{display:block;font-weight:650}
+.dit.faux{border:2px solid var(--rouge)}
+.dit.faux b,.fiche>details>summary small b{color:var(--rouge)}
+.fiche>details>summary small{text-align:right}
+.fiche>details>summary small b{display:block;font-weight:650}
+@media (min-width:60rem){.nom{position:absolute;left:32%;width:36%;bottom:11%;min-height:0;margin:0}.portes{grid-template-columns:1fr 1fr}.porte{padding:2rem}.porte strong{font-size:1.9rem}.liste{columns:2;column-gap:1.2rem}.liste .choix{break-inside:avoid}.mesure dl{grid-template-columns:1fr 1fr}.accueil.court{max-width:60rem}}
 </style>
 </head>
 <body>
@@ -3290,6 +3339,692 @@ const Q = [
 /* ---------- CALCULS ---------- */
 /* Accord d'un candidat sur une question : 1, .5, 0, ou null si sa position est inconnue. */
 /* Avec un joker, choix contient deux réponses : la plus proche du candidat compte. */
+/* ---------- PROGRAMMES ----------
+   Une fiche reprend les positions du quiz, plus les mesures importantes qui n'y sont pas.
+   Même règle pour tous : au plus 6 lignes par thème, les rouges d'abord, puis l'ordre des sujets de PRIORITE. */
+const HEMICYCLE = ["arthaud","melenchon","roussel","glucksmann","attal","philippe","villepin","bertrand","retailleau","lisnard","dupont-aignan","le-pen","zemmour"];
+const PRIORITE = {
+  l:["loyers","hlm","impayes","passoires","acheter","vides","sru"], d:["voile","embauche","violences","aah","controles","cultes","trans"],
+  j:["quotidien","minimales","mineurs","tirs","trafic","delais","prisons","cameras","execution"],
+  n:["ric","republique","scrutin","censure","votelocal","seize","sages","regledor","mandat","parlementaires"],
+  u:["ukraine","armee","avenirue","budgetue","mercosur","gaza","nucleaire","otan","aidepauvres"]
+};
+/* Réponses du quiz qui ne se comprennent pas hors de leur question. */
+const TITRES = {
+  "capi/0":"Rendre obligatoire une part d'épargne pour sa propre retraite", "capi/1":"Encourager l'épargne retraite, sans l'imposer", "capi/2":"Garder une retraite payée par les cotisations des actifs, sans épargne",
+  "petites/0":"Pas de retraite sous le Smic pour une carrière complète", "petites/1":"Relever le minimum vieillesse au seuil de pauvreté", "petites/2":"Garder une pension selon ce que chacun a cotisé",
+  "usure/0":"Partir plus tôt quand le métier est pénible", "usure/1":"Partir plus tôt quand on a commencé jeune", "usure/2":"La même règle pour tous les métiers",
+  "paie/0":"Faire cotiser davantage tous les salariés", "paie/1":"Faire cotiser davantage les hauts salaires et les revenus du capital", "paie/2":"Faire payer les retraités les plus aisés", "paie/3":"Taxer les fortunes de plus de 100 millions d'euros", "paie/4":"Accepter le déficit",
+  "heritage/0":"Taxer davantage les très gros héritages", "heritage/1":"Baisser ou supprimer les droits de succession", "heritage/2":"Ne pas changer l'impôt sur l'héritage",
+  "remb/0":"Tout faire rembourser par la Sécu, sans mutuelle", "ame/0":"Soigner les sans-papiers seulement en urgence", "ame/1":"Soigner les sans-papiers, avec un accord préalable pour les soins non urgents", "ame/2":"Soigner les sans-papiers comme tout le monde",
+  "rsa/1":"Verser une partie du RSA seulement à ceux qui font leurs heures d'activité",
+  "prestations/0":"Réserver les allocations familiales aux Français, ou aux familles dont un parent est français", "prestations/1":"Verser les aides aux étrangers seulement après cinq ans de résidence ou de travail",
+  "hlm/0":"Donner les HLM à ceux qui en ont le plus besoin et en construire beaucoup plus", "hlm/1":"Donner les HLM d'abord à ceux qui travaillent", "hlm/2":"Donner les HLM d'abord aux Français", "hlm/3":"Laisser le maire choisir à qui va un HLM",
+  "impayes/0":"Interdire d'expulser un locataire tant qu'il n'est pas relogé", "impayes/1":"Créer une garantie publique qui paie le loyer à la place du locataire en difficulté", "impayes/2":"Accélérer les expulsions pour loyers impayés",
+  "passoires/1":"Suspendre pendant cinq ans l'interdiction de louer les logements mal isolés", "passoires/3":"Garder l'interdiction de louer les logements mal isolés, et l'État paie une grande partie des travaux",
+  "vides/0":"Réquisitionner les logements vides pour y loger des gens", "vides/1":"Taxer plus fort les logements vides", "vides/2":"Baisser les impôts des propriétaires qui louent",
+  "sru/0":"Obliger les villes à avoir 30 % de logements sociaux, avec des amendes plus fortes", "sru/1":"Garder l'obligation de logements sociaux, en comptant aussi des logements plus chers que les HLM",
+  "pesticides/1":"Garder l'interdiction de l'acétamipride, avec des exceptions au cas par cas",
+  "prive/1":"Payer les écoles privées seulement si elles accueillent des élèves de tous milieux", "execution/0":"Supprimer le juge qui aménage les peines : la prison prononcée est faite jusqu'au bout", "execution/1":"Refuser les aménagements de peine aux personnes condamnées plusieurs fois", "execution/2":"Garder le juge qui aménage les peines et mieux suivre les condamnés à leur sortie",
+  "tirs/0":"Garder la loi de 2026 : un tir de policier est supposé légal", "tirs/1":"Annuler la loi de 2026 sur les tirs de la police et revenir aux règles de 2017", "tirs/2":"Annuler les lois de 2017 et de 2026, pour limiter plus strictement les tirs de la police sur les voitures",
+  "ric/0":"Créer un référendum des citoyens pour proposer une loi, en supprimer une, et même changer la Constitution", "ric/1":"Créer un référendum des citoyens, seulement sur les lois et avec des règles strictes", "ric/2":"Pas de référendum des citoyens, mais le président doit consulter plus souvent les Français",
+  "sages/0":"Permettre de rétablir une loi refusée par le Conseil constitutionnel, par un référendum ou un vote des parlementaires",
+  "mandat/2":"Permettre aux citoyens de voter pour mettre fin au mandat du président avant son terme", "parlementaires/0":"Réduire fortement le nombre de parlementaires, à environ 350 députés et 200 sénateurs",
+  "budgetue/0":"Réduire fortement l'argent versé à l'Europe, à environ 5 milliards d'euros", "budgetue/1":"Négocier une baisse de l'argent versé à l'Europe", "budgetue/2":"Verser autant ou plus à l'Europe, pour qu'elle finance davantage de projets communs",
+  "seize/0":"Donner le droit de vote à 16 ans", "seize/1":"Garder le droit de vote à 18 ans", "votelocal/0":"Ouvrir les élections municipales aux étrangers installés en France", "votelocal/1":"Garder le vote aux municipales pour les Français et les citoyens de l'Union européenne",
+  "regledor/0":"Inscrire dans la Constitution une règle qui limite le déficit", "regledor/1":"Refuser une règle contre le déficit, et aussi les limites fixées par l'Europe",
+  "republique/0":"Élire une assemblée chargée d'écrire une nouvelle Constitution", "republique/1":"Modifier la Constitution directement par référendum, sans vote des parlementaires avant", "republique/2":"Garder la Constitution et la modifier avec les règles actuelles",
+  "aidepauvres/2":"Supprimer l'aide aux pays pauvres",
+  "mourir/0":"Garder le droit à l'aide à mourir, avec ses conditions", "mourir/1":"Supprimer le droit à l'aide à mourir", "cannabis/0":"Légaliser la vente de cannabis, contrôlée par l'État", "cannabis/1":"Garder l'interdiction du cannabis",
+  "gpa/0":"Autoriser une gestation pour autrui (GPA) non payée et encadrée", "gpa/1":"Garder l'interdiction de toute gestation pour autrui (GPA)", "reseaux/0":"Interdire les réseaux sociaux avant 15 ans", "reseaux/1":"Pas d'interdiction générale des réseaux sociaux pour les jeunes",
+  "service/0":"Créer un service obligatoire, militaire ou civil", "service/1":"Garder un service volontaire", "audio/0":"Vendre tout ou une grande partie de l'audiovisuel public", "audio/1":"Garder une télé et une radio publiques"
+};
+/* Les personnages du quiz deviennent des situations. [texte du quiz, texte de la fiche], dans l'ordre. */
+const GENS = {
+  age:[["Michel part tout de suite. Les plus pauvres aussi","Ceux que leur travail a usés partent plus tôt. Les plus pauvres aussi"],[" Michel doit encore tenir un an.",""],["Michel attend 4 ans.","Un salarié usé de 61 ans attend 4 ans de plus."],["Michel partirait à 64 ans.","Ce serait 64 ans pour qui commence à 21 ans."]],
+  petites:[["Monique n'a droit","on n'a droit"],["Monique, et beaucoup","Beaucoup"],["Gérard : une","Une"],["Gérard toucherait à peine plus que Monique.","Une vie de travail au Smic donnerait à peine plus que ce minimum."],["Monique : le","Les plus pauvres : le"]],
+  usure:[["Laurent, qui a cotisé six ans de plus.","Ceux qui ont commencé jeunes, dans un métier jugé moins dur."],["Claire, dont le métier est plus dur.","Ceux dont le métier est dur, mais qui ont commencé plus tard."]],
+  aides:[[" Marc peut trouver l'écart avec son salaire trop faible."," Des salariés au Smic peuvent trouver l'écart avec leur salaire trop faible."],["Karine et ses enfants, et tous","Les parents seuls et leurs enfants, et tous"],[", comme Karine peut-être",""],["Marc garde un écart avec les aides, mais ne gagne pas","Un salarié au Smic garde un écart avec les aides, mais ne gagne pas"],[" Karine, elle, garde le même montant."," Le montant ne change pas."]],
+  salaires:[["Julie, directement sur sa fiche de paie, comme tous","Directement sur la fiche de paie, tous"],["Julie dépend de la décision de son","chacun dépend de la décision de son"],["Julie gagne","un salarié au Smic gagne"]],
+  carburant:[["Sandrine paierait","on paierait"],["Sandrine connaîtrait","Les conducteurs connaîtraient"],["Sandrine toucherait une aide, pas","Une aide à domicile qui roule tous les jours toucherait une aide, pas"]],
+  heures:[["son entreprise passe à 37 heures, Fatou travaillerait","l'entreprise passe à 37 heures, chacun travaillerait"],["Fatou pourrait","Un salarié pourrait"],["Fatou serait moins fatiguée pour le même salaire si son métier est reconnu pénible","Un salarié serait moins fatigué pour le même salaire si son métier est reconnu pénible"]],
+  chomage:[["Sophie aurait","Une personne licenciée aurait"],["Sophie toucherait","Une personne licenciée toucherait"],["Sophie pourrait","Une personne licenciée pourrait"]],
+  deserts:[[" Odile, s'ils s'installent"," Des malades sans médecin, si ceux-ci s'installent"],["Odile ne verrait pas toujours le","un patient ne verrait pas toujours le"],["Odile et les zones","Les zones"],[" Odile aura alors 88 ans.",""],["Odile : un lieu","Les malades sans médecin : un lieu"]],
+  remb:[["Marcel. Huit","Huit"],["Marcel, si la même franchise est reprise en France. Il devrait","Les malades, si la même franchise est reprise en France. Chacun devrait"],["Marcel : le prix","Les personnes âgées : le prix"]],
+  arrets:[["Nora, et ceux","Ceux"],["Nora : elle se soigne sans perdre d'argent et ne contamine pas les personnes âgées qu'elle aide.","Les salariés : ils se soignent sans perdre d'argent et contaminent moins de monde."],["Nora : pas","Les malades : pas"]],
+  hopital:[["Nadia, et les soignants","Les malades qui attendent aux urgences, et les soignants"],["l'attente de Nadia","l'attente aux urgences"],["Nadia, les","Les"]],
+  sol:[["Yanis : il devient français sans longue démarche, dans le pays où il a grandi.","Les jeunes nés ici : ils deviennent français sans longue démarche, dans le pays où ils ont grandi."],["Yanis devient","Un enfant né en France de parents étrangers devient"],["Yanis serait français dès sa","Un enfant né en France de parents étrangers serait français dès sa"],["Yanis resterait","Un enfant de parents étrangers resterait"]],
+  prestations:[["Aminata perdrait","Une mère étrangère en règle, avec deux enfants, perdrait"],["pendant encore deux ans, alors qu'elle cotise déjà","jusqu'à ses cinq ans en France, même si elle cotise déjà"],["comme ses collègues","comme ses collègues français"],["Aminata toucherait","Une salariée étrangère en règle toucherait"],["Aminata garde ses","Une mère étrangère en règle, avec deux enfants, garde ses"],["Aminata et ses enfants. Les familles","Les familles"]],
+  regul:[["Moussa : un contrat","Les travailleurs sans papiers : un contrat"],["pour sa retraite","pour leur retraite"],["Moussa, s'il n'entre pas dans les critères : il reste payé sans contrat ni protection.","Ceux qui n'entrent pas dans les critères : ils restent payés sans contrat ni protection."],["Moussa risquerait","Une personne sans papiers risquerait"]],
+  asile:[["Hamid devrait","Une personne menacée devrait"],["le pays même où il est menacé","le pays même où elle est en danger"],["Si son pays est classé « sûr », Hamid aurait","Si son pays est classé « sûr », un demandeur aurait"],["Hamid et les","Les"],["Hamid doit","un demandeur doit"],["Hamid : un","Les demandeurs : un"]],
+  hlm:[["Nadia passerait sans doute avant, car elle n'a pas de logement à elle. Les autres attendraient","Une mère sans logement passerait sans doute avant. Les autres attendraient"],["Nadia et son fils passeraient après, même sans logement à eux.","Une mère sans emploi, hébergée avec son fils, passerait après."],["Paul, à court terme.","Ceux qui travaillent et passeraient après, à court terme."],["Rui et sa famille passeraient après les autres, alors qu'il travaille et paie ses impôts en France depuis dix ans.","Un travailleur étranger en règle et sa famille passeraient après, même après dix ans de travail et d'impôts en France."],["Paul et Rui, qui travaillent.","Ceux qui travaillent."],["Nadia et Paul, s'ils sont français.","Les demandeurs français."],["Rui, citoyen de l'Union qui travaille en France, a","un citoyen de l'Union qui travaille en France a"]],
+  impayes:[["Leïla et ses enfants garderaient","La famille garderait"],["Gérard pourrait attendre","Le propriétaire pourrait attendre"],[" comme Gérard",""],["Gérard serait payé et Leïla aurait du temps. Elle devrait","Le propriétaire serait payé et le locataire aurait du temps. Il devrait"],["Leïla et ses enfants auraient","Les locataires auraient"]],
+  passoires:[["Maxime perdrait une protection : son","Le locataire perdrait une protection : son"],["Maxime pourrait","Des locataires pourraient"],["Maxime perdrait l'interdiction","Le locataire perdrait l'interdiction"],["Maxime aurait","Le locataire aurait"]],
+  voile:[["Samia risquerait une amende en faisant ses courses ou en allant chercher ses enfants.","Une femme voilée risquerait une amende en faisant ses courses ou en allant chercher ses enfants."],["Samia ne pourrait plus accompagner la classe de son fils, et devrait","Une mère voilée ne pourrait plus accompagner une sortie de classe, et une étudiante devrait"],["Samia garderait son","Les femmes adultes garderaient leur"],["Rien ne changerait pour Samia : pas de foulard au travail, mais libre de le porter dans la rue.","Rien ne changerait : pas de foulard pour les agents publics au travail, mais libre dans la rue."]],
+  controles:[["Karim aurait","La personne contrôlée aurait"]],
+  embauche:[["Nadia et les personnes","Les personnes"],["Nadia pourrait","Une personne écartée pourrait"]],
+  violences:[["Julie aurait plus","Une femme battue aurait plus"],["Le mari de Julie","Un conjoint violent"],["Julie aurait un","La victime aurait un"]],
+  trans:[["Alex pourrait changer ses","Un mineur trans pourrait changer ses"],["Alex serait suivi par","Un mineur trans serait suivi par"],["Alex devrait","Un mineur trans devrait"]],
+  aah:[["Thomas sortirait","Une personne qui ne peut pas travailler sortirait"],["Thomas toucherait","Une personne à l'allocation maximale toucherait"],["Thomas ne peut pas travailler : il resterait","Celui qui ne peut pas travailler resterait"]],
+  guichets:[["Colette pourrait","Une personne âgée sans ordinateur pourrait"],["Colette irait","Chacun irait"],["L'agent l'aide, mais","L'agent aide, mais"],["chez Colette","chez les personnes seules"]],
+  creches:[["Nora ne paierait rien si elle","Un parent ne paierait rien s'il"],["Nora aurait plus de chances de trouver une place, mais elle paierait selon ses","Un parent aurait plus de chances de trouver une place, mais il paierait selon ses"],["Nora aurait","Un parent aurait"]],
+  mineurs:[["Lucas risquerait","Un jeune de 16 ans risquerait"],["Lucas pourrait","Un jeune pourrait"],["connaître Lucas","connaître le jeune"],["Lucas serait","Le jeune serait"]],
+  trafic:[["Malika serait peut-être débarrassée","Le quartier serait peut-être débarrassé"],["Malika verrait d'abord peu de changement dans son hall","les habitants verraient d'abord peu de changement"],["Si l'un des enfants de Malika vendait","Si un enfant vendait"]],
+  delais:[["Inès serait entendue","Une victime serait entendue"],["l'affaire d'Inès","les affaires graves"],["protection pour Inès","protection pour la victime"]],
+  mourir:[["Hélène pourrait demander","Un adulte atteint d'une maladie incurable pourrait demander"],["Des médecins vérifieraient ses","Des médecins vérifieraient les"],["Hélène garderait","Le malade garderait"],["Elle ne pourrait","Il ne pourrait"]],
+  gpa:[["La sœur de Claire pourrait","Une femme pourrait"],["porter le bébé légalement","porter le bébé d'un couple légalement"],["Claire devrait","Un couple devrait"]]
+};
+/* Une fiche : plus = mesures absentes du quiz (3 au plus par thème) ; mots = position partielle réécrite, ou null si elle répète une autre ligne.
+   verif : [où l'afficher (réponse du quiz, sujet d'un plus, ou lettre du thème), "Chiffre faux", ce qui a été dit, le chiffre vérifié, sources] en rouge ; les autres sans rouge. fait : [sens, texte, sources]. */
+const FICHES = {
+melenchon:{
+  site:"melSite", role:["Député de 2017 à 2022. Ministre délégué à l'Enseignement professionnel de 2000 à 2002.","wMel"],
+  mots:{
+    "age/1":{t:"Revenir d'abord à 62 ans, avant 60 ans"},
+    "asile/2":{t:"Suspendre les règles de Dublin, qui renvoient un demandeur d'asile vers le premier pays européen où il est entré", avis:["neutre","La France examinerait elle-même plus de demandes, sans renvoyer les personnes vers l'Italie ou la Grèce.","melenchon/m calc"], perd:["Le budget public, avec plus de demandes à traiter.","calc"], gagne:["Les demandeurs qui ont de la famille ou des liens en France.","calc"]},
+    "acheter/4":{t:"Aider à acheter les murs d'un logement, sans le terrain"}, "trains/1":{t:"Rouvrir des lignes du quotidien et faire rouler plus de trains"}, "trains/2":{t:"Baisser le prix des billets de train"}
+  },
+  plus:[
+    {th:"i", court:"Impôt sur le revenu", t:"Passer de 5 à 14 tranches d'impôt et supprimer l'impôt à taux unique sur les revenus du capital", avis:["neutre","L'impôt monterait par plus petites marches, et plus haut pour les gros revenus. Le site consulté ne donne pas le taux de chaque tranche.","melenchon/f calc"], perd:["Les hauts revenus, et ceux qui vivent surtout de dividendes ou d'intérêts.","calc"], gagne:["Le budget public : 9 milliards d'euros pour la fin du taux unique, selon le parti. Chiffre non vérifié.","lcpLfi"]},
+    {th:"a", court:"Énergie et eau", t:"Rendre gratuits les premiers usages d'électricité, d'eau, de chauffage et de gaz", avis:["neutre","Chacun aurait un minimum gratuit pour se chauffer, se laver et s'éclairer. La quantité gratuite n'est pas précisée.","melenchon/n"], perd:["Le budget public ou les plus gros consommateurs, selon qui paie.","calc"], gagne:["Les ménages qui se privent de chauffage ou peinent à payer.","calc"]},
+    {th:"s", court:"Santé mentale", t:"Rembourser les séances de psychothérapie avant 26 ans", avis:["neutre","Un jeune pourrait consulter sans renoncer à cause du prix. Il faudrait assez de psychologues pour répondre.","melenchon/s calc"], perd:["Les finances de la Sécurité sociale. Aucun coût trouvé.","calc"], gagne:["Les jeunes en souffrance et leurs familles.","calc"]},
+    {th:"e", court:"Investissements écologiques", t:"Investir 200 milliards d'euros dans l'écologie et le social", avis:["neutre","Plus de travaux, de trains et de logements isolés. Le financement repose sur l'emprunt et sur des impôts à voter.","melenchon/e calc"], perd:["Les contribuables visés par les nouveaux impôts. Le budget public, si les recettes sont plus faibles que prévu.","calc"], gagne:["Les ménages mal logés, les salariés du bâtiment et des transports.","calc"]},
+    {th:"l", court:"Logements en héritage", t:"Limiter à cinq le nombre de logements transmis par héritage", avis:["neutre","Au-delà de cinq, les logements seraient repris par la collectivité. La plupart des familles ne transmettent pas autant de logements.","melenchon/l calc"], perd:["Les héritiers de très grands propriétaires.","calc"], gagne:["Les demandeurs de logement, si ces biens deviennent des logements publics.","calc"]},
+    {th:"c", court:"École gratuite", t:"Rendre gratuits la cantine, le transport scolaire et les activités après la classe", avis:["neutre","Les familles ne paieraient plus ces dépenses, quel que soit leur revenu. Les communes devraient recevoir l'argent correspondant.","melenchon/c calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les parents, surtout ceux qui renoncent à la cantine faute d'argent.","calc"]},
+    {th:"j", court:"Contrôle de la police", t:"Confier les enquêtes sur la police à une autorité indépendante et interdire les lanceurs de balles de défense", avis:["neutre","Un policier mis en cause ne serait plus contrôlé par d'autres policiers. Les forces de l'ordre auraient moins d'armes intermédiaires.","melenchon/p calc"], perd:["Les policiers, qui devraient changer de méthodes dans les situations tendues.","calc"], gagne:["Les personnes blessées ou leurs familles, avec une enquête plus indépendante.","calc"]},
+    {th:"n", court:"Corruption", t:"Rendre inéligibles les élus condamnés pour corruption", avis:["neutre","Un élu condamné ne pourrait plus se présenter à une élection. La durée n'est pas précisée.","melenchon/i"], perd:["Les élus condamnés.","calc"], gagne:["Les électeurs, mieux protégés contre la corruption.","calc"]}
+  ],
+  cout:[["Budget 2027 présenté par son parti : 106,4 milliards d'euros de recettes en plus et 81,7 milliards de dépenses en plus. Ce chiffrage n'a pas été vérifié par un organisme indépendant.","lcpLfi"],
+    ["Retraite à 60 ans avec 40 ans de cotisation : 58 milliards d'euros par an selon l'Institut Montaigne, centre d'études libéral, pour le programme commun de la gauche en 2024. « En gros 50 milliards », selon Éric Coquerel, député de son parti.","imNfp bour24"],
+    ["Programme complet de 2027 : non chiffré par un organisme indépendant.","melenchon/f"]],
+  verif:[["paie/0","Chiffre faux","« Nous n'avons pas augmenté les cotisations sociales, quelles qu'elles soient, depuis 1990 », le 16 novembre 2026.","La loi de janvier 2014 a relevé les cotisations retraite de 0,3 point pour les salariés et autant pour les employeurs, de 2014 à 2017.","acMel vpR14"],
+    ["i","Chiffre faux","Le coût annuel de la dette, comparé à la richesse du pays, serait plus bas que dans les années 1970, le 5 octobre 2026.","0,9 % de la richesse du pays en 1975, 2,2 % en 2025 : plus du double.","acMel fipD"],
+    ["age/0","Chiffre faux","Payer les femmes comme les hommes suffirait à payer la retraite à 60 ans, le 11 octobre 2026.","Cela rapporterait de 3 à 10 milliards d'euros par an, pour une mesure estimée entre 50 et 58 milliards.","acMel imNfp"],
+    ["age/0","Oubli","Son budget 2027 chiffre la fin de la retraite à 64 ans : 9 milliards d'euros. Il promet 60 ans d'ici la fin du mandat, sans en donner le coût.","","melB melenchon/r"]],
+  fait:[["Même sens","Octobre 2017 : vote contre le budget qui supprime l'impôt sur la fortune. Il promet de rétablir cet impôt.","v184"],
+    ["Même sens","Décembre 2017 : vote contre la loi qui crée Parcoursup. Il promet de le supprimer.","v351"],
+    ["Même sens","Janvier 2022 : vote pour le blocage des prix. Le texte est rejeté.","v4289"],
+    ["À nuancer","Juillet 2019 : abstention sur la taxe des géants du numérique, alors qu'il promet de taxer les multinationales. Le même texte modifiait aussi la baisse de l'impôt sur les sociétés.","v2029"]],
+  justice:[["Condamnation définitive","Rébellion et provocation pendant la perquisition au siège de son parti, en octobre 2018. Tribunal de Bobigny, 9 décembre 2019 : trois mois de prison avec sursis et 8 000 € d'amende. Pas d'appel.","fiMel psMel"],
+    ["Condamnation, suite de l'appel non trouvée","Injure et diffamation envers Radio France. Tribunal de Paris, janvier 2022 : 500 € d'amende avec sursis et 3 000 € de dommages et intérêts. Son avocat a annoncé un appel. Il reste présumé innocent tant que rien n'est définitif.","fiRf"]]
+},
+attal:{
+  site:"attPr", role:["Ministre des Comptes publics de 2022 à 2023, ministre de l'Éducation nationale en 2023, Premier ministre de janvier à septembre 2024. Député.","wAtt"],
+  mots:{
+    "gel/1":{t:"Geler les aides sociales en 2028, en promettant de protéger les petites retraites", avis:["grave","Les prix montent, mais pas les aides. Des ménages modestes perdent du pouvoir d'achat. Le montant des retraites protégées n'est pas donné.","attP attPr calc"], perd:["Les personnes qui touchent des aides sociales, et les retraités au-dessus du seuil choisi.","attP calc"], gagne:["Le budget public.","calc"]},
+    "capi/1":{t:"Ajouter une part d'épargne à la retraite, avec 1 000 € versés par l'État à chaque naissance"},
+    "usure/0":{t:"Protéger les métiers pénibles et ceux qui ont commencé jeunes, sans donner de détail", avis:["neutre","La promesse existe, mais pas la règle. Impossible de savoir qui partirait plus tôt.","attPr"], perd:["Ceux qui comptent sur cette protection, tant que rien n'est écrit.","calc"], gagne:["Les salariés usés ou entrés jeunes au travail, si la promesse est tenue.","calc"]}, "usure/1":null,
+    "heritage/1":{t:"Taxer les dons des grands-parents comme ceux des parents"}, "heritage/2":{t:"Ne pas augmenter l'impôt sur l'héritage"},
+    "aides/2":{t:"Verser automatiquement les aides aux parents seuls"},
+    "arrets/2":{t:"« Responsabiliser » les malades en arrêt, sans dire comment"},
+    "voiture/0":{t:"Louer des voitures électriques à bas prix, même d'occasion"}, "regul/2":{t:"Garder le cas par cas pour les sans-papiers, avec des règles communes en Europe"},
+    "hlm/1":{t:"Donner la priorité pour les HLM aux métiers qui manquent de bras"}, "violences/3":{t:"Durcir les peines contre les violences faites aux femmes et embaucher 3 000 juges et greffiers"},
+    "guichets/2":{t:"Ouvrir à tous « Albert », une intelligence artificielle pour les démarches, avec un agent pour les cas particuliers", avis:["neutre","Les démarches simples iraient plus vite, avec un risque d'erreur quand le cas sort de l'ordinaire.","attConv calc"], perd:["Ceux qui sont mal à l'aise avec internet, si les guichets ferment.","calc"], gagne:["Les personnes à l'aise en ligne, avec des réponses plus rapides.","calc"]},
+    "prisons/0":{t:"Construire des places de prison, sans en donner le nombre"}, "budgetue/2":{t:"Emprunter en commun avec l'Europe pour investir"}, "mercosur/1":null,
+    "service/0":{t:"Un mois d'engagement civique obligatoire avant 25 ans", avis:["neutre","Tous les jeunes devraient arrêter leurs études ou leur travail pendant un mois. Il faudrait encadrer toute une génération chaque année.","snAtt calc"], perd:["Les jeunes déjà en emploi ou en études, et le budget public.","calc"], gagne:["Les associations et les services qui recevraient cette aide.","calc"]}
+  },
+  plus:[
+    {th:"i", court:"Économies", t:"Faire 150 milliards d'euros d'économies en cinq ans, sans hausse d'impôt", avis:["neutre","Les deux tiers viendraient des dépenses sociales, donc d'environ 100 milliards. Le détail de qui perdrait quoi n'est pas entièrement donné.","attal/f calc"], perd:["Ceux qui dépendent des aides et des services publics, selon les choix faits.","calc"], gagne:["Le budget public, avec un équilibre visé en 2037. Les contribuables, sans impôt de plus.","attP"]},
+    {th:"s", court:"Vaccination", t:"Rendre obligatoire le vaccin contre les papillomavirus entre 11 et 14 ans", avis:["neutre","Ces virus peuvent causer des cancers. Tous les enfants seraient protégés, mais les parents n'auraient plus le choix.","attal/s calc"], perd:["Les parents qui refusent ce vaccin.","calc"], gagne:["Les filles et les garçons, protégés contre plusieurs cancers.","attal/s"]},
+    {th:"s", court:"Santé mentale", t:"Offrir à chaque enfant deux bilans de santé mentale avant 18 ans", avis:["neutre","Un mal-être serait repéré plus tôt. Il faudrait ensuite assez de professionnels pour suivre ces enfants.","attal/s calc"], perd:["Les finances de la Sécurité sociale. Aucun coût trouvé.","calc"], gagne:["Les enfants en souffrance et leurs familles.","calc"]},
+    {th:"e", court:"Prix agricoles", t:"Fixer des prix planchers pour le lait, la viande et les céréales", avis:["neutre","Un agriculteur ne vendrait plus sous ses coûts de production. Une partie de la hausse pourrait arriver en rayon.","attal/a calc"], perd:["Les acheteurs, si les magasins répercutent la hausse.","calc"], gagne:["Les agriculteurs, avec un revenu plus sûr.","calc"]},
+    {th:"m", court:"Regroupement familial", t:"Attendre 24 mois au lieu de 18 avant de faire venir sa famille", avis:["neutre","Des étrangers en règle seraient séparés six mois de plus de leur conjoint et de leurs enfants.","attal/m calc"], perd:["Les familles séparées plus longtemps.","calc"], gagne:["Ceux qui veulent moins d'arrivées.","calc"]},
+    {th:"c", court:"Salaire des professeurs", t:"Augmenter les professeurs de 200 à 500 € net par mois", avis:["neutre","Le métier attirerait davantage. L'argent viendrait en partie d'économies sur les dépenses sociales.","attal/c calc"], perd:["Ceux qui touchent les aides réduites pour payer cette hausse.","calc"], gagne:["Les professeurs. Les élèves, si moins de cours sont perdus faute de remplaçant.","calc"]},
+    {th:"c", court:"Collèges en difficulté", t:"Fermer les 100 collèges les plus en difficulté et répartir leurs élèves ailleurs", avis:["neutre","Les élèves changeraient d'établissement et de camarades. Le trajet pourrait s'allonger, et les collèges d'accueil devraient s'organiser.","attal/c calc"], perd:["Les familles qui perdent le collège de leur quartier.","calc"], gagne:["Les élèves, s'ils arrivent dans des classes plus mélangées et bien accompagnées.","calc"]},
+    {th:"j", court:"Crimes sexuels sur mineurs", t:"Créer un parquet national spécialisé et permettre de porter plainte sans limite de temps", avis:["neutre","Une victime pourrait porter plainte même très longtemps après. Plus le temps passe, plus les preuves sont difficiles à trouver.","attal/p calc"], perd:["Les personnes accusées très tard, qui auraient plus de mal à se défendre.","calc"], gagne:["Les victimes qui parlent à l'âge adulte.","calc"]}
+  ],
+  cout:[["Suppression d'une contribution sociale (CSG) sur les 3 000 premiers euros de salaire : environ 40 milliards d'euros selon son site, environ 50 milliards selon un montant qu'il a donné. Aucun chiffrage indépendant trouvé.","attBrut acAtt"],
+    ["Plan d'économies de 150 milliards d'euros : chiffre de sa campagne, non vérifié par un organisme indépendant.","attP attal/f"],
+    ["Programme complet : non chiffré par un organisme indépendant.","attal/f"]],
+  verif:[["Économies","Chiffre faux","« Donnez-moi un exemple d'impôt que j'ai augmenté […] quand j'étais aux responsabilités », le 16 novembre 2026.","La taxe sur l'électricité des ménages est passée de 1 à 21 € par mégawattheure le 1er février 2024, quand il était Premier ministre. Elle reste sous son niveau d'avant la crise, environ 32 €.","acAtt ccElec"],
+    ["age/3","Chiffre faux","L'âge de départ à la retraite serait décalé « tous les 2 ans, les 3 ans ou les 4 ans », le 27 août 2026.","Il a été relevé deux fois depuis 1982 : en 2010 et en 2023.","acAtt vpRet"],
+    ["postes/0","Chiffre faux","« Nous avons créé 6 000 postes » de professeurs, d'accompagnants d'élèves handicapés et de personnel scolaire, le 10 octobre 2026.","Pour 2024 : 3 000 postes d'accompagnants et 574 de professeurs créés en collège et lycée, 650 supprimés en primaire. Soit environ 2 900 de plus.","acAtt anEns"]],
+  fait:[["Sens contraire","Début 2023 : ministre des Comptes publics, il défend la réforme qui porte l'âge de départ à 64 ans. Il propose maintenant de supprimer l'âge minimum.","vpAtt attal/r"],
+    ["À nuancer","Novembre 2025 : abstention sur la suspension de cette réforme. En août 2026, il dit qu'il était contre la suspension.","v3684 acDvA"],
+    ["Même sens","Juin 2024 : Premier ministre, il prépare une baisse de la durée du chômage de 18 à 15 mois, puis la suspend entre les deux tours des élections. Il veut la reprendre.","psCho attPr"],
+    ["Même sens","Mai 2025 : vote pour la loi qui durcit la justice des mineurs. Le Conseil constitutionnel en a refusé une partie en juin 2025.","v1624 sj25"],
+    ["Même sens","Mai 2025 : vote pour l'aide à mourir. Il veut garder ce droit.","v2107"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026.","acJus"]]
+},
+"le-pen":{
+  site:"lpSite", role:["Députée depuis 2017, députée européenne avant. N'a jamais fait partie d'un gouvernement.","wLp"],
+  mots:{
+    "age/0":{t:"Partir à 60 ans après 40 ans de cotisation, seulement si on a commencé avant 20 ans", avis:["neutre","Le coût est contesté : 9 milliards d'euros par an selon elle, 34,7 milliards selon l'Institut Montaigne, avec la fin de la réforme de 2023.","acLp imRn"], perd:["Ceux qui financent. Ceux qui ont commencé après 20 ans partent plus tard.","calc"], gagne:["Ceux qui travaillent depuis l'adolescence.","calc"]}, "usure/1":null,
+    "paie/2":{t:"Suspendre certaines aides pour les retraités à plus de 3 000 € par mois"}, "paie/3":null,
+    "chomage/1":{t:"Annuler la réforme du chômage préparée en 2024", avis:["neutre","Cette réforme a été suspendue en juin 2024. Les règles actuelles resteraient donc les mêmes.","psCho lheE"], perd:["Personne, par rapport à aujourd'hui.","calc"], gagne:["Les chômeurs, si un autre gouvernement voulait reprendre cette réforme.","calc"]},
+    "deserts/2":{t:"Former plus de médecins"}, "mer/2":{t:"Faire une pause dans les règles imposées aux pêcheurs"},
+    "prestations/1":{t:"Réserver des aides de solidarité aux étrangers qui ont travaillé cinq ans à temps plein en France", avis:["grave","Des étrangers en règle et pauvres n'auraient plus droit à ces aides pendant leurs premières années, même s'ils travaillent.","le-pen/m calc"], loi:1},
+    "entrees/1":{t:"Durcir les conditions pour faire venir sa famille", avis:["neutre","Moins d'étrangers en règle pourraient vivre avec leur conjoint et leurs enfants. Les nouvelles conditions ne sont pas précisées.","le-pen/m"], perd:["Les familles séparées.","calc"], gagne:["Ceux qui veulent moins d'arrivées.","calc"]},
+    "postes/0":{t:"Préserver le budget de l'Éducation nationale", avis:["neutre","Le nombre d'élèves baisse : à budget égal, il y aurait plus d'argent par élève. Elle ne précise pas le nombre de postes.","lpBud calc"], perd:["Les finances publiques, qui n'économiseraient pas sur l'école.","calc"], gagne:["Les élèves et les professeurs.","calc"]},
+    "parcoursup/1":{t:"Garder Parcoursup, mais rendre publics tous les critères de sélection"}, "autoroutes/0":{t:"Reprendre les autoroutes aux entreprises privées, sans date précise"},
+    "mineurs/0":{t:"Juger les jeunes comme des adultes dès 16 ans", loi:1}, "quotidien/1":{t:"Obliger les villes de plus de 10 000 habitants à avoir une police municipale"},
+    "voile/1":{t:"Interdire d'abord le voile à l'université, dans le sport et en sortie scolaire"}
+  },
+  plus:[
+    {th:"i", court:"Économies", t:"Faire 140 milliards d'euros d'économies par an en 2032", avis:["neutre","L'effort est très grand. Elle en attend une partie de la baisse des aides aux étrangers et de l'argent versé à l'Europe, avec de forts obstacles juridiques.","le-pen/f le-pen/m calc"], perd:["Les services ou les aides réduits, selon les choix faits.","calc"], gagne:["Le budget public, avec un déficit visé sous 3 % en 2030.","lpBud"]},
+    {th:"i", court:"Impôt des jeunes", t:"Supprimer l'impôt sur le revenu jusqu'à 30 ans, dans la limite de 4 Smic", avis:["neutre","Un jeune très bien payé ne paierait rien, un ouvrier de 35 ans paierait toujours. Ceux qui gagnent trop peu pour être imposés n'y gagneraient rien.","le-pen/f calc"], perd:["Le budget public. Les plus de 30 ans modestes, qui restent imposés.","calc"], gagne:["Surtout les jeunes qui gagnent bien leur vie.","calc"]},
+    {th:"a", court:"Énergie", t:"Baisser la TVA de 20 à 5,5 % sur l'électricité, le gaz et le fioul", avis:["neutre","Les factures baisseraient pour tous, riches compris. Avec les carburants, le parti compte 12,2 milliards d'euros par an de recettes en moins.","le-pen/v calc"], perd:["Le budget public, qui devra trouver cet argent ailleurs.","calc"], gagne:["Tous les ménages, surtout ceux qui consomment beaucoup.","calc"]},
+    {th:"t", court:"Nationalité et embauche", t:"Donner la priorité aux Français à l'embauche, à compétences égales", loi:["Contraire au droit européen : un citoyen de l'Union a le même accès à l'emploi qu'un Français, avec la même priorité.","ue492"], avis:["grave","Des étrangers en règle perdraient un emploi à cause de leur nationalité, même avec les mêmes compétences.","le-pen/t"], perd:["Les travailleurs étrangers en règle, et les entreprises qui peinent à recruter.","calc"], gagne:["Des candidats français, sans emploi créé en plus.","calc"]},
+    {th:"t", court:"Contrôle des chômeurs", t:"Obliger les chômeurs à se présenter chaque mois à France Travail", avis:["neutre","Un chômeur devrait se déplacer chaque mois pour garder son allocation. Il faudrait des agents pour les recevoir.","le-pen/t calc"], perd:["Les chômeurs sans voiture ou loin d'une agence.","calc"], gagne:["Ceux que ce rendez-vous aide à reprendre contact.","calc"]},
+    {th:"s", court:"Soins dentaires", t:"Rembourser les soins dentaires à 100 % du tarif de la Sécurité sociale", avis:["neutre","Les soins courants coûteraient moins. Le tarif de base est souvent plus bas que le prix payé : une part peut rester à payer.","le-pen/s calc"], perd:["Les finances de la Sécurité sociale : 1,4 milliard d'euros par an, selon le parti.","le-pen/s"], gagne:["Ceux qui n'ont pas de mutuelle.","calc"]},
+    {th:"e", court:"Chaleur", t:"Climatiser les écoles, les hôpitaux, les crèches et les maisons de retraite", avis:["neutre","Les personnes fragiles supporteraient mieux les canicules. La climatisation consomme de l'électricité et réchauffe l'air dehors.","le-pen/e calc"], perd:["Le budget public : environ 10 milliards d'euros en cinq ans, selon le parti.","le-pen/e"], gagne:["Les malades, les personnes âgées, les enfants et ceux qui s'en occupent.","calc"]},
+    {th:"l", court:"Aides au logement", t:"Limiter les aides au logement à 90 % du loyer", avis:["grave","Les locataires les plus pauvres, dont l'aide couvre presque tout le loyer, devraient payer au moins 10 % eux-mêmes.","le-pen/l calc"], perd:["Les locataires très pauvres, surtout en logement social.","calc"], gagne:["Le budget public.","le-pen/l"]},
+    {th:"p", court:"Pompiers", t:"Donner 400 millions d'euros de plus aux pompiers la première année", avis:["neutre","Plus de moyens pour les feux et les secours. L'aide monterait jusqu'à 1,2 milliard d'euros en 2031.","le-pen/p"], perd:["Le budget public.","calc"], gagne:["Les pompiers et les habitants, surtout loin des grandes villes.","calc"]}
+  ],
+  cout:[["Retraites : 34,7 milliards d'euros par an selon l'Institut Montaigne, centre d'études libéral, pour la mesure de son parti en 2024, proche de celle d'aujourd'hui. Selon les hypothèses, de 6,2 à 44,7 milliards. Elle annonce 9 milliards.","imRn acLp"],
+    ["Préférence nationale : elle en attend environ 15 milliards d'euros d'économies dès la première année. Chiffre non vérifié.","lpBud le-pen/m"],
+    ["Programme complet de 2027 : non chiffré par un organisme indépendant.","le-pen/f"]],
+  verif:[["i","Chiffre faux","La France insoumise voudrait « augmenter les impôts de 183 milliards d'euros », le 6 octobre 2026.","Le budget présenté par ce parti huit jours plus tard prévoit 106,4 milliards d'euros de recettes en plus.","acLp lcpLfi"],
+    ["hlm/2","Chiffre faux","Seulement 11 % des Français bénéficieraient d'un logement social, le 13 septembre 2026.","15,1 % des ménages y vivent en 2024. Le chiffre de 11 % ne porte que sur les habitants sans parents immigrés ou venus d'outre-mer.","surHlm"],
+    ["t","Chiffre faux","Le premier emploi des jeunes arriverait à 27 ans, le 27 août 2026.","La majorité des jeunes trouve un premier emploi dans l'année qui suit la fin des études.","acLp"]],
+  fait:[["Même sens","Octobre 2024 : vote pour annuler les dernières réformes des retraites. Le texte est rejeté.","v217"],
+    ["Même sens","Décembre 2023 : vote pour la loi immigration, qui retardait des aides pour les étrangers en règle. Le Conseil constitutionnel a refusé cet article en janvier 2024, pour une raison de procédure.","v3213 cc863"],
+    ["Même sens","Juillet 2026 : vote pour la loi qui suppose légal le tir d'un policier. Elle voulait cette règle dès 2022.","v7987 acDvL"],
+    ["À nuancer","Novembre 2025 : abstention sur la suppression de la TVA pour les produits de première nécessité, qu'elle promet. Le texte limitait aussi les prix de ces produits.","v4062 acDvL"],
+    ["Sens contraire","Octobre 2025 : vote contre l'impôt minimal de 2 % sur les fortunes de plus de 100 millions d'euros. Elle promet un impôt sur la fortune financière.","v3300 le-pen/f"]],
+  justice:[["Condamnation non définitive, recours en cours","Détournement de fonds publics : des assistants payés par le Parlement européen travaillaient pour le parti. Cour d'appel de Paris, 7 juillet 2026 : trois ans de prison dont deux avec sursis, un an sous bracelet électronique et 100 000 € d'amende.","tlLp"],
+    ["Inéligibilité","45 mois, dont 30 avec sursis. Les 15 mois restants sont considérés comme déjà faits : elle peut être candidate.","tlLp"],
+    ["Prochaine étape","La Cour de cassation examine son recours le 4 mars 2027. Sa décision est attendue avant le premier tour. D'ici là, la peine est suspendue et elle reste présumée innocente.","fiLp f24Lp"]]
+},
+arthaud:{
+  site:"artB", role:["Enseignante, conseillère municipale de Vaulx-en-Velin de 2008 à 2014. N'a jamais siégé au Parlement ni fait partie d'un gouvernement.","wArt"],
+  mots:{
+    "hopital/0":{t:"Donner aux hôpitaux les bénéfices pris aux groupes du pétrole et de l'armement"},
+    "ukraine/3":{t:"Arrêter les livraisons d'armes à l'Ukraine"},
+    "cannabis/0":{t:"Ne plus punir les consommateurs de cannabis, sans choix clair sur la vente légale", avis:["neutre","Fumer du cannabis ne serait plus un délit. Si la vente reste interdite, les acheteurs dépendraient toujours des trafiquants.","calc"], perd:["Ceux qui comptent sur l'interdiction pour limiter l'usage.","calc"], gagne:["Les consommateurs, qui ne risqueraient plus d'amende.","calc"]}
+  },
+  plus:[
+    {th:"i", court:"Grandes entreprises", t:"Prendre les grandes entreprises à leurs actionnaires sans les payer, en commençant par le pétrole et l'armement", loi:["Contraire à la Constitution : quand l'État prend un bien, il doit payer une somme juste avant.","ddhc cc82"], avis:["neutre","L'État ou les salariés décideraient de la production et des bénéfices. Les petits épargnants qui ont des actions perdraient aussi leur argent.","arthaud/v calc"], perd:["Tous les actionnaires, grands et petits.","calc"], gagne:["Les salariés et les habitants, si les bénéfices financent des salaires et des services.","calc"]},
+    {th:"i", court:"Profits de guerre", t:"Prendre les bénéfices des groupes du pétrole et de l'armement pour les hôpitaux et les écoles", avis:["neutre","De l'argent irait aux services publics. Le montant n'est pas donné, et ces bénéfices changent beaucoup d'une année à l'autre.","arthaud/f calc"], perd:["Les actionnaires de ces groupes.","calc"], gagne:["Les malades, les élèves et le personnel des hôpitaux et des écoles.","calc"]},
+    {th:"a", court:"Salaires et prix", t:"Augmenter les salaires et les aides au même rythme que les prix", avis:["neutre","Quand les prix montent, le revenu suivrait. Les entreprises pourraient à leur tour augmenter leurs prix.","arthaud/v calc"], perd:["Les petites entreprises qui ne peuvent pas suivre.","calc"], gagne:["Les salariés et ceux qui vivent d'une aide, protégés de la hausse des prix.","calc"]},
+    {th:"t", court:"Fermeture d'usine", t:"Obliger les actionnaires à continuer de payer les salaires quand une usine ferme", avis:["neutre","Les salariés garderaient leur revenu. Il faudrait que l'entreprise ou ses actionnaires aient encore de l'argent.","arthaud/t calc"], perd:["Les actionnaires, qui paieraient avec les bénéfices passés.","calc"], gagne:["Les salariés des sites qui ferment et leurs familles.","calc"]},
+    {th:"t", court:"Intelligence artificielle", t:"Réduire les horaires de tous quand une machine fait le travail, sans licencier", avis:["neutre","Le temps gagné irait aux salariés, au même salaire. Les entreprises auraient moins d'intérêt à s'équiper.","arthaud/t calc"], perd:["Les entreprises qui comptent sur la machine pour réduire leurs coûts.","calc"], gagne:["Les salariés dont le métier peut être automatisé.","calc"]},
+    {th:"s", court:"Médicaments", t:"Refuser que des médicaments soient moins remboursés", avis:["neutre","Les malades ne paieraient pas plus. La Sécurité sociale devrait trouver l'argent ailleurs.","arthaud/s calc"], perd:["Ceux qui financent la Sécurité sociale.","calc"], gagne:["Les malades, surtout sans mutuelle.","calc"]},
+    {th:"l", court:"Aides au logement", t:"Refuser le gel des aides au logement et les garder pour les étrangers en règle", avis:["neutre","Les locataires modestes garderaient leur aide, quelle que soit leur nationalité. La dépense publique ne baisserait pas.","arthaud/l calc"], perd:["Le budget public.","calc"], gagne:["Les locataires modestes, français ou étrangers.","calc"]},
+    {th:"d", court:"Égalité des salaires", t:"Obliger les employeurs à payer autant les femmes que les hommes", avis:["neutre","La loi l'impose déjà, mais elle est mal appliquée selon son parti. La sanction prévue n'est pas précisée.","artB calc"], perd:["Les entreprises qui paient moins les femmes.","calc"], gagne:["Les femmes, avec un meilleur salaire puis une meilleure retraite.","calc"]},
+    {th:"c", court:"Moyens de l'école", t:"Embaucher des professeurs et des accompagnants avec l'argent pris aux grandes fortunes", avis:["neutre","Moins de cours perdus et plus d'aide pour les élèves handicapés. Ni le nombre de postes ni le coût ne sont donnés.","arthaud/f calc"], perd:["Les grandes fortunes et les grandes entreprises visées.","calc"], gagne:["Les élèves, les professeurs et les accompagnants.","calc"]},
+    {th:"p", court:"Électricité et transports", t:"Ne plus laisser au marché l'électricité, les transports, la santé et le logement", avis:["neutre","Le prix ne dépendrait plus de la concurrence ni des bénéfices. Il faudrait une organisation publique et de l'argent pour tout gérer.","arthaud/w calc"], perd:["Les entreprises privées de ces secteurs. Le budget public, si les prix ne couvrent pas les coûts.","calc"], gagne:["Les ménages modestes, si les prix baissent.","calc"]},
+    {th:"n", court:"Pouvoir des travailleurs", t:"Remplacer l'État actuel par un pouvoir exercé par les travailleurs", avis:["neutre","Les salariés décideraient de l'économie. La façon de voter et de protéger les libertés n'est pas décrite dans les sources consultées.","arthaud/i calc"], perd:["Les actionnaires et les institutions actuelles.","calc"], gagne:["Les travailleurs, si ce pouvoir est réellement partagé.","calc"]},
+    {th:"u", court:"Union européenne", t:"Rester en Europe et viser des « États-Unis socialistes d'Europe »", avis:["neutre","La France ne sortirait pas de l'Union. L'objectif demande que plusieurs pays changent de système en même temps.","arthaud/u calc"], perd:["Ceux qui veulent que tout se décide en France.","calc"], gagne:["Ceux qui veulent les mêmes droits pour les travailleurs de tous les pays.","calc"]}
+  ],
+  cout:[["Elle ne présente pas de budget. Elle dit prendre l'argent sur les bénéfices et les fortunes des plus riches, sans montant.","arthaud/f"],
+    ["Programme complet : non chiffré par un organisme indépendant.","arthaud/f"]],
+  verif:[],
+  fait:[["Aucun vote national","Elle n'a jamais été élue au Parlement. Il n'y a donc pas de vote national à comparer avec ses promesses.","wArt"],
+    ["Candidatures","Candidate à la présidentielle en 2012, 2017 et 2022, avec moins de 1 % des voix à chaque fois.","wArt"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans notre recherche du 25 décembre 2026. Aucun site spécialisé consulté ne suit cette candidate sur ce point.","wArt"]]
+},
+roussel:{
+  site:"rouSite", role:["Maire de Saint-Amand-les-Eaux depuis 2025, secrétaire national du Parti communiste depuis 2018, député de 2017 à 2024. N'a jamais fait partie d'un gouvernement.","wRou"],
+  mots:{
+    "carburant/0":{t:"Baisser les taxes sur l'essence, sans montant donné", avis:["neutre","Le plein coûterait moins cher à tous. Ceux qui roulent le plus et en grosse voiture gagneraient davantage.","roussel/v calc"]},
+    "carburant/1":{t:"Demander à TotalEnergies de baisser l'essence de 30 à 50 centimes, sinon l'entreprise deviendrait publique", avis:["neutre","Un plein de 50 litres coûterait 15 à 25 € de moins. Si l'entreprise refuse, l'État devrait la racheter.","roussel/v calc"], perd:["Les actionnaires de TotalEnergies. Le budget public, en cas de rachat.","calc"], gagne:["Les automobilistes, surtout ceux qui roulent beaucoup.","calc"]},
+    "heures/2":{t:"Réduire le temps de travail, sans nombre d'heures donné", avis:["neutre","Les salariés auraient plus de temps libre. L'effet sur les salaires et l'emploi dépend de la durée choisie, qui n'est pas donnée.","calc"]},
+    "licencier/0":{t:"Bloquer pour un temps les licenciements et les fermetures d'usines", avis:["neutre","Les salariés garderaient leur emploi pendant cette pause. Une entreprise sans commandes devrait quand même les payer.","roussel/v calc"]},
+    "voiture/0":{t:"Aider à acheter une voiture électrique : jusqu'à 10 000 € et un prêt sans intérêts", avis:["neutre","Un ménage paierait moins au départ, mais devrait rembourser le reste. Le coût total n'est pas donné.","roussel/e calc"], perd:["Le budget public. Ceux qui ne peuvent pas recharger chez eux.","calc"], gagne:["Les ménages qui doivent changer de voiture.","calc"]},
+    "loyers/0":null,
+    "loyers/1":{t:"Garder le plafond des loyers là où les logements manquent, et pouvoir les geler ou les baisser"},
+    "passoires/3":{t:"Donner 5 milliards d'euros de plus par an pour rénover les logements"},
+    "acheter/3":{t:"Prêter sans intérêts aux salariés qui achètent leur logement", avis:["neutre","L'acheteur ne rembourserait que le prix du logement. L'État paierait les intérêts à sa place.","calc"], perd:["Le budget public.","calc"], gagne:["Les salariés qui n'arrivent pas à acheter.","calc"]},
+    "violences/0":{t:"Soutenir une grande loi contre les violences faites aux femmes"},
+    "guichets/0":{t:"Donner de l'argent aux communes pour rouvrir des services près de chez soi", avis:["neutre","Des services pourraient revenir là où ils ont fermé. Ni le montant ni la distance ne sont donnés.","rouSP calc"]},
+    "trains/0":{t:"Revenir à une seule entreprise publique de trains", loi:1},
+    "autoroutes/0":{t:"Reprendre les autoroutes aux entreprises privées, sans date précise"},
+    "minimales/2":{t:"Aménager les peines des condamnés les moins dangereux", avis:["neutre","Certains condamnés seraient punis hors de prison. Il faut assez d'agents pour les suivre.","roussel/p calc"]}, "execution/2":null,
+    "tirs/1":{t:"S'opposer à la loi de 2026 sur les tirs de la police"},
+    "delais/0":{t:"Embaucher des juges contre le trafic de drogue"},
+    "censure/0":{t:"Donner plus de pouvoir au Parlement qu'au président", avis:["neutre","Les députés pèseraient davantage sur les lois. Les règles exactes, comme celle du 49.3, ne sont pas précisées.","roussel/i calc"]},
+    "votelocal/0":{t:"Ouvrir les élections locales aux étrangers installés en France"},
+    "republique/0":{t:"Changer de République, sans méthode précisée", avis:["neutre","Le Parlement aurait plus de place que le président. La façon de changer la Constitution n'est pas dite.","roussel/i calc"]},
+    "avenirue/2":{t:"Changer les règles européennes sur le budget et la concurrence", avis:["neutre","L'État pourrait aider davantage ses services publics. Changer les traités demande l'accord de tous les pays de l'Union.","roussel/u calc"]}
+  },
+  plus:[
+    {th:"r", court:"Montant", t:"Donner 75 % du salaire net à la retraite, calculé sur les dix meilleures années", avis:["neutre","Beaucoup de pensions du privé monteraient, car on compte aujourd'hui les 25 meilleures années. La dépense augmenterait fortement.","roussel/r calc"], perd:["Ceux qui financent les retraites : entreprises et actifs.","calc"], gagne:["Les futurs retraités, surtout avec une carrière irrégulière.","calc"]},
+    {th:"i", court:"Fonds public", t:"Créer un fonds de 500 milliards d'euros pour l'industrie et le climat", avis:["neutre","L'État pourrait prêter et investir beaucoup. La somme représente environ un sixième de la richesse produite chaque année en France.","roussel/v calc"], perd:["Les contribuables, si les prêts sont mal remboursés.","calc"], gagne:["Les usines, les transports et les salariés de ces secteurs.","calc"]},
+    {th:"a", court:"Énergie", t:"Baisser de 30 % les factures d'électricité et de gaz, avec moins de taxes", avis:["neutre","Une facture de 100 € passerait à 70 €. Les riches y gagneraient aussi, et l'État perdrait des recettes.","roussel/v calc"], perd:["Le budget public, qui devra trouver cet argent ailleurs.","calc"], gagne:["Tous les ménages, surtout ceux qui se chauffent à l'électricité ou au gaz.","calc"]},
+    {th:"t", court:"Pouvoir des salariés", t:"Donner aux salariés la moitié des voix dans la direction des entreprises", avis:["neutre","Les salariés pourraient bloquer une fermeture ou un licenciement. Les décisions pourraient prendre plus de temps.","roussel/v calc"], perd:["Les actionnaires, qui ne décideraient plus seuls.","calc"], gagne:["Les salariés, avec un vrai poids dans les choix.","calc"]},
+    {th:"t", court:"Livreurs", t:"Donner un contrat de travail aux livreurs des plateformes", avis:["neutre","Un livreur aurait un salaire minimum, des congés et le chômage. Les livraisons pourraient coûter plus cher.","roussel/t calc"], perd:["Les plateformes. Les clients, si les prix montent.","calc"], gagne:["Les livreurs, mieux protégés en cas d'accident ou de baisse d'activité.","calc"]},
+    {th:"s", court:"Grand âge", t:"Prendre en charge à 100 % la perte d'autonomie", avis:["neutre","Une famille ne paierait plus l'aide dont une personne âgée ou handicapée a besoin. La dépense publique augmenterait.","roussel/s calc"], perd:["Ceux qui financent la Sécurité sociale.","calc"], gagne:["Les personnes âgées ou handicapées et leurs proches.","calc"]},
+    {th:"e", court:"TotalEnergies", t:"Faire de TotalEnergies une entreprise publique", avis:["neutre","L'État déciderait des investissements et des bénéfices. Il devrait d'abord payer les actionnaires, un montant très élevé.","roussel/v cc82"], perd:["Le budget public, au moment du rachat.","calc"], gagne:["L'État, qui recevrait ensuite les bénéfices.","calc"]},
+    {th:"l", court:"Construction", t:"Construire deux millions de logements en cinq ans, dont un million de HLM", avis:["neutre","Plus de logements seraient disponibles. Ce rythme demande beaucoup de terrains, d'ouvriers et d'argent public.","roussel/l calc"], perd:["Le budget public : 15 milliards d'euros d'aide par an pour les logements sociaux.","roussel/l"], gagne:["Les ménages qui attendent un logement, et le bâtiment.","calc"]},
+    {th:"c", court:"Élèves handicapés", t:"Donner un accompagnant à chaque élève handicapé qui en a besoin", avis:["neutre","Un enfant ne resterait plus chez lui faute d'aide. Il faudrait embaucher et mieux payer ces agents.","roussel/c calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les élèves handicapés, leurs parents et les professeurs.","calc"]},
+    {th:"c", court:"Lycée", t:"Passer à 32 heures de cours par semaine et rétablir les filières au lycée", avis:["neutre","Les lycéens auraient plus de cours et des classes plus stables. Ils auraient moins de choix de matières.","roussel/c calc"], perd:["Les élèves qui veulent composer leur parcours.","calc"], gagne:["Les élèves perdus dans le choix des spécialités.","calc"]},
+    {th:"p", court:"Permis gratuit", t:"Rendre le permis de conduire gratuit avant 25 ans", avis:["neutre","Un jeune pourrait passer le permis sans s'endetter. La mesure aide aussi des familles aisées qui auraient pu payer.","roussel/w calc"], perd:["Le budget public : environ 1 milliard d'euros, selon le candidat.","roussel/v"], gagne:["Les jeunes, surtout à la campagne.","calc"]},
+    {th:"j", court:"Jeunes manifestants", t:"Effacer les condamnations de jeunes poursuivis pour avoir manifesté", avis:["neutre","Un jeune n'aurait plus de casier pour ces faits. Les limites en cas de violences ne sont pas précisées.","roussel/i calc"], perd:["Les victimes de violences ou de dégâts, si ces faits sont aussi effacés.","calc"], gagne:["Les jeunes poursuivis pour une simple présence.","calc"]}
+  ],
+  cout:[["Fonds de 500 milliards d'euros pour l'industrie et le climat, en plus du budget de l'État. Chiffre du candidat, non vérifié.","roussel/v"],
+    ["Soins remboursés à 100 % sans mutuelle : 22,5 milliards d'euros de prélèvements en plus par an, selon une estimation de 2022.","hcaam"],
+    ["Programme complet : non chiffré par un organisme indépendant.","roussel/f"]],
+  verif:[["remb/0","Chiffre faux","« une sécurité sociale qui rembourse à 100 % comme elle le faisait » en 1945, le 6 décembre 2026.","Dès octobre 1945, 20 % du prix des soins restait à payer par le malade.","acRou"]],
+  fait:[["Même sens","Octobre 2017 : vote contre le budget qui supprime l'impôt sur la fortune. Il veut rétablir cet impôt.","v184"],
+    ["Même sens","Mars 2023 : vote pour renverser le gouvernement après la réforme des retraites à 64 ans. Il promet 60 ans.","v1240"],
+    ["Même sens","Avril 2023 : vote contre la loi qui accélère l'expulsion des locataires en retard de loyer. Il veut arrêter ces expulsions.","v1361"],
+    ["Même sens","Décembre 2023 : vote contre la loi immigration. Il veut régulariser les travailleurs sans papiers.","v3213"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026.","acJrou"]]
+},
+glucksmann:{
+  site:"gluP", role:["Député européen depuis 2019. N'a jamais siégé au Parlement français ni fait partie d'un gouvernement.","wGlu"],
+  mots:{
+    "fortune/0":null, "paie/3":{t:"Demander un effort aux très grandes fortunes, sans taux précisé", avis:["neutre","Peu de foyers paieraient. Le résultat dépend du taux et du seuil, qui ne sont pas donnés.","glucksmann/f calc"], perd:["Les foyers les plus riches.","calc"], gagne:["Le budget public et ceux à qui on ne demande rien.","calc"]},
+    "salaires/1":{t:"Baisser la CSG, un prélèvement sur le salaire, avec l'argent des très gros héritages", avis:["neutre","Le salaire net monterait un peu. L'argent perdu par la Sécurité sociale serait remplacé par l'impôt sur les gros héritages. Le montant n'est pas donné.","glucksmann/f calc"], perd:["Les héritiers de plus de 2 millions d'euros.","glucksmann/f"], gagne:["Les salariés.","calc"]},
+    "salaires/2":{t:"Réunir employeurs et syndicats de chaque métier pour augmenter les bas salaires"},
+    "courses/2":{t:"Aider des essais locaux qui donnent un budget pour bien manger", avis:["neutre","Chacun reçoit une somme pour acheter des produits choisis. Ces essais ne concernent que quelques lieux.","glucksmann/a calc"], perd:["Ceux qui n'habitent pas une zone d'essai.","calc"], gagne:["Les ménages modestes de ces zones, et les agriculteurs qui y vendent.","calc"]},
+    "partage/0":{t:"Limiter les écarts de salaire dans une même entreprise, sans chiffre", avis:["neutre","L'effet dépend de l'écart autorisé, qui n'est pas donné.","glucksmann/v calc"]},
+    "deserts/3":{t:"Ouvrir des centres de santé et des cabinets mobiles à la campagne"},
+    "energie/0":{t:"Développer fortement les énergies renouvelables et garder les centrales nucléaires"},
+    "mer/1":{t:"Faire respecter les zones de mer déjà protégées", avis:["neutre","Des pêches interdites sur le papier cesseraient vraiment. Il faudrait plus de contrôles en mer.","glucksmann/a calc"]},
+    "regul/1":{t:"Régulariser les travailleurs sans papiers"},
+    "sru/0":{t:"Demander plus de logements sociaux aux villes, sans taux précisé"},
+    "passoires/3":{t:"Relancer l'aide publique aux travaux d'isolation, MaPrimeRénov'"},
+    "postes/0":{t:"Baisser le nombre d'élèves par classe en primaire"},
+    "trains/2":{t:"Créer un billet unique à prix fixe, d'abord pour les jeunes et les plus pauvres", avis:["neutre","Un jeune paierait le même prix partout en France. Le prix du billet n'est pas donné.","glucksmann/e calc"]},
+    "minimales/2":null, "execution/2":{t:"Adapter la peine à chaque condamné et embaucher du personnel"},
+    "otan/2":{t:"Construire une défense européenne, avec un fonds commun de 500 milliards d'euros"},
+    "cannabis/0":{t:"Laisser des citoyens tirés au sort débattre de la légalisation du cannabis", avis:["neutre","La décision n'est pas prise d'avance. Il avait signé un appel pour légaliser en 2019.","glucksmann/p"], perd:["Ceux qui veulent une décision immédiate.","calc"], gagne:["Les citoyens, consultés avant la loi.","calc"]}
+  },
+  plus:[
+    {th:"r", court:"Âge à la carte", t:"Partir plus tard quand on a eu un métier moins usant", avis:["neutre","L'âge de départ dépendrait de la santé et du métier. Il faudrait des règles claires pour classer chaque carrière.","glucksmann/r calc"], perd:["Ceux qui ont eu un métier moins usant, qui partiraient après 62 ans.","calc"], gagne:["Les salariés usés par leur travail.","calc"]},
+    {th:"i", court:"Avions et yachts", t:"Taxer le carburant des avions, les jets privés et les yachts", avis:["neutre","Ceux qui polluent le plus paieraient plus. Le prix des billets d'avion monterait pour tous.","glucksmann/f calc"], perd:["Les plus riches, et tous ceux qui prennent l'avion.","calc"], gagne:["Le climat et le budget public.","calc"]},
+    {th:"t", court:"Voix des salariés", t:"Faire entrer plus de salariés dans la direction des entreprises dès 100 personnes", avis:["neutre","Les salariés seraient informés et voteraient les grands choix. Leur nombre de voix n'est pas donné.","glucksmann/t calc"], perd:["Les actionnaires, qui partageraient les décisions.","calc"], gagne:["Les salariés des entreprises moyennes et grandes.","calc"]},
+    {th:"s", court:"Hôpital", t:"Ne plus payer l'hôpital à l'acte, mais avec un budget sur plusieurs années", avis:["neutre","L'hôpital n'aurait plus intérêt à multiplier les actes rentables. Un budget fixe peut manquer si les malades sont plus nombreux.","glucksmann/s calc"], perd:["Les établissements qui font surtout des actes bien payés.","calc"], gagne:["Les malades chroniques et les soignants.","calc"]},
+    {th:"s", court:"Santé mentale", t:"Repérer plus tôt les troubles psychiques des jeunes et ouvrir des places de soin", avis:["neutre","Un jeune en souffrance serait suivi plus vite. Il faut trouver assez de professionnels.","glucksmann/s calc"], perd:["Les finances de la Sécurité sociale. Aucun coût trouvé.","calc"], gagne:["Les jeunes et leurs familles.","calc"]},
+    {th:"e", court:"Investissements écologiques", t:"Investir 200 milliards d'euros d'argent public en cinq ans pour l'écologie", avis:["neutre","Plus de logements isolés, de pompes à chaleur et de trains. Une contribution exceptionnelle paierait 50 milliards, le reste viendrait du budget public.","glucksmann/e calc"], perd:["Ceux qui paieraient cette contribution, et le budget public.","calc"], gagne:["Les ménages mal logés et les salariés de ces chantiers.","calc"]},
+    {th:"m", court:"Loi de 2024", t:"Annuler la loi immigration de 2024 et ouvrir des voies légales pour travailler", avis:["neutre","Un étranger pourrait venir travailler sans passer par des filières. Les personnes refusées devraient toujours partir.","glucksmann/m calc"], perd:["Ceux qui veulent moins d'arrivées.","calc"], gagne:["Les travailleurs étrangers et les métiers qui manquent de bras.","calc"]},
+    {th:"c", court:"Enseignants", t:"Voter dès le début une loi sur cinq ans : salaires, classes plus petites, travaux", avis:["neutre","L'école aurait un budget connu à l'avance. Le montant de la hausse des salaires n'est pas donné.","glucksmann/c calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les élèves et les professeurs.","calc"]},
+    {th:"u", court:"Gaz russe", t:"Interdire tout de suite l'achat de gaz russe", avis:["neutre","La France ne financerait plus la Russie par ce gaz. Il faudrait en acheter ailleurs, peut-être plus cher.","glucksmann/n calc"], perd:["Les ménages chauffés au gaz, si le prix monte.","calc"], gagne:["L'Ukraine, si la Russie a moins d'argent.","calc"]}
+  ],
+  cout:[["Écologie : 200 milliards d'euros d'argent public en cinq ans, dont 50 milliards d'une contribution exceptionnelle. Chiffres de campagne, non vérifiés.","glucksmann/e"],
+    ["Défense : un emprunt européen de 500 milliards d'euros, à voter avec les autres pays.","glucksmann/u"],
+    ["Programme complet : non chiffré par un organisme indépendant.","glucksmann/f"]],
+  verif:[["e","Chiffre faux","« 70 milliards de subventions aux énergies fossiles », le 27 août 2026.","Les aides contre la hausse des prix ont coûté 71,7 milliards, mais 44,2 milliards ont payé l'électricité. Environ 20 milliards concernent l'essence et le gaz.","acGlu"]],
+  fait:[["Même sens","Juin 2026 : vote contre le règlement européen qui permet des centres de retour hors d'Europe.","hv194134"],
+    ["Même sens","Janvier 2026 : vote pour demander à la justice européenne d'examiner l'accord avec le Mercosur, qu'il refuse.","hv183884"],
+    ["Même sens","Février 2026 : vote pour l'objectif de 90 % de pollution du climat en moins d'ici 2040.","hv184178"],
+    ["Même sens","Février 2026 : vote pour un prêt européen à l'Ukraine.","hv184699"],
+    ["À nuancer","Mars 2026 : abstention sur un texte du Parlement européen contre la crise du logement, qu'il promet de combattre.","hv186515"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026.","acJglu"]]
+},
+philippe:{
+  site:"phiSite", role:["Premier ministre de mai 2017 à juillet 2020, maire du Havre de 2010 à 2017 et depuis 2020, député de 2012 à 2017.","wPhi"],
+  mots:{
+    "capi/0":{t:"Ajouter pour tous une part d'épargne à la retraite, sans dire si elle est obligatoire"},
+    "heritage/1":{t:"Augmenter fortement ce qu'on peut donner sans impôt à ses enfants et petits-enfants"},
+    "fortune/2":{t:"Ne créer aucun nouvel impôt pendant cinq ans"},
+    "salaires/2":null,
+    "deserts/0":{t:"Limiter l'installation des médecins, seulement si un an de négociation échoue"},
+    "arrets/2":{t:"Contrôler un arrêt de travail après un signalement de l'employeur"},
+    "hopital/2":{t:"Limiter la hausse des dépenses de santé au rythme de la richesse du pays"},
+    "eau/3":{t:"Réutiliser 10 % des eaux usées", avis:["neutre","De l'eau déjà utilisée pourrait servir aux champs ou aux espaces verts. Il faut la traiter, ce qui coûte cher.","calc"], perd:["Les communes et les usagers, qui paient les installations.","calc"], gagne:["Les rivières et les nappes, où l'on prélève moins.","calc"]},
+    "postes/0":{t:"Avoir des classes plus petites en maternelle et en primaire"},
+    "creches/1":{t:"Lancer un grand plan pour la garde d'enfants, sans détail", avis:["neutre","L'intention est donnée, mais ni le nombre de places ni le coût.","calc"]},
+    "mineurs/1":{t:"Juger en quelques jours les mineurs pris dans un trafic de drogue"},
+    "trafic/3":{t:"Suspendre le RSA des délinquants condamnés, pas celui de leur famille", avis:["grave","Une personne condamnée et sans travail n'aurait plus de revenu minimum. Ses enfants en subiraient aussi les effets.","calc"], perd:["Les condamnés sans travail et leurs enfants.","calc"], gagne:["Le budget public. Ceux qui veulent lier l'aide au respect de la loi.","calc"]},
+    "parlementaires/0":{t:"Réduire de 30 % le nombre de députés et de sénateurs", avis:["neutre","Chaque élu représenterait plus d'habitants, sur un territoire plus grand.","calc"]}
+  },
+  plus:[
+    {th:"i", court:"Déficit", t:"Ramener le déficit à 2 % de la richesse du pays en cinq ans", avis:["neutre","L'effort est très grand : le déficit était de 5,1 % en 2025. La moitié viendrait des dépenses sociales, comme la santé ou les aides.","philippe/f acPhi"], perd:["Ceux qui dépendent des aides et des services publics, selon les choix faits.","calc"], gagne:["Le budget public, avec moins d'intérêts à payer.","calc"]},
+    {th:"i", court:"Impôt et naissance", t:"Supprimer l'impôt sur le revenu pendant trois ans après une naissance, pour ceux qui paient moins de 3 000 €", avis:["neutre","Une famille moyenne pourrait gagner jusqu'à 3 000 € par an. Les parents trop pauvres pour payer cet impôt n'y gagneraient rien.","philippe/f calc"], perd:["Le budget public. Les parents pauvres, sans avantage.","calc"], gagne:["Les parents des classes moyennes.","calc"]},
+    {th:"a", court:"Allocation familiale", t:"Verser jusqu'à 350 € par mois et par enfant, dès le premier, selon le revenu", avis:["neutre","Une seule aide en remplacerait plusieurs. Les ménages modestes toucheraient le plus. Le montant pour les autres familles n'est pas donné.","philippe/g calc"], perd:["Des familles plus aisées, si leur aide baisse.","calc"], gagne:["Les familles modestes, surtout avec un seul enfant.","calc"]},
+    {th:"t", court:"Après un arrêt maladie", t:"Attendre trois à six mois après un arrêt maladie avant une rupture à l'amiable du contrat", avis:["neutre","Un salarié en arrêt ne pourrait plus partir aussitôt avec le chômage, même s'il est d'accord avec son employeur.","philippe/t calc"], perd:["Les salariés malades à cause de leur travail, qui voudraient partir vite.","calc"], gagne:["L'assurance chômage.","calc"]},
+    {th:"s", court:"Vaccination", t:"Rendre obligatoires le vaccin contre les papillomavirus, et celui contre la grippe pour les soignants et en maison de retraite", avis:["neutre","Les papillomavirus peuvent causer des cancers. Les plus fragiles seraient mieux protégés, mais les personnes visées n'auraient plus le choix.","philippe/s calc"], perd:["Ceux qui refusent ces vaccins.","calc"], gagne:["Les enfants, les malades et les personnes âgées.","calc"]},
+    {th:"e", court:"Climat", t:"Réunir 2 milliards d'euros par an pour s'adapter aux canicules et aux inondations", avis:["neutre","Les communes auraient un seul fonds à demander. Il remplacerait deux fonds qui existent déjà.","philippe/e calc"], perd:["Les projets que ce nouveau fonds ne choisirait pas.","calc"], gagne:["Les habitants des zones exposées.","calc"]},
+    {th:"m", court:"Mayotte et Guyane", t:"Suspendre les demandes d'asile à Mayotte et en Guyane, et le droit du sol à Mayotte", avis:["grave","Une personne en danger ne pourrait plus demander protection sur place. Un enfant né à Mayotte de parents étrangers ne deviendrait plus français par sa naissance.","philippe/m calc"], perd:["Les personnes menacées et les enfants nés à Mayotte.","calc"], gagne:["Ceux qui veulent moins d'arrivées dans ces territoires.","calc"]},
+    {th:"m", court:"Accord avec l'Algérie", t:"Mettre fin à l'accord de 1968 sur l'entrée et le séjour des Algériens", avis:["neutre","Les Algériens suivraient les mêmes règles que les autres étrangers. Les relations avec l'Algérie pourraient se tendre.","philippe/m calc"], perd:["Les Algériens, pour qui certaines règles sont aujourd'hui plus simples.","calc"], gagne:["Ceux qui veulent une seule règle pour tous.","calc"]},
+    {th:"l", court:"Construction", t:"Construire 4 millions de logements de plus en dix ans", avis:["neutre","Plus de logements seraient disponibles, avec moins de règles et moins d'impôts. Il faut des terrains, des ouvriers et des acheteurs.","philippe/l calc"], perd:["Les terrains naturels, si les villes s'étendent.","calc"], gagne:["Ceux qui cherchent un logement, et le bâtiment.","calc"]},
+    {th:"l", court:"Argent des HLM", t:"Rendre aux HLM l'argent que l'État leur prend depuis 2018", avis:["neutre","Les bailleurs sociaux auraient environ 1,7 milliard d'euros de plus par an pour construire et rénover.","philippe/l anRls"], perd:["Le budget de l'État.","calc"], gagne:["Les organismes HLM et leurs locataires.","calc"]},
+    {th:"c", court:"Salaire des professeurs", t:"Augmenter les professeurs de 20 % en moyenne en cinq ans", avis:["neutre","Le métier attirerait davantage. Aucun coût n'est donné, alors que le candidat promet aussi de réduire le déficit.","philippe/c calc"], perd:["D'autres services publics, si l'argent y est pris.","calc"], gagne:["Les professeurs, surtout en milieu de carrière. Les élèves, si moins de cours sont perdus.","calc"]},
+    {th:"c", court:"Amende aux parents", t:"Mettre une amende aux parents d'élèves absents, violents ou harceleurs", avis:["neutre","Des parents seraient poussés à agir. Une famille pauvre ou dépassée paierait sans forcément trouver de solution.","philippe/c calc"], perd:["Les parents qui n'arrivent pas à aider leur enfant.","calc"], gagne:["Les élèves harcelés ou gênés en classe, si l'amende fait changer les choses.","calc"]},
+    {th:"p", court:"Aidants", t:"Garantir 15 jours de repos par an à ceux qui s'occupent d'un proche", avis:["neutre","Un professionnel prendrait le relais auprès du malade. Seuls les aidants les plus mobilisés y auraient droit.","philippe/g calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les aidants épuisés, souvent des femmes.","calc"]},
+    {th:"j", court:"Crimes sur mineurs", t:"Pouvoir juger sans limite de temps les crimes commis sur des mineurs", avis:["neutre","Une victime pourrait porter plainte même très longtemps après. Plus le temps passe, plus les preuves sont difficiles à trouver.","philippe/g calc"], perd:["Les personnes accusées très tard, qui auraient plus de mal à se défendre.","calc"], gagne:["Les victimes qui parlent à l'âge adulte.","calc"]},
+    {th:"n", court:"Ordonnances", t:"Élire une nouvelle Assemblée, puis décider une vingtaine de mesures par ordonnance dès juillet 2027", avis:["neutre","Le gouvernement écrirait lui-même ces règles, avec l'accord du Parlement. Ce serait plus rapide, avec moins de débat.","philippe/i calc"], perd:["Les députés, qui discuteraient moins le détail des textes.","calc"], gagne:["Le gouvernement, qui agirait plus vite.","calc"]}
+  ],
+  cout:[["Il vise un déficit de 2 % de la richesse du pays, contre 5,1 % en 2025. La moitié de l'effort viendrait des dépenses sociales. Le détail complet n'est pas donné.","philippe/f acPhi"],
+    ["Entreprises : 50 milliards d'euros d'impôts en moins, payés par 50 milliards d'aides en moins. Chiffres du candidat, non vérifiés.","philippe/f"],
+    ["Programme complet : non chiffré par un organisme indépendant.","philippe/f"]],
+  verif:[["Déficit","Chiffre faux","La France est « le seul pays d'Europe » au-dessus de 5 % de déficit, le 8 décembre 2026.","En 2025, la Roumanie (7,9 %), la Pologne (7,3 %) et la Belgique (5,2 %) dépassent aussi ce niveau. La France est à 5,1 %.","acPhi"],
+    ["p","Chiffre faux","« 70 % de l'investissement public » serait payé par les communes, départements et régions, le 13 octobre 2026.","Leur part était de 58 % en 2022, selon l'Inspection générale des finances.","acPhi"]],
+  fait:[["Même sens","Octobre 2017 : son gouvernement fait voter la fin de l'impôt sur la fortune, remplacé par un impôt sur l'immobilier seul. Il ne veut pas y revenir.","v184"],
+    ["Même sens","Juin 2019 : il présente une réforme du chômage qui demande six mois de travail au lieu de quatre pour avoir droit à l'allocation. Il veut encore réduire sa durée.","vpCho"],
+    ["À nuancer","Février 2020 : il fait passer sans vote une réforme des retraites par points, ensuite abandonnée. Il propose aujourd'hui de partir à 65 ans.","wPhi"],
+    ["Sens contraire","Avril 2020 : son gouvernement prévoit de fermer 14 réacteurs nucléaires d'ici 2035. Il veut aujourd'hui en construire 14.","btPpe"],
+    ["Sens contraire","2018 : son gouvernement prend de l'argent aux organismes HLM, environ 1,7 milliard d'euros par an. Il promet aujourd'hui d'arrêter.","anRls philippe/l"]],
+  justice:[["Témoin assisté : ni mis en examen, ni condamné","Gestion de la Cité numérique du Havre : il est entendu sous ce statut le 29 octobre 2026. L'enquête continue.","lcpPhi acJphi"],
+    ["Témoin assisté : ni mis en examen, ni condamné","Gestion du Covid par son gouvernement : même statut devant la Cour de justice de la République depuis octobre 2022.","acJphi"],
+    ["Condamnations et procès","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026.","acJphi"]]
+},
+villepin:{
+  site:"vilSite", role:["Premier ministre de mai 2005 à mai 2007, ministre des Affaires étrangères puis de l'Intérieur de 2002 à 2005. N'a jamais été élu.","wVil"],
+  mots:{
+    "capi/1":{t:"Ouvrir à chaque enfant un livret public pour la retraite, dès la naissance", avis:["neutre","L'État garantirait ce que rapporte l'épargne. Une partie de l'impôt sur les héritages y serait versée. Le montant n'est pas donné.","villepin/r calc"], perd:["Les gros héritiers et le budget public.","calc"], gagne:["Les futurs retraités, même ceux dont les parents n'ont rien.","calc"]},
+    "paie/3":null,
+    "heritage/0":{t:"Taxer de plus en plus les héritages au-delà d'un million d'euros"}, "heritage/1":{t:"Ne rien payer sur un héritage de moins d'un million d'euros"},
+    "longue/0":{t:"Aider les communes à créer des entreprises pour les chômeurs de longue durée"},
+    "accidents/1":{t:"Lutter d'abord contre les accidents mortels au travail"},
+    "hopital/1":{t:"Laisser un hôpital public devenir privé sans but lucratif, et l'y obliger après des déficits répétés", avis:["neutre","Un hôpital serait plus libre de s'organiser. Le personnel pourrait perdre son statut public. Les malades resteraient soignés sans but de profit.","villepin/s calc"], perd:["Les agents des hôpitaux en déficit, si leur statut change.","calc"], gagne:["Les hôpitaux qui veulent décider plus vite.","calc"]},
+    "sru/2":{t:"Réserver 20 à 30 % des constructions neuves des grandes villes à des logements sociaux ou à loyer modéré", avis:["neutre","Le neuf serait plus mélangé. Les logements à loyer modéré visent aussi des ménages moyens. La règle actuelle sur les logements sociaux n'est pas citée.","villepin/l calc"], perd:["Les promoteurs, qui vendraient moins cher une partie des logements.","calc"], gagne:["Les ménages modestes et moyens des grandes villes.","calc"]},
+    "trains/1":{t:"Assurer un trajet par heure entre chaque préfecture et ses sous-préfectures, à prix unique"},
+    "quotidien/0":{t:"Remettre des policiers dans les quartiers, surtout municipaux, avec des médiateurs"},
+    "seize/0":{t:"Ouvrir le débat sur le vote à 16 ans"},
+    "avenirue/0":{t:"Donner un rôle moteur à cinq grands pays d'Europe, sans créer un État européen", avis:["neutre","L'Europe déciderait plus vite sur la sécurité. Les petits pays pourraient se sentir mis de côté.","villepin/u calc"], perd:["Les pays qui ne font pas partie des cinq.","calc"], gagne:["La France, qui aurait plus de poids.","calc"]},
+    "budgetue/2":{t:"Emprunter en commun avec l'Europe pour payer des projets partagés"},
+    "mercosur/1":{t:"Étudier les effets d'un accord commercial avant de le signer", avis:["neutre","Les agriculteurs et les usines sauraient à l'avance ce qu'ils risquent. Son choix sur l'accord avec le Mercosur n'est pas clair.","villepin/a calc"], perd:["Ceux qui veulent signer vite.","calc"], gagne:["Les métiers exposés à la concurrence.","calc"]},
+    "nucleaire/0":{t:"Discuter avec les pays européens du rôle de l'arme nucléaire française", avis:["neutre","La France tiendrait compte des intérêts de ses voisins. Rien ne dit qu'elle promettrait de les défendre avec cette arme.","villepin/o calc"], perd:["Ceux qui veulent garder cette arme pour la France seule.","calc"], gagne:["Les pays européens, qui seraient consultés.","calc"]}
+  },
+  plus:[
+    {th:"r", court:"Référendum", t:"Réunir syndicats, patrons et citoyens, puis faire voter les Français si besoin sur les retraites", avis:["neutre","La réforme serait discutée avant d'être décidée. Il faudrait environ un an et demi.","villepin/r calc"], perd:["Ceux qui veulent une réforme immédiate.","calc"], gagne:["Les citoyens, qui auraient le dernier mot.","calc"]},
+    {th:"i", court:"Avantages fiscaux", t:"Supprimer en cinq ans toutes les réductions d'impôts et de cotisations, 175 milliards d'euros par an", avis:["neutre","Les règles seraient plus simples et les mêmes pour tous. Des aides courantes, comme pour la garde d'enfants, disparaîtraient. Une compensation est promise, sans détail.","villepin/f calc"], perd:["Les ménages et les entreprises qui en profitent, si la compensation est trop faible.","calc"], gagne:["Ceux qui n'ont aucun de ces avantages, et le budget public.","calc"]},
+    {th:"i", court:"Déficit", t:"Ramener le déficit sous 3 % de la richesse du pays en 2031", avis:["neutre","Il faudrait trouver environ 120 milliards d'euros, selon son projet. Un budget serait fixé pour cinq ans.","villepin/f"], perd:["Ceux qui perdraient des aides ou paieraient plus, selon les choix faits.","calc"], gagne:["Le budget public, avec moins d'intérêts à payer.","calc"]},
+    {th:"a", court:"Salaire net", t:"Remplacer 200 milliards d'euros de cotisations par une CSG payée sur tous les revenus", avis:["neutre","Il annonce en moyenne 200 € nets de plus par mois. Les retraités et ceux qui ont des revenus du capital paieraient davantage. Chiffre non vérifié.","villepin/v calc"], perd:["Ceux qui ont d'autres revenus qu'un salaire, comme les retraités, selon les taux choisis.","calc"], gagne:["Les salariés : 100 € par mois au Smic, selon lui.","villepin/v"]},
+    {th:"a", court:"Électricité", t:"Vendre l'électricité à son coût de production, pour baisser la facture de 15 %", avis:["neutre","Une facture de 100 € passerait à 85 €. EDF aurait moins d'argent pour ses futurs réacteurs.","villepin/n calc"], perd:["EDF et le budget public, qui perdraient des recettes.","calc"], gagne:["Tous les ménages et les entreprises.","calc"]},
+    {th:"t", court:"Intelligence artificielle", t:"Obliger les entreprises à discuter avec les salariés avant d'installer une intelligence artificielle", avis:["neutre","Les salariés sauraient ce qui va changer. Une formation payée aiderait ceux dont le métier est menacé.","villepin/d calc"], perd:["Les entreprises pressées de s'équiper.","calc"], gagne:["Les salariés des métiers menacés.","calc"]},
+    {th:"s", court:"Grand âge", t:"Créer 100 000 places en maison de retraite et en logement adapté en dix ans", avis:["neutre","Des familles attendraient moins. Il faudrait aussi former et embaucher du personnel.","villepin/s calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les personnes âgées et leurs proches.","calc"]},
+    {th:"e", court:"Prix du carbone", t:"Créer une seule taxe sur la pollution du climat et rendre l'argent à tous", avis:["neutre","Polluer coûterait plus cher. Chacun recevrait une somme : ceux qui polluent peu pourraient y gagner. Le montant n'est pas donné ici.","villepin/e calc"], perd:["Ceux qui roulent beaucoup ou se chauffent au fioul.","calc"], gagne:["Le climat, et les ménages qui consomment peu, souvent les plus modestes.","calc"]},
+    {th:"m", court:"Accords avec les pays", t:"Accueillir selon ce que les pays d'origine acceptent, dont le retour de leurs habitants", avis:["neutre","Un étudiant ou un travailleur aurait plus ou moins de chances selon l'accord de son pays. Aucun nombre d'arrivées n'est donné.","villepin/m calc"], perd:["Les habitants des pays qui refusent un accord.","calc"], gagne:["Ceux des pays qui coopèrent, avec des visas plus faciles.","calc"]},
+    {th:"l", court:"Construction", t:"Construire 500 000 logements par an", avis:["neutre","Plus de logements seraient disponibles. Ce rythme demande beaucoup de terrains, d'ouvriers et d'argent.","villepin/l calc"], perd:["Le budget public. Les terrains naturels, si les villes s'étendent.","calc"], gagne:["Ceux qui cherchent un logement, et le bâtiment.","calc"]},
+    {th:"l", court:"Sans-abri", t:"Ouvrir 30 000 places d'hébergement et viser un logement stable", avis:["neutre","Des personnes à la rue seraient mises à l'abri, puis logées. Il faut des logements disponibles ensuite.","villepin/l calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les personnes sans logement.","calc"]},
+    {th:"c", court:"Salaires à l'école", t:"Augmenter d'au moins 10 % tous les personnels des écoles", avis:["neutre","Professeurs, accompagnants et agents gagneraient plus. Le métier attirerait davantage.","villepin/c calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Le personnel des écoles, et les élèves si moins de cours sont perdus.","calc"]},
+    {th:"n", court:"Gouvernement", t:"Nommer un petit gouvernement sans responsables de partis", avis:["neutre","Des hauts fonctionnaires, des militaires ou des citoyens connus dirigeraient les ministères. Il leur faudrait quand même une majorité de députés.","villepin/i calc"], perd:["Les partis.","calc"], gagne:["Ceux qui veulent dépasser la gauche et la droite.","calc"]},
+    {th:"u", court:"Nouveaux pays", t:"Faire une pause dans l'entrée de nouveaux pays en Europe, sauf pour l'Ukraine", avis:["neutre","L'Union garderait ses règles actuelles plus longtemps. L'Ukraine entrerait par étapes, si elle respecte des conditions.","villepin/u calc"], perd:["Les pays candidats qui n'ont pas commencé leurs démarches.","calc"], gagne:["Les agriculteurs et les régions, qui partageraient moins l'argent européen.","calc"]}
+  ],
+  cout:[["Il annonce un effort de 120 milliards d'euros d'ici 2031, avec la fin de 175 milliards de réductions d'impôts et de cotisations. Chiffres de campagne, non vérifiés.","villepin/f"],
+    ["Salaires : 200 milliards d'euros de cotisations seraient remplacés par un autre prélèvement. Le résultat pour chaque ménage n'est pas vérifié.","villepin/v"],
+    ["Programme complet : non chiffré par un organisme indépendant.","villepin/f"]],
+  verif:[["i","Chiffre faux","« depuis 20 ans, c'est 0,5 points de croissance », le 3 novembre 2026.","La richesse du pays a augmenté d'environ 1,1 % par an de 2005 à 2025. Par habitant, la hausse est de 0,6 à 0,7 %.","acVil"],
+    ["Déficit","Chiffre faux","Les économies de 2025 n'auraient baissé le déficit que de « 4/10è », le 18 septembre 2026.","Il est passé de 5,8 à 5,1 % de la richesse du pays, soit 0,7 point.","acVil"]],
+  fait:[["Même sens","Février 2003 : devant l'ONU, il refuse la guerre en Irak. Il demande aujourd'hui une action diplomatique contre la guerre en Iran.","wVil villepin/o"],
+    ["Sens contraire","2006 : son gouvernement vend les parts de l'État dans les autoroutes pour 14,8 milliards d'euros. Il veut aujourd'hui une gestion publique à la fin des contrats. Il dit que la vente était déjà engagée.","psAuto"],
+    ["Sens contraire","2006 : son gouvernement crée une limite de 60 % du revenu pour les impôts des plus riches. Il propose aujourd'hui de taxer davantage les grands patrimoines.","cmsBou"],
+    ["À nuancer","Avril 2006 : après de grandes manifestations, il retire un contrat qui permettait de licencier un jeune sans donner de raison pendant deux ans. Son projet n'en parle plus.","euCpe wVil"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 20 décembre 2026.","acJvil"]]
+},
+bertrand:{
+  site:"berSite", role:["Président de la région Hauts-de-France depuis 2016, député jusqu'en 2016. Ministre de la Santé et du Travail à plusieurs reprises entre 2005 et 2012.","wBer"],
+  mots:{
+    "age/2":{t:"Reculer l'âge de départ quand on vit plus longtemps, sans âge fixé", avis:["grave","Des millions d'actifs travailleraient plus longtemps. Partir avant l'âge serait possible, avec une retraite plus basse.","bertrand/r calc"]},
+    "fortune/2":{t:"Refuser un impôt sur les très grandes fortunes"},
+    "salaires/2":null, "partage/1":{t:"Mieux partager les bénéfices avec les salariés, sans détail", avis:["neutre","L'intention est donnée, mais ni la méthode ni le montant.","bertrand/v calc"]},
+    "arrets/1":{t:"Le même nombre de jours d'arrêt maladie non payés dans le public et le privé", avis:["grave","Si la règle du privé s'applique, un agent public perdrait deux jours de plus par arrêt, environ 100 € au Smic. Le nombre de jours n'est pas donné.","bertrand/t calc"]},
+    "minimales/0":{t:"Imposer une peine minimale aux récidivistes, après un référendum"},
+    "service/0":{t:"Créer un service de quelques mois, sans dire clairement s'il est obligatoire", avis:["neutre","S'il est obligatoire, les jeunes devraient arrêter quelques mois leurs études ou leur travail. Il faudrait loger, encadrer et souvent payer toute une génération.","calc"]}
+  },
+  plus:[
+    {th:"i", court:"Économies", t:"Dépenser 20 milliards d'euros de moins chaque année pendant cinq ans", avis:["neutre","Il y aurait moins de fonctionnaires, et des économies sur les retraites et le chômage. Qui perdrait quoi n'est pas précisé.","bertrand/v calc"], perd:["Ceux qui dépendent de ces aides et de ces services, selon les choix faits.","calc"], gagne:["Le budget public.","calc"]},
+    {th:"i", court:"Impôt sur le revenu", t:"Baisser l'impôt sur le revenu des premières tranches", avis:["neutre","La baisse profiterait à presque tous ceux qui paient cet impôt, même aisés. Les plus modestes n'en paient pas et n'y gagneraient rien.","bertrand/f calc"], perd:["Le budget public. Aucun montant trouvé.","calc"], gagne:["Les classes moyennes.","calc"]},
+    {th:"i", court:"Revenus du capital", t:"Augmenter l'impôt à taux unique sur les dividendes et les intérêts", avis:["neutre","Ceux qui vivent de placements paieraient plus. Le nouveau taux n'est pas donné.","bertrand/f calc"], perd:["Les épargnants, surtout ceux qui ont de gros placements.","calc"], gagne:["Le budget public.","calc"]},
+    {th:"t", court:"Assurance chômage", t:"Faire des économies sur l'assurance chômage, sans détail", avis:["grave","Des chômeurs toucheraient moins, ou moins longtemps. La règle choisie n'est pas donnée.","bertrand/v calc"], perd:["Les personnes sans emploi.","calc"], gagne:["Le budget public.","calc"]},
+    {th:"s", court:"Budget de la santé", t:"Ne pas faire d'économies sur la santé et voter un budget sur plusieurs années", avis:["neutre","Les hôpitaux sauraient sur quoi compter. Les économies porteraient sur d'autres dépenses. Le montant n'est pas donné.","bertrand/s calc"], perd:["Les retraités ou les chômeurs, si l'effort se reporte sur eux.","calc"], gagne:["Les malades et les soignants.","calc"]},
+    {th:"e", court:"Incendies", t:"Mieux prévenir les feux : débroussaillage, drones et surveillance des forêts", avis:["neutre","Un feu serait repéré plus tôt. Il faudrait payer le matériel et l'entretien. Le coût n'est pas donné.","bertrand/e calc"], perd:["Le budget public et les propriétaires de terrains à entretenir.","calc"], gagne:["Les habitants, les pompiers et les forêts.","calc"]},
+    {th:"e", court:"Voiture électrique", t:"Ne pas créer de taxe sur les voitures électriques", avis:["neutre","Rouler à l'électrique resterait moins taxé que rouler à l'essence. L'État perdra des recettes quand les voitures à essence disparaîtront.","bertrand/f calc"], perd:["Le budget public, à long terme.","calc"], gagne:["Ceux qui ont une voiture électrique.","calc"]},
+    {th:"m", court:"Frontière avec le Royaume-Uni", t:"Mettre fin aux accords du Touquet, qui placent en France les contrôles vers l'Angleterre", avis:["neutre","Les contrôles britanniques ne se feraient plus à Calais. Les personnes bloquées sur la côte pourraient tenter leur demande de l'autre côté.","bertrand/m calc"], perd:["Le Royaume-Uni, qui devrait contrôler chez lui.","calc"], gagne:["Les habitants du Calaisis.","calc"]},
+    {th:"l", court:"Rôle des régions", t:"Confier le logement et la santé aux régions", avis:["neutre","Les choix seraient plus proches du terrain. Les aides et les services pourraient changer d'une région à l'autre.","bertrand/w calc"], perd:["Les habitants des régions les moins riches, sans compensation.","calc"], gagne:["Les habitants des régions qui agissent vite.","calc"]},
+    {th:"c", court:"Bourses", t:"Changer les bourses pour aider davantage les classes moyennes", avis:["neutre","Plus d'étudiants pourraient en recevoir une. Le nouveau calcul n'est pas donné.","bertrand/c calc"], perd:["Le budget public, ou les boursiers actuels si l'argent est partagé.","calc"], gagne:["Les étudiants juste au-dessus des limites actuelles.","calc"]},
+    {th:"c", court:"Culture à l'école", t:"Garantir à chaque élève une rencontre avec une œuvre ou un spectacle", avis:["neutre","Un enfant irait au spectacle même si ses parents n'en ont pas les moyens. Le coût n'est pas donné.","bertrand/c calc"], perd:["Le budget public.","calc"], gagne:["Les élèves, surtout loin des grandes villes.","calc"]},
+    {th:"p", court:"Pouvoir local", t:"Laisser les communes, départements et régions gérer la vie quotidienne", avis:["neutre","L'État garderait la justice, la sécurité et la défense. Les règles pourraient varier selon le territoire.","bertrand/w calc"], perd:["Les habitants des territoires pauvres, sans partage de l'argent.","calc"], gagne:["Les élus locaux, plus libres de décider.","calc"]},
+    {th:"j", court:"Élus agressés", t:"Punir plus fort les agressions contre les maires et les élus", avis:["neutre","Un maire menacé serait mieux protégé par la loi. L'effet dépend du temps pour juger ces affaires.","bertrand/p calc"], perd:["Les auteurs de menaces et de violences.","calc"], gagne:["Les élus locaux.","calc"]},
+    {th:"n", court:"Déficit", t:"Faire voter les Français sur une règle qui limite le déficit", avis:["neutre","L'État serait obligé de dépenser moins ou de prélever plus. En cas de crise, il aurait moins de liberté.","bertrand/v calc"], perd:["Ceux qui dépendent des services publics, en période de crise.","calc"], gagne:["Ceux qui rembourseront la dette plus tard.","calc"]},
+    {th:"n", court:"Élus locaux", t:"Remplacer les élus du département et de la région par un seul élu", avis:["neutre","Il y aurait moins d'élus. Chacun suivrait plus de sujets, sur un territoire plus grand.","bertrand/i calc"], perd:["Les petits partis et les zones peu peuplées.","calc"], gagne:["Ceux qui veulent des institutions plus simples.","calc"]},
+    {th:"u", court:"Mercosur", t:"Demander à la justice européenne d'examiner l'accord avec le Mercosur", avis:["neutre","L'accord serait retardé ou annulé si les juges le trouvent illégal. Son contenu ne changerait pas sinon.","bertrand/a calc"], perd:["Les entreprises qui vendent en Amérique du Sud.","calc"], gagne:["Les éleveurs, le temps de l'examen.","calc"]},
+    {th:"h", court:"Culture", t:"Donner 1 % du budget de l'État à la culture en 2032", avis:["neutre","Les musées, les théâtres et les festivals auraient un budget plus sûr. D'autres dépenses devraient baisser.","bertrand/k calc"], perd:["D'autres services, selon les choix faits.","calc"], gagne:["Les artistes, les lieux de culture et leur public.","calc"]}
+  ],
+  cout:[["Il annonce 20 milliards d'euros de dépenses en moins chaque année pendant cinq ans. Chiffre du candidat, non vérifié.","bertrand/v"],
+    ["Ses propositions sont encore peu nombreuses et peu chiffrées.","bertrand/v"],
+    ["Programme complet : non chiffré par un organisme indépendant.","bertrand/f"]],
+  verif:[],
+  fait:[["Même sens","Octobre 2007 : ministre du Travail, il défend l'allongement de la durée de cotisation à la SNCF, à EDF et dans d'autres entreprises publiques. Il veut encore reculer l'âge de départ.","vpBer"],
+    ["Même sens","Janvier 2012 : le gouvernement dont il est ministre crée un jour d'arrêt maladie non payé pour les agents publics. Il veut aujourd'hui la même règle que dans le privé.","insCar"],
+    ["Même sens","Depuis 2016 : sa région verse 20 € par mois à des salariés qui vont travailler en voiture loin de chez eux. Il veut aider ceux qui en ont besoin pour travailler.","ldBer"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen en cours et aucun procès à venir dans notre recherche du 25 décembre 2026. Il a été relaxé dans une affaire de diffamation, décision confirmée en 2014.","mrBer"]]
+},
+retailleau:{
+  site:"retaL", role:["Ministre de l'Intérieur de septembre 2024 à octobre 2025, sénateur de Vendée depuis 2004.","wRet"],
+  mots:{
+    "capi/0":{t:"Remplacer 25 à 30 % de la retraite des jeunes par de l'épargne, sans dire si elle est obligatoire"},
+    "fortune/2":{t:"Faire des économies plutôt que créer un nouvel impôt"},
+    "salaires/1":null,
+    "arrets/2":{t:"Réexaminer les arrêts longs et surveiller les médecins qui en donnent beaucoup"},
+    "voiture/1":{t:"Supprimer les zones interdites aux voitures polluantes (ZFE)"},
+    "asile/1":{t:"Envoyer dans des centres hors d'Europe des personnes sans droit de rester", avis:["grave","Des personnes seraient enfermées dans un pays qu'elles ne connaissent pas. Leurs droits dépendraient de ce pays.","retailleau/m calc"], perd:["Les personnes refusées en France, dont des familles.","calc"], gagne:["Ceux qui veulent plus de départs.","calc"]},
+    "entrees/1":{t:"Réduire fortement l'immigration, par référendum", avis:["grave","Des familles séparées, des étudiants et des travailleurs seraient refusés plus souvent. Le nombre d'arrivées n'est pas précisé. Les Français voteraient sur la loi.","retailleau/m calc"], perd:["Les étrangers qui veulent venir étudier, travailler ou rejoindre leur famille.","calc"], gagne:["Ceux qui veulent moins d'arrivées.","calc"]},
+    "hlm/3":null, "hlm/1":{t:"Donner les HLM d'abord à ceux qui travaillent, avec l'accord du maire"},
+    "republique/2":{t:"Changer plusieurs articles de la Constitution par référendum dès la fin de 2027", avis:["neutre","Le texte toucherait la justice, l'immigration et l'Europe. Les Français voteraient sur l'ensemble en une fois.","retailleau/i calc"], perd:["Ceux qui approuvent une partie du texte, mais pas tout.","calc"], gagne:["Les électeurs, qui auraient le dernier mot.","calc"]},
+    "gaza/1":{t:"Juger que reconnaître la Palestine est une erreur, sans vouloir revenir dessus"},
+    "mourir/1":{t:"Faire le bilan de l'aide à mourir après un an, puis peut-être un référendum", avis:["neutre","Le droit resterait ouvert au moins un an. Il pourrait ensuite être gardé, changé ou supprimé.","calc"], perd:["Les malades, qui ne savent pas si ce droit durera.","calc"], gagne:["Ceux qui veulent juger la loi sur ses résultats.","calc"]},
+    "service/0":{t:"Un service pour les jeunes : « plutôt oui », sans détail", avis:["neutre","S'il est obligatoire, les jeunes devraient arrêter quelques mois leurs études ou leur travail. Ni la durée ni le coût ne sont donnés.","calc"]}
+  },
+  plus:[
+    {th:"i", court:"Économies", t:"Faire 197 milliards d'euros d'économies d'ici 2032", avis:["neutre","96 milliards viendraient de l'État et 91 milliards de la santé, des retraites et des aides. Qui perdrait quoi n'est pas entièrement donné.","retailleau/v calc"], perd:["Ceux qui dépendent des aides et des services publics.","calc"], gagne:["Le budget public, avec un déficit visé sous 3 %.","retailleau/v"]},
+    {th:"a", court:"Salaire net", t:"Rendre 30 milliards d'euros par an aux salariés et aux entreprises", avis:["neutre","Il annonce environ 500 € par an pour un salarié. Cet argent viendrait surtout de la baisse des aides sociales et du chômage.","retailleau/v calc"], perd:["Les chômeurs et ceux qui touchent les aides réduites.","calc"], gagne:["Les salariés et les entreprises.","calc"]},
+    {th:"a", court:"Revenu familial", t:"Verser 240 € par mois et par enfant, seulement si un parent travaille et vit en règle en France", avis:["grave","Cette aide en remplacerait douze. Des enfants dont les parents ne travaillent pas perdraient ce soutien.","retailleau/g calc"], perd:["Les familles sans emploi, déjà parmi les plus pauvres.","calc"], gagne:["Les familles qui travaillent, surtout avec un seul enfant.","calc"]},
+    {th:"s", court:"Médecins et ordinateurs", t:"Créer des intelligences artificielles françaises pour aider les médecins", avis:["neutre","Un médecin pourrait gagner du temps. Il faudrait protéger les données de santé des patients.","retailleau/s calc"], perd:["Les patients, si leurs données sont mal protégées.","calc"], gagne:["Les médecins et leurs malades, avec plus de temps de soin.","calc"]},
+    {th:"e", court:"Précaution", t:"Retirer de la Constitution le principe qui oblige à la prudence face à un risque grave", avis:["grave","Un juge aurait moins de moyens pour bloquer un produit dangereux quand la science hésite encore. La santé et la nature perdraient une protection.","retailleau/e calc"], perd:["Les habitants et les travailleurs exposés à un risque mal connu.","calc"], gagne:["Les entreprises, qui innoveraient avec moins de contraintes.","calc"]},
+    {th:"m", court:"Hébergement d'urgence", t:"Réserver l'hébergement d'urgence aux personnes en règle", avis:["grave","Des personnes sans papiers dormiraient dehors, y compris des familles avec enfants.","retailleau/m calc"], perd:["Les personnes sans papiers et leurs enfants.","calc"], gagne:["Les autres personnes à la rue, avec plus de places.","calc"]},
+    {th:"c", court:"Salaire des professeurs", t:"Augmenter les professeurs de 135 à 300 € net par mois", avis:["neutre","Le métier attirerait davantage. L'argent viendrait des postes supprimés, car il y a moins d'élèves.","retailleau/c calc"], perd:["Les élèves, qui n'auraient pas de classes plus petites.","calc"], gagne:["Les professeurs, surtout en milieu de carrière.","calc"]},
+    {th:"p", court:"Agents publics", t:"Faire travailler les agents publics 1 623 heures par an et ne plus payer trois jours par arrêt maladie", avis:["grave","Un agent malade perdrait deux jours de plus par arrêt, environ 100 € au Smic. Il travaillerait 16 heures de plus par an.","retailleau/w calc"], perd:["Des millions d'agents : aides-soignantes, agents de cantine, enseignants.","calc"], gagne:["Le budget public.","calc"]},
+    {th:"j", court:"Protection des enfants", t:"Contrôler en continu tous les adultes qui travaillent avec des enfants", avis:["neutre","Un adulte condamné ne pourrait plus travailler auprès d'enfants. Il faudrait des fichiers à jour et des contrôles réguliers.","retailleau/p calc"], perd:["Les clubs et les associations, avec plus de démarches.","calc"], gagne:["Les enfants et leurs parents.","calc"]},
+    {th:"u", court:"Frontières en Europe", t:"Réserver la libre circulation en Europe aux Européens", avis:["neutre","Un étranger installé en règle dans un autre pays d'Europe ne pourrait plus venir librement. L'accord des autres pays serait nécessaire.","retailleau/u calc"], perd:["Les étrangers en règle qui voyagent ou travaillent près d'une frontière.","calc"], gagne:["Ceux qui veulent plus de contrôles.","calc"]}
+  ],
+  cout:[["Il annonce 197 milliards d'euros d'économies d'ici 2032 : 96 sur l'État, 91 sur la santé, les retraites et les aides, 10 sur les communes, départements et régions. Chiffres de campagne, non vérifiés.","retailleau/v"],
+    ["400 000 départs à la retraite non remplacés rapporteraient 25 milliards d'euros, selon lui.","retailleau/w"],
+    ["Programme complet : non chiffré par un organisme indépendant.","retailleau/f"]],
+  verif:[["heures/0","Chiffre faux","« 30 minutes de plus par jour » donneraient « 2 mois de salaire en plus dans une année », le 2 décembre 2026.","C'est environ 7 % de travail en plus, soit un peu plus d'un mois de salaire avec la majoration.","acRet"],
+    ["m","Chiffre faux","« J'ai fait reculer les régularisations de 30 % », le 2 décembre 2026.","Elles ont baissé de 10,1 % en 2025 : 28 610, contre 31 250 en 2024.","acRet"],
+    ["energie/1","Chiffre faux","Passer de 57 à 43 % d'énergies fossiles en dix ans, ce serait aller deux fois plus vite que prévu, le 2 décembre 2026.","Le plan officiel de février 2026 prévoit déjà 40 % en 2030 et 29 % en 2035. Son objectif est donc plus lent.","acRet"]],
+  fait:[["Même sens","Mars 2023 : vote pour le départ à la retraite à 64 ans. Il propose aujourd'hui 65 ans.","s2022-233"],
+    ["Même sens","Juillet 2023 : vote pour la loi qui demande au moins 15 heures d'activité par semaine à des personnes au RSA.","s2022-330"],
+    ["Même sens","Décembre 2023 : vote pour la loi immigration, qui retardait des aides pour les étrangers en règle. Le Conseil constitutionnel a refusé cet article en janvier 2024, pour une raison de procédure.","s2023-109 cc863"],
+    ["À nuancer","Janvier 2026 : vote pour l'aide à mourir, dans une version réécrite par le Sénat. Il promet un bilan, puis peut-être un référendum.","s2025-169"],
+    ["Sens contraire","Novembre 2023 : vote contre un texte qui facilitait le référendum demandé par des élus et des citoyens. Il promet aujourd'hui deux fois moins de signatures.","s2023-64"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026.","acJret"]]
+},
+lisnard:{
+  site:"lisProg", role:["Maire de Cannes depuis 2014, président de l'Association des maires de France depuis 2021. N'a jamais siégé au Parlement ni fait partie d'un gouvernement.","wLis"],
+  mots:{
+    "paie/2":null,
+    "voiture/1":{t:"Supprimer les zones interdites aux voitures polluantes (ZFE)"},
+    "pesticides/0":{t:"Supprimer les règles françaises plus strictes que celles de l'Europe sur les pesticides"},
+    "sol/2":{t:"Ne plus devenir français automatiquement à 18 ans quand on est né en France de parents étrangers", avis:["grave","Un jeune né et élevé en France devrait faire une demande. Sans elle, ou en cas de refus, il resterait étranger dans son pays de naissance.","lisnard/m calc"]},
+    "acheter/3":{t:"Rendre le crédit plus facile pour les jeunes qui travaillent", avis:["neutre","Des jeunes refusés aujourd'hui pourraient acheter. Ils risquent de s'endetter plus longtemps ou davantage.","calc"]},
+    "trains/1":{t:"Investir dans les routes et les trains des zones isolées"},
+    "execution/0":{t:"Ne plus aménager une peine dès le jugement et supprimer les réductions automatiques", avis:["neutre","Plus de condamnés iraient en cellule, et plus longtemps. Les prisons sont déjà pleines.","lisnard/p calc"]},
+    "mineurs/2":{t:"Placer de jeunes délinquants dans des internats fermés"},
+    "quotidien/1":{t:"Armer la police municipale dans les villes qui le veulent", avis:["neutre","Le choix resterait à chaque ville. Les agents devraient être formés, aux frais de la commune.","calc"], perd:["Les villes pauvres, qui ne peuvent pas payer.","calc"], gagne:["Les villes qui veulent une police plus équipée.","calc"]},
+    "quotidien/2":{t:"Mettre la moitié des policiers et gendarmes sur le terrain, contre 37 % aujourd'hui", avis:["neutre","Il y aurait plus de patrouilles sans embaucher autant. D'autres personnes devraient faire le travail de bureau.","calc"]},
+    "cameras/1":{t:"Utiliser des caméras et des logiciels pour prévenir les délits"},
+    "delais/1":{t:"Laisser les communes donner plus d'amendes"},
+    "republique/1":{t:"Pouvoir changer la Constitution par référendum, une fois la règle modifiée"},
+    "avenirue/1":{t:"Négocier un nouveau traité et faire voter les Français en cas de blocage avec l'Europe", avis:["neutre","La France essaierait d'abord de convaincre les autres pays. En cas d'échec, un vote déciderait de la suite.","lisnard/u calc"], perd:["Ceux que des règles européennes protègent, si elles disparaissent.","calc"], gagne:["Les électeurs, qui auraient le dernier mot.","calc"]},
+    "mercosur/1":{t:"Préférer des accords commerciaux limités à certains produits", avis:["neutre","Un secteur fragile, comme l'élevage, pourrait être laissé de côté. Les autres pays pourraient refuser.","lisnard/u calc"], perd:["Les entreprises qui comptent sur de grands accords.","calc"], gagne:["Les métiers exposés à la concurrence.","calc"]},
+    "gaza/1":{t:"Lier la paix à Gaza au désarmement du Hamas"},
+    "mourir/1":{t:"Critiquer la loi sur l'aide à mourir, sans promettre de la supprimer", avis:["neutre","Il juge cette loi mauvaise mais difficile à supprimer. Le droit actuel resterait sans doute en place.","calc"], perd:["Ceux qui attendent un choix clair.","calc"], gagne:["Les malades qui veulent garder ce droit.","calc"]},
+    "audio/0":{t:"Vendre certaines chaînes publiques, comme France 2"}
+  },
+  plus:[
+    {th:"r", court:"Minimum vieillesse", t:"Garantir au moins 1 000 € par mois aux retraités les plus pauvres", avis:["neutre","Ce montant est plus bas que l'aide actuelle, qui va jusqu'à 1 043,59 € par mois en 2026 pour une personne seule. Son texte ne porte pas de date.","lisnard/r aspa"], perd:["Les retraités très pauvres, si ce montant remplaçait vraiment l'actuel.","calc"], gagne:["Le budget public, dans ce cas.","calc"]},
+    {th:"i", court:"Économies", t:"Dépenser 200 milliards d'euros de moins, dont 80 milliards la première année", avis:["neutre","C'est un effort très rapide. Il passerait par moins d'agents, moins d'organismes publics et des aides sociales réunies. Le détail n'est pas complet.","lisnard/v calc"], perd:["Ceux qui dépendent des aides et des services publics.","calc"], gagne:["Les actifs, à qui 120 milliards seraient rendus, selon lui.","lisnard/v"]},
+    {th:"a", court:"Travail et aides", t:"Garantir 500 € d'écart par mois entre un emploi à temps plein et les aides", avis:["neutre","Le salaire net monterait par une baisse des cotisations. Le plafond des aides pourrait aussi les faire baisser. Le calcul n'est pas donné.","lisnard/t calc"], perd:["Ceux qui vivent des aides, si elles baissent.","calc"], gagne:["Les salariés les moins payés.","calc"]},
+    {th:"s", court:"Accès aux soins", t:"Aller directement chez un spécialiste ou un kiné, avec le même remboursement", avis:["neutre","Un malade gagnerait un rendez-vous. Les spécialistes, déjà difficiles à voir, pourraient être encore plus demandés.","lisnard/s calc"], perd:["Les malades graves, si les délais s'allongent. La Sécurité sociale, si les visites augmentent.","calc"], gagne:["Les malades sans médecin traitant.","calc"]},
+    {th:"e", court:"Précaution", t:"Retirer de la Constitution le principe qui oblige à la prudence face à un risque grave", avis:["grave","Un juge aurait moins de moyens pour bloquer un produit dangereux quand la science hésite encore. La santé et la nature perdraient une protection.","lisnard/e calc"], perd:["Les habitants et les travailleurs exposés à un risque mal connu.","calc"], gagne:["Les entreprises, qui innoveraient avec moins de contraintes.","calc"]},
+    {th:"m", court:"Nationalité retirée", t:"Pouvoir retirer la nationalité à des personnes devenues françaises récemment, en cas de crime", avis:["grave","Un condamné qui a deux nationalités pourrait perdre la française. Deux Français condamnés pour le même crime n'auraient pas la même peine.","lisnard/m calc"], perd:["Les condamnés qui ont une autre nationalité.","calc"], gagne:["Ceux qui veulent lier la nationalité au respect de la loi.","calc"]},
+    {th:"c", court:"Salaire des professeurs", t:"Augmenter les professeurs de 20 % en cinq ans, contre plus de présence à l'école", avis:["neutre","Le métier serait mieux payé, avec des contrats à la place du statut actuel pour les nouveaux. Aucun coût trouvé.","lisnard/c calc"], perd:["Les futurs professeurs, moins protégés.","calc"], gagne:["Les professeurs prêts à être plus présents, et leurs élèves.","calc"]},
+    {th:"c", court:"Choix de l'école", t:"Laisser chaque famille choisir son école, sans carte scolaire", avis:["neutre","Un élève ne serait plus lié à son quartier. Les écoles demandées devraient choisir, et les autres perdraient des élèves.","lisnard/c calc"], perd:["Les élèves des écoles que les familles quittent.","calc"], gagne:["Les familles qui savent et peuvent choisir.","calc"]},
+    {th:"p", court:"Organismes publics", t:"Supprimer la moitié des 1 200 organismes de l'État", avis:["neutre","Il y aurait moins de structures et d'agents. Certaines aident les malades, surveillent la pollution ou contrôlent le travail : leur rôle devrait être repris.","lisnard/w calc"], perd:["Les agents, et les usagers si une mission s'arrête.","calc"], gagne:["Le budget public. Les entreprises, avec moins de démarches.","calc"]},
+    {th:"p", court:"Départements et régions", t:"Réunir départements et régions en une cinquantaine de provinces", avis:["neutre","Il y aurait un seul niveau d'élus au lieu de deux. Certains services seraient plus loin des habitants.","lisnard/w calc"], perd:["Les habitants des villes qui perdraient des bureaux.","calc"], gagne:["Ceux qui veulent savoir qui décide de quoi.","calc"]},
+    {th:"j", court:"Syndicat de juges", t:"Interdire le Syndicat de la magistrature", loi:["Contraire à la Constitution : chacun peut défendre ses droits par le syndicat de son choix.","preamb"], avis:["neutre","Des juges perdraient le syndicat qu'ils ont choisi. Les autres syndicats de juges resteraient.","lisnard/p calc"], perd:["Les juges membres de ce syndicat.","calc"], gagne:["Ceux qui jugent ce syndicat trop politique.","calc"]}
+  ],
+  cout:[["Il annonce au moins 200 milliards d'euros de dépenses en moins, dont 120 milliards rendus aux actifs. Chiffres de campagne, non vérifiés.","lisnard/v"],
+    ["Entreprises : 40 milliards d'euros d'impôts en moins, après les baisses de dépenses, selon lui.","lisnard/f"],
+    ["Programme complet : non chiffré par un organisme indépendant.","lisnard/f"]],
+  verif:[["remb/2","Chiffre faux","Les Pays-Bas auraient « 48 milliards de moins de frais de gestion » pour la santé, le 10 décembre 2026.","Tous les frais de gestion de la santé en France, Sécu et mutuelles, font 16,9 milliards d'euros en 2024.","acLis"]],
+  fait:[["Même sens","De 2014 à 2025 : la dette de la ville de Cannes baisse de 27 %. La baisse avait commencé en 2009. Celle de l'agglomération, qu'il préside aussi, a presque quadruplé.","foLis"],
+    ["À nuancer","2020 à 2022 : Cannes dépasse son objectif de logements sociaux, avec 605 de plus. Il veut supprimer cette obligation nationale.","caLis"],
+    ["À nuancer","Cannes compte près de 19 % de logements sociaux. La loi en demande 25 %.","caLis"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026.","acJlis"]]
+},
+"dupont-aignan":{
+  site:"dlfSite", role:["Maire de Yerres de 1995 à 2017 et depuis 2026, député de l'Essonne de 1997 à 2024. N'a jamais fait partie d'un gouvernement.","wDup"],
+  mots:{
+    "capi/1":{t:"Placer 10 000 € à chaque naissance, bloqués jusqu'à la retraite", avis:["neutre","L'argent servirait dans plus de soixante ans. Il viendrait de la moitié de ce que la France verse en trop à l'Europe.","dupont-aignan/r calc"], perd:["Le budget public, dès maintenant.","calc"], gagne:["Les enfants à naître, riches ou pauvres.","calc"]},
+    "paie/3":null,
+    "rsa/1":{t:"Demander une journée de travail utile par semaine à ceux qui touchent le RSA"},
+    "precaires/1":{t:"Créer un contrat unique pour les jeunes et les chômeurs de longue durée", avis:["neutre","Le même contrat remplacerait CDD et CDI pour ces personnes. Le détail de leurs droits en cas de licenciement n'est pas donné.","dupont-aignan/t calc"], perd:["Ceux qui auraient eu un CDI, si le nouveau contrat protège moins.","calc"], gagne:["Ceux qui n'obtiennent que des CDD.","calc"]},
+    "deserts/1":{t:"Faire venir régulièrement des médecins des zones bien dotées", avis:["neutre","Des consultations ouvriraient vite là où il n'y a plus de médecin. Le malade ne verrait pas toujours la même personne.","dupont-aignan/s calc"], perd:["Les patients habituels, dont le médecin s'absente.","calc"], gagne:["Les habitants des zones sans médecin.","calc"]},
+    "hopital/1":{t:"Remplacer les agences régionales de santé par des directions dans chaque département", avis:["neutre","Les décisions seraient prises plus près. Sans lits ni soignants en plus, l'attente peut rester la même.","dupont-aignan/s calc"]},
+    "asile/0":{t:"N'accepter les demandes d'asile qu'aux frontières", loi:null, avis:["grave","Une personne menacée déjà entrée en France ne pourrait plus demander protection.","dupont-aignan/m calc"], perd:["Les personnes en danger, comme celles dont le pays bascule pendant leur séjour.","calc"], gagne:["Ceux qui veulent moins de demandes.","calc"]},
+    "entrees/2":{t:"Fixer un nombre d'étudiants étrangers par matière et par pays", avis:["neutre","Des étudiants seraient refusés une fois le nombre atteint. Ils devraient repartir après leurs études, sauf exception.","dupont-aignan/m calc"], perd:["Les étudiants étrangers et des universités.","calc"], gagne:["Ceux qui veulent moins d'arrivées.","calc"]},
+    "prive/2":{t:"Accepter les ouvertures de classes demandées par le privé"},
+    "trafic/3":{t:"Suspendre les aides sociales des familles de mineurs délinquants", avis:["grave","Toute la famille perdrait de l'argent pour l'acte d'un enfant. Des frères et sœurs paieraient pour ce qu'ils n'ont pas fait.","dupont-aignan/p calc"]},
+    "scrutin/1":{t:"Élire une partie des députés à la proportionnelle (idée de 2022)"},
+    "budgetue/0":{t:"Ne plus verser à l'Europe que ce que la France en reçoit, avant d'en sortir", loi:1, avis:["neutre","L'État garderait plusieurs milliards d'euros par an. L'Union pourrait couper des aides ou infliger des amendes.","dupont-aignan/u calc"]},
+    "otan/0":null, "otan/1":{t:"Quitter le commandement commun de l'Otan, puis l'alliance elle-même", avis:["neutre","Il a annoncé une sortie complète en septembre 2026. L'aide des autres pays en cas d'attaque ne serait alors plus promise.","dupont-aignan/o calc"], perd:["Les habitants, si la France devait se défendre avec moins d'alliés.","calc"], gagne:["Ceux qui veulent une armée indépendante des États-Unis.","calc"]},
+    "mourir/1":{t:"S'opposer à l'aide à mourir, sans promettre de la supprimer", avis:["neutre","Son choix, s'il était élu, n'est pas clair. Le droit actuel resterait tant qu'aucune loi ne le change.","calc"], perd:["Ceux qui attendent un choix clair.","calc"], gagne:["Ceux qui partagent son opposition.","calc"]}
+  },
+  plus:[
+    {th:"r", court:"Âge de départ", t:"Garder l'âge de départ et le nombre d'années de cotisation actuels", avis:["neutre","Rien ne changerait pour les futurs retraités. Sa page n'est plus à jour, et l'argent pour équilibrer les retraites n'est pas précisé.","dupont-aignan/r calc"], perd:["Ceux qui espèrent partir plus tôt.","calc"], gagne:["Ceux qui craignent de partir plus tard.","calc"]},
+    {th:"i", court:"Économies", t:"Faire 100 milliards d'euros d'économies et trouver 40 milliards de recettes", avis:["neutre","90 milliards paieraient des baisses d'impôts et des dépenses nouvelles. Une partie des économies repose sur la fraude et sur l'Europe, avec un résultat incertain.","dupont-aignan/v calc"], perd:["Les services et les aides réduits, selon les choix faits.","calc"], gagne:["Les ménages et les entreprises dont l'impôt baisse.","calc"]},
+    {th:"a", court:"Électricité", t:"Quitter le marché européen de l'électricité et diviser le prix par deux", avis:["neutre","Une facture de 100 € passerait à 50 €. Il faudrait l'accord de l'Europe ou en sortir, et EDF perdrait beaucoup de recettes.","dupont-aignan/n calc"], perd:["EDF et le budget public.","calc"], gagne:["Tous les ménages et les entreprises, si la baisse est tenue.","calc"]},
+    {th:"s", court:"Hôpital proche", t:"Garantir un hôpital à moins de 45 minutes de chez soi", avis:["neutre","Une urgence serait prise en charge plus vite. Il faut trouver assez de soignants pour chaque site.","dupont-aignan/s calc"], perd:["Les finances de la Sécurité sociale. Aucun coût trouvé.","calc"], gagne:["Les habitants des campagnes.","calc"]},
+    {th:"e", court:"Biodiversité", t:"Supprimer l'office public qui protège la nature", avis:["neutre","Ses agents rejoindraient les préfectures. Les contrôles sur l'eau, la chasse et les pollutions pourraient être moins indépendants.","dupont-aignan/e calc"], perd:["Les rivières et les espèces, si les contrôles baissent.","calc"], gagne:["Les agriculteurs et les chasseurs, moins contrôlés.","calc"]},
+    {th:"m", court:"Étrangers condamnés", t:"Expulser automatiquement tout étranger condamné à de la prison ferme", avis:["grave","Le juge ne regarderait plus la situation de chacun. Une personne arrivée enfant pourrait être séparée de sa famille, même après une peine courte.","dupont-aignan/m calc"], perd:["Les étrangers condamnés, leur conjoint et leurs enfants.","calc"], gagne:["Ceux qui veulent plus de départs.","calc"]},
+    {th:"l", court:"Construction", t:"Construire 400 000 logements par an", avis:["neutre","Plus de logements seraient disponibles. Il veut aussi lever des limites sur la construction dans les champs et les bois.","dupont-aignan/l calc"], perd:["Les terres agricoles et naturelles.","calc"], gagne:["Ceux qui cherchent un logement, et le bâtiment.","calc"]},
+    {th:"c", court:"Allocations et absences", t:"Verser les allocations familiales seulement si l'enfant va à l'école", avis:["grave","Une famille en difficulté perdrait de l'argent quand un enfant manque l'école. Ses frères et sœurs aussi en souffriraient.","dupont-aignan/c calc"], perd:["Les familles pauvres dont un enfant ne va plus en cours.","calc"], gagne:["Les élèves, si la menace les fait revenir en classe.","calc"]},
+    {th:"c", court:"Salaire des professeurs", t:"Augmenter les professeurs de 15 % en quatre ans", avis:["neutre","Le métier attirerait davantage. Aucun coût trouvé.","dupont-aignan/c calc"], perd:["Le budget public.","calc"], gagne:["Les professeurs. Les élèves, si moins de cours sont perdus.","calc"]},
+    {th:"p", court:"Fraude sociale", t:"Trouver 20 milliards d'euros en luttant contre la fraude aux aides sociales", avis:["neutre","Il y aurait plus de contrôles. Cette somme dépasse toute la fraude sociale estimée, qui vient surtout d'employeurs.","dupont-aignan/w hcfips"], perd:["Les fraudeurs. Des allocataires honnêtes, si une erreur bloque leur dossier.","calc"], gagne:["La Sécurité sociale, pour la part retrouvée.","calc"]},
+    {th:"j", court:"Peine de mort", t:"Faire voter les Français sur le retour de la peine de mort pour les meurtriers d'enfants", avis:["grave","Si le oui l'emportait, l'État pourrait tuer un condamné. Une erreur de justice ne pourrait plus être réparée.","dupont-aignan/p calc"], perd:["Les condamnés, dont d'éventuels innocents.","calc"], gagne:["Ceux qui veulent cette peine. Les électeurs, consultés.","calc"]},
+    {th:"n", court:"Vote blanc", t:"Refaire l'élection si le vote blanc arrive en tête, sans les mêmes candidats", avis:["neutre","Un électeur pourrait refuser tous les choix proposés. Une élection pourrait durer plus longtemps.","dupont-aignan/i calc"], perd:["Les candidats rejetés.","calc"], gagne:["Les électeurs qui ne se sentent représentés par personne.","calc"]}
+  ],
+  cout:[["Il annonce 100 milliards d'euros d'économies et 40 milliards de recettes, pour payer 90 milliards de baisses d'impôts et de dépenses. Chiffres de campagne, non vérifiés.","dupont-aignan/v"],
+    ["Fraude sociale : il en attend 20 milliards d'euros. Le total de cette fraude est estimé à environ 14 milliards, dont 2 milliards repérés en 2024.","dupont-aignan/w hcfips"],
+    ["Programme complet : non chiffré par un organisme indépendant.","dupont-aignan/f"]],
+  verif:[["Fraude sociale","Chiffre faux","La lutte contre la fraude sociale permettrait « d'économiser 20 milliards d'euros », selon son projet.","Toute la fraude sociale est estimée à environ 14 milliards. Un peu plus de la moitié vient d'employeurs qui ne paient pas leurs cotisations.","hcfips"]],
+  fait:[["Même sens","Mars 2023 : vote pour renverser le gouvernement après la réforme des retraites à 64 ans.","v1240"],
+    ["Même sens","Juillet 2019 : vote contre l'accord commercial avec le Canada. Il veut rompre ce type d'accords.","v2059"],
+    ["À nuancer","Octobre 2017 : vote contre le budget qui supprime l'impôt sur la fortune. Il veut un impôt sur les très grandes fortunes, sans la résidence principale.","v184"],
+    ["À nuancer","Décembre 2023 : abstention sur la loi immigration, qui durcissait déjà plusieurs règles.","v3213"],
+    ["Sens contraire","Octobre 2023 : vote contre la loi qui demande des heures d'activité aux personnes au RSA. Il propose aujourd'hui une journée par semaine.","v2717"]],
+  justice:[["Rien trouvé","Aucune condamnation, aucune mise en examen et aucun procès à venir dans les sources consultées, au 9 novembre 2026. Il a été relaxé en 2018 dans une affaire de propos publics.","acJdup"]]
+},
+zemmour:{
+  site:"zemP", role:["Ancien journaliste, candidat en 2022 avec 7,07 % des voix. N'a jamais été élu ni fait partie d'un gouvernement.","wZem"],
+  mots:{
+    "capi/1":{t:"Ajouter une part d'épargne à la retraite, sans précision"},
+    "voiture/1":{t:"Vendre encore des voitures à essence après 2035", avis:["grave","L'air des villes et le climat s'amélioreraient moins vite, car des voitures à essence resteraient en vente.","calc"], gagne:["Les acheteurs qui trouvent l'électrique trop cher ou peu pratique.","calc"]},
+    "animaux/3":{t:"Refuser de nouvelles règles européennes sur le bien-être des animaux", avis:["neutre","Les conditions de vie des animaux d'élevage resteraient celles d'aujourd'hui. Les éleveurs n'auraient pas de nouveaux travaux à payer.","calc"], perd:["Les animaux, qui ne seraient pas mieux protégés.","calc"], gagne:["Les éleveurs, avec moins de frais.","calc"]},
+    "ukraine/3":{t:"Faire de la France un intermédiaire entre l'Ukraine et la Russie", avis:["neutre","La France pousserait à un accord. Son choix sur les armes et l'argent donnés à l'Ukraine n'est pas précisé ici.","zemmour/o calc"], perd:["L'Ukraine, si l'accord lui est défavorable.","calc"], gagne:["Les civils des deux pays, si les combats s'arrêtent.","calc"]},
+    "armee/0":{t:"Porter le budget des armées à 70 milliards d'euros en 2030 (idée de 2022)"},
+    "service/1":{t:"Créer un service militaire volontaire pour 10 000 jeunes (idée de 2022)", avis:["neutre","10 000 jeunes volontaires seraient formés par l'armée. Aucun jeune ne serait obligé d'arrêter ses études.","calc"], perd:["Le budget public. Aucun coût trouvé.","calc"], gagne:["Les volontaires, surtout sans diplôme ni emploi.","calc"]},
+    "ric/2":{t:"Utiliser plus souvent le référendum, à l'initiative du président (idée de 2022)"}
+  },
+  plus:[
+    {th:"i", court:"Économies", t:"Dépenser 100 milliards d'euros de moins par an", avis:["neutre","Il vise surtout les aides aux étrangers, l'aide aux pays pauvres, les organismes publics et les énergies renouvelables. Le détail connu couvre 80 milliards.","zemmour/v calc"], perd:["Les étrangers en règle, et les usagers des services supprimés.","calc"], gagne:["Ceux dont l'impôt ou les cotisations baissent.","calc"]},
+    {th:"t", court:"France Travail", t:"Supprimer France Travail et plusieurs organismes publics", avis:["grave","Le service qui paie et accompagne les chômeurs disparaîtrait. Ce qui le remplacerait n'est pas dit.","zemmour/w calc"], perd:["Les personnes sans emploi, et les agents.","calc"], gagne:["Le budget public : 8 à 12 milliards d'euros pour l'ensemble, selon son parti.","zemmour/w"]},
+    {th:"s", court:"Médicaments", t:"Fabriquer de nouveau en France les médicaments essentiels", avis:["neutre","Il y aurait moins de risques de manquer d'un traitement. Produire ici coûte souvent plus cher.","zemmour/s calc"], perd:["La Sécurité sociale, si les prix montent.","calc"], gagne:["Les malades qui ne trouvent pas leur médicament.","calc"]},
+    {th:"m", court:"Référendum", t:"Faire voter les Français sur l'immigration", avis:["neutre","Les électeurs auraient le dernier mot. La question exacte n'est pas donnée.","zemmour/m calc"], perd:["Ceux qui craignent une question trop simple.","calc"], gagne:["Les électeurs, consultés directement.","calc"]},
+    {th:"m", court:"Nationalité retirée", t:"Retirer la nationalité française aux condamnés qui ont une autre nationalité", avis:["grave","Une personne née française pourrait perdre ce statut, même pour un délit. Deux Français n'auraient plus les mêmes droits devant la même faute.","zemmour/p calc"], perd:["Des millions de Français à deux nationalités, moins protégés que les autres.","calc"], gagne:["Ceux qui veulent plus de départs.","calc"]},
+    {th:"c", court:"Français et maths", t:"Donner plus d'heures de français et de mathématiques", avis:["neutre","Les élèves s'exerceraient davantage. D'autres matières auraient moins de place, sauf si la semaine s'allonge.","zemmour/c calc"], perd:["Les arts, le sport ou les langues, selon les choix faits.","calc"], gagne:["Les élèves en difficulté dans ces matières.","calc"]},
+    {th:"p", court:"Quartiers pauvres", t:"Arrêter l'argent public pour la politique de la Ville", avis:["grave","Les quartiers les plus pauvres perdraient de l'argent pour les associations, l'aide aux élèves et les rénovations.","zemmour/w calc"], perd:["Les habitants de ces quartiers, surtout les enfants.","calc"], gagne:["Le budget public : 8 milliards d'euros, selon son parti. Chiffre non vérifié.","zemmour/w"]},
+    {th:"j", court:"Parents", t:"Faire payer aux parents les dégâts commis par leurs enfants", avis:["neutre","Un huissier pourrait réclamer l'argent. Les parents sont déjà responsables des dégâts d'un enfant mineur, mais ne paient pas toujours.","zemmour/p calc"], perd:["Les parents pauvres, qui s'endetteraient.","calc"], gagne:["Les victimes des dégâts.","calc"]},
+    {th:"u", court:"Commerce", t:"Protéger l'Europe par des taxes sur les produits importés", avis:["neutre","Les usines européennes auraient moins de concurrence. Les produits importés coûteraient plus cher, et d'autres pays pourraient répondre.","zemmour/u calc"], perd:["Les acheteurs modestes, et les entreprises qui vendent hors d'Europe.","calc"], gagne:["Les usines et les agriculteurs européens.","calc"]}
+  ],
+  cout:[["Il annonce 100 milliards d'euros de dépenses en moins par an. Son parti en détaille 80 milliards. Chiffres non vérifiés.","zemmour/v"],
+    ["15 à 20 milliards viendraient d'aides réservées aux Français, ce que la Constitution ne permet pas aujourd'hui.","zemmour/v zemmour/m rip24"],
+    ["Programme complet : non chiffré par un organisme indépendant.","zemmour/f"]],
+  verif:[["r","Chiffre faux","« Un tiers des retraités touche le minimum vieillesse », le 10 novembre 2026.","Environ 4 % : 723 000 personnes, sur plus de 17 millions de retraités.","acZem"],
+    ["s","Chiffre faux","« 50 % des dépenses de la Sécurité sociale » iraient à la dernière année de vie, le 10 novembre 2026.","C'est un peu plus de 10 % des dépenses de l'assurance maladie, selon un rapport de 2013.","acZem"],
+    ["c","Chiffre faux","« Emmanuel Macron a doublé les budgets de l'Éducation nationale », le 18 octobre 2026.","Ils ont augmenté d'environ 30 % depuis 2017, selon le Sénat.","acZem"]],
+  fait:[["Aucun vote","Il n'a jamais été élu. Il n'y a donc pas de vote à comparer avec ses promesses.","wZem"],
+    ["Candidatures","Présidentielle de 2022 : 7,07 % des voix. Il est aussi battu aux élections législatives de juin 2022.","wZem"]],
+  justice:[["Condamnation définitive","Propos sur les mineurs étrangers isolés, en 2020 : 10 000 € d'amende pour provocation à la haine et injure. La Cour de cassation a rejeté son recours le 2 décembre 2025.","fiZem acJzem"],
+    ["Condamnation définitive","Propos sur les musulmans, en 2016 : amende pour provocation à la haine, définitive depuis septembre 2019. La Cour européenne des droits de l'homme lui a donné tort en 2022.","cedhZem acJzem"],
+    ["Condamnations définitives","Deux diffamations : 1 000 € d'amende envers un avocat, définitive en décembre 2025, et 1 500 € avec sursis envers un institut de recherche, définitive en janvier 2026.","lmdZem inedZem"],
+    ["Condamnation non définitive, recours annoncé","Propos sur le maréchal Pétain et les Juifs, en 2019 : 10 000 € d'amende, cour d'appel de Paris, 2 avril 2025. Il avait d'abord été relaxé deux fois. Issue du recours non trouvée.","rtsZem acJzem"]]
+}
+};
+Object.assign(SRC, {
+  melSite:["Programme de Jean-Luc Mélenchon","https://melenchon2027.fr/programme/"], lpSite:["Site de campagne de Marine Le Pen","https://marinelepen.com/"],
+  wMel:["Wikipédia, Jean-Luc Mélenchon","https://fr.wikipedia.org/wiki/Jean-Luc_M%C3%A9lenchon"], wAtt:["Wikipédia, Gabriel Attal","https://fr.wikipedia.org/wiki/Gabriel_Attal"], wLp:["Wikipédia, Marine Le Pen","https://fr.wikipedia.org/wiki/Marine_Le_Pen"],
+  lcpLfi:["LCP, le budget 2027 de La France insoumise, octobre 2026","https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"],
+  imNfp:["Institut Montaigne, chiffrage du Nouveau Front populaire, juin 2024","https://www.institutmontaigne.org/legislatives-2024/nouveau-front-populaire/synthese"], imRn:["Institut Montaigne, chiffrage du Rassemblement national, juin 2024","https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/synthese"],
+  bour24:["Boursorama, le coût d'un retour en arrière sur les retraites, juillet 2024","https://www.boursorama.com/actualite-economique/actualites/legislatives-2024-combien-couterait-une-abrogation-de-la-reforme-des-retraites-bceb2b166bab0ce42fbfe088756f6f4d"],
+  acMel:["Au crible 2027, déclarations de Jean-Luc Mélenchon","https://aucrible2027.com/candidat/jean-luc-melenchon/declarations/"], acAtt:["Au crible 2027, déclarations de Gabriel Attal","https://aucrible2027.com/candidat/gabriel-attal/declarations/"], acLp:["Au crible 2027, déclarations de Marine Le Pen","https://aucrible2027.com/candidat/marine-le-pen/declarations/"],
+  acDvA:["Au crible 2027, Gabriel Attal : dit et voté","https://aucrible2027.com/dit-et-vote/gabriel-attal/"], acDvL:["Au crible 2027, Marine Le Pen : dit et voté","https://aucrible2027.com/dit-et-vote/marine-le-pen/"],
+  vpR14:["Vie publique, loi de 2014 sur les retraites","https://www.vie-publique.fr/loi/20697-retraites-avenir-et-justice-du-systeme-de-retraites-reforme"], vpRet:["Vie publique, les réformes des retraites de 1982 à 2023","https://www.vie-publique.fr/eclairage/19237-les-reformes-des-regimes-de-retraite-de-1982-2023-chronologie"],
+  fipD:["Fipeco, les dépenses publiques de 1975 à 2025","https://fipeco.fr/commentaire/Les%20d%C3%A9penses%20publiques%20en%20France%20de%201975%20%C3%A0%202025"],
+  ccElec:["Cour des comptes, recettes fiscales de 2024","https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Recettes-fiscales.pdf"], anEns:["Assemblée nationale, rapport sur le budget 2024 de l'enseignement scolaire","https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L16B1745-tIII-a24.html"],
+  vpAtt:["Vie publique, Gabriel Attal sur la réforme des retraites, janvier 2023","https://www.vie-publique.fr/discours/287978-gabriel-attal-24012023-reforme-des-retraites"], psCho:["Public Sénat, la suspension de la réforme du chômage, juillet 2024","https://www.publicsenat.fr/actualites/politique/pourquoi-le-gouvernement-a-suspendu-la-reforme-de-lassurance-chomage"],
+  attBrut:["Site de Gabriel Attal, « droit au brut », décembre 2026","https://attalpresident.fr/programme/mesures/droit-au-brut"], surHlm:["Les Surligneurs, HLM et immigration","https://lessurligneurs.eu/hlm-les-logements-sociaux-sont-ils-accapares-par-les-immigres/"],
+  cc863:["Conseil constitutionnel, décision du 25 janvier 2024 sur la loi immigration","https://www.conseil-constitutionnel.fr/decision/2024/2023863DC.htm"],
+  fiMel:["franceinfo, condamnation de Jean-Luc Mélenchon, décembre 2019","https://www.franceinfo.fr/politique/melenchon/perquisition-mouvementee-a-la-france-insoumise-jean-luc-melenchon-condamne-a-trois-mois-de-prison-avec-sursis-et-8000-euros-d-amende_3737089.html"], psMel:["Public Sénat, la même décision, décembre 2019","https://www.publicsenat.fr/actualites/non-classe/melenchon-condamne-a-trois-mois-avec-sursis-pour-la-perquisition-houleuse-a-lfi"],
+  fiRf:["franceinfo, condamnation envers Radio France, janvier 2022","https://www.franceinfo.fr/politique/la-france-insoumise/jean-luc-melenchon-condamne-pour-injure-publique-et-diffamation-envers-radio-france_4912699.html"],
+  tlLp:["Toute l'Europe, le jugement en appel de Marine Le Pen, juillet 2026","https://www.touteleurope.eu/vie-politique-des-etats-membres/proces-des-assistants-du-rn-marine-le-pen-condamnee-en-appel-mais-eligible-a-l-election-presidentielle-2027/"], fiLp:["franceinfo, le recours en cassation de Marine Le Pen, décembre 2026","https://www.franceinfo.fr/politique/front-national/affaire-des-assistants-fn-au-parlement-europeen/marine-le-pen-ne-voit-aucune-raison-pour-l-instant-de-retirer-son-pourvoi-en-cassation_8335329.html"], f24Lp:["France 24, la date de la décision de la Cour de cassation, décembre 2026","https://www.france24.com/fr/france/20261215-affaire-des-assistants-parlementaires-du-fn-d%C3%A9cision-de-la-cour-de-cassation-en-fin-d-apr%C3%A8s-midi"],
+  acJus:["Au crible 2027, Gabriel Attal et la justice, novembre 2026","https://aucrible2027.com/candidat/gabriel-attal/justice/"],
+  wArt:["Wikipédia, Nathalie Arthaud","https://fr.wikipedia.org/wiki/Nathalie_Arthaud"],
+  wBer:["Wikipédia, Xavier Bertrand","https://fr.wikipedia.org/wiki/Xavier_Bertrand"],
+  wRou:["Wikipédia, Fabien Roussel","https://fr.wikipedia.org/wiki/Fabien_Roussel"],
+  wGlu:["Wikipédia, Raphaël Glucksmann","https://fr.wikipedia.org/wiki/Rapha%C3%ABl_Glucksmann"],
+  wPhi:["Wikipédia, Édouard Philippe","https://fr.wikipedia.org/wiki/%C3%89douard_Philippe"],
+  wVil:["Wikipédia, Dominique de Villepin","https://fr.wikipedia.org/wiki/Dominique_de_Villepin"],
+  wRet:["Wikipédia, Bruno Retailleau","https://fr.wikipedia.org/wiki/Bruno_Retailleau"],
+  wLis:["Wikipédia, David Lisnard","https://fr.wikipedia.org/wiki/David_Lisnard"],
+  wDup:["Wikipédia, Nicolas Dupont-Aignan","https://fr.wikipedia.org/wiki/Nicolas_Dupont-Aignan"],
+  wZem:["Wikipédia, Éric Zemmour","https://fr.wikipedia.org/wiki/%C3%89ric_Zemmour"],
+  acRou:["Au crible 2027, Fabien Roussel, déclarations","https://aucrible2027.com/candidat/fabien-roussel/declarations/"],
+  acGlu:["Au crible 2027, Raphaël Glucksmann, déclarations","https://aucrible2027.com/candidat/raphael-glucksmann/declarations/"],
+  acPhi:["Au crible 2027, Édouard Philippe, déclarations","https://aucrible2027.com/candidat/edouard-philippe/declarations/"],
+  acVil:["Au crible 2027, Dominique de Villepin, déclarations","https://aucrible2027.com/candidat/dominique-de-villepin/declarations/"],
+  acRet:["Au crible 2027, Bruno Retailleau, déclarations","https://aucrible2027.com/candidat/bruno-retailleau/declarations/"],
+  acLis:["Au crible 2027, David Lisnard, déclarations","https://aucrible2027.com/candidat/david-lisnard/declarations/"],
+  acZem:["Au crible 2027, Éric Zemmour, déclarations","https://aucrible2027.com/candidat/eric-zemmour/declarations/"],
+  acJrou:["Au crible 2027, Fabien Roussel, justice","https://aucrible2027.com/candidat/fabien-roussel/justice/"],
+  acJglu:["Au crible 2027, Raphaël Glucksmann, justice","https://aucrible2027.com/candidat/raphael-glucksmann/justice/"],
+  acJphi:["Au crible 2027, Édouard Philippe, justice","https://aucrible2027.com/candidat/edouard-philippe/justice/"],
+  acJvil:["Au crible 2027, Dominique de Villepin, justice","https://aucrible2027.com/candidat/dominique-de-villepin/justice/"],
+  acJret:["Au crible 2027, Bruno Retailleau, justice","https://aucrible2027.com/candidat/bruno-retailleau/justice/"],
+  acJlis:["Au crible 2027, David Lisnard, justice","https://aucrible2027.com/candidat/david-lisnard/justice/"],
+  acJdup:["Au crible 2027, Nicolas Dupont-Aignan, justice","https://aucrible2027.com/candidat/nicolas-dupont-aignan/justice/"],
+  acJzem:["Au crible 2027, Éric Zemmour, justice","https://aucrible2027.com/candidat/eric-zemmour/justice/"],
+  "rouSite":["Site de campagne de Fabien Roussel","https://www.fabienroussel2027.fr/"],
+  "phiSite":["Programme d'Édouard Philippe","https://www.edouardphilippe.fr/programme"],
+  "vilSite":["Programme de La France humaniste","https://lafrancehumaniste.fr/programme/"],
+  "berSite":["Site de Nous France, parti de Xavier Bertrand","https://www.nousfrance.fr/"],
+  "dlfSite":["Projet de Debout la France, économie et travail","https://www.debout-la-france.fr/projet/economie-travail/"],
+  "hv194134":["Parlement européen, vote n° 194134, relevé par HowTheyVote","https://howtheyvote.eu/votes/194134"],
+  "hv183884":["Parlement européen, vote n° 183884, relevé par HowTheyVote","https://howtheyvote.eu/votes/183884"],
+  "hv184178":["Parlement européen, vote n° 184178, relevé par HowTheyVote","https://howtheyvote.eu/votes/184178"],
+  "hv184699":["Parlement européen, vote n° 184699, relevé par HowTheyVote","https://howtheyvote.eu/votes/184699"],
+  "hv186515":["Parlement européen, vote n° 186515, relevé par HowTheyVote","https://howtheyvote.eu/votes/186515"],
+  "s2022-233":["Sénat, vote n° 233, mars 2023","https://www.senat.fr/scrutin-public/2022/scr2022-233.html"],
+  "s2022-330":["Sénat, vote n° 330, juillet 2023","https://www.senat.fr/scrutin-public/2022/scr2022-330.html"],
+  "s2023-109":["Sénat, vote n° 109, décembre 2023","https://www.senat.fr/scrutin-public/2023/scr2023-109.html"],
+  "s2023-64":["Sénat, vote n° 64, novembre 2023","https://www.senat.fr/scrutin-public/2023/scr2023-64.html"],
+  "s2025-169":["Sénat, vote n° 169, janvier 2026","https://www.senat.fr/scrutin-public/2025/scr2025-169.html"],
+  "anRls":["Assemblée nationale, réponse du gouvernement sur les aides au logement des HLM","https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE2844.pdf"],
+  "vpCho":["Vie publique, la réforme de l'assurance chômage de 2019","https://www.vie-publique.fr/questions-reponses/271537-six-questions-sur-la-reforme-de-lassurance-chomage"],
+  "btPpe":["Vie publique, la stratégie énergie de la France jusqu'en 2028, avril 2020","https://www.vie-publique.fr/en-bref/274237-ppe-snbc-la-nouvelle-strategie-energie-climat-de-la-france-pour-2028"],
+  "lcpPhi":["LCP, Édouard Philippe témoin assisté, octobre 2026","https://lcp.fr/actualites/soupcons-de-detournement-de-fonds-publics-edouard-philippe-place-sous-le-statut-de"],
+  "psAuto":["Public Sénat, Dominique de Villepin et la vente des autoroutes","https://www.publicsenat.fr/actualites/economie/dominique-de-villepin-nous-n-avons-pas-decide-la-privatisation-des-autoroutes"],
+  "cmsBou":["CMS Francis Lefebvre, la limite de 60 % de l'impôt en 2006","https://cms.law/en/fra/publication/bouclier-fiscal-peut-on-croire-au-pere-noel"],
+  "euCpe":["Eurofound, le retrait du contrat première embauche, 2006","https://www.eurofound.europa.eu/en/publications/all/repeal-new-employment-contract-young-people"],
+  "vpBer":["Vie publique, déclaration de Xavier Bertrand sur les régimes spéciaux, octobre 2007","https://www.vie-publique.fr/discours/173898-declaration-de-m-xavier-bertrand-ministre-du-travail-des-relations-so"],
+  "insCar":["Insee, le jour d'arrêt maladie non payé des agents publics","https://www.insee.fr/fr/statistiques/3181789"],
+  "ldBer":["L'Info durable, l'aide au transport des Hauts-de-France","https://www.linfodurable.fr/hauts-de-france-bertrand-elargit-les-aides-aux-transports-pour-les-salaries-automobilistes-7595"],
+  "mrBer":["Jean-Marc Morandini, Mediapart débouté en appel, 2014","https://www.jeanmarcmorandini.com/article-328021-methodes-fascistes-mediapart-deboute-en-appel-contre-xavier-bertrand.html"],
+  "foLis":["Fake Off, la dette de Cannes","https://fakeoff.eu/david-lisnard/desendettement-cannes/"],
+  "caLis":["Cannes Actus, les logements sociaux de la Côte d'Azur","https://cannes-actus.com/immobilier/cannes-mandelieu-le-cannet-logements-sociaux-communes-de-la-cote-dazur-sanctionnees-par-letat-et-celles-qui-sen-sortent/"],
+  "hcfips":["Haut Conseil du financement de la protection sociale, fraudes sociales, janvier 2026","https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-01-13%20-%20HCFiPS%20-%20note%20annuelle%20fraude%20sociale/Note%20annuelle%20de%20suivi%20et%20d%27%C3%A9valuation%20des%20fraudes%20sociales%20VF.pdf"],
+  "fiZem":["franceinfo, condamnation définitive d'Éric Zemmour, décembre 2025","https://www.franceinfo.fr/politique/eric-zemmour/eric-zemmour-a-ete-definitivement-condamne-pour-complicite-de-provocation-a-la-haine-apres-ses-propos-tenus-sur-des-mineurs-isoles_7653920.html"],
+  "cedhZem":["Cour européenne des droits de l'homme, Zemmour contre France, décembre 2022","https://hudoc.echr.coe.int/eng?i=001-221837"],
+  "lmdZem":["Le Monde du droit, diffamation envers un avocat, décembre 2025","https://www.lemondedudroit.fr/judiciaire/326-droit-penal/102159-diffamation-envers-un-avocat-confirmation-de-la-condamnation-d-eric-zemmour.html"],
+  "rtsZem":["RTS, condamnation en appel d'Éric Zemmour, avril 2025","https://www.rts.ch/info/monde/2025/article/eric-zemmour-condamne-pour-avoir-qualifie-petain-de-sauveur-des-juifs-28842253.html"],
+  "inedZem":["Mediaterranee, condamnation définitive envers l'Ined, février 2026","https://www.mediaterranee.com/0322026-diffamation-envers-lined-eric-zemmour-et-cnews-definitivement-condamnes.html"],
+  "villepin/d":["programmes-2027.fr, Dominique de Villepin, numérique","https://programmes-2027.fr/candidats/villepin/numerique/"],
+  "bertrand/k":["programmes-2027.fr, Xavier Bertrand, culture","https://programmes-2027.fr/candidats/bertrand/culture/"],
+  hemiA:["Assemblée nationale, la place des groupes dans l'hémicycle","https://www.assemblee-nationale.fr/dyn/vos-deputes/hemicycle"]
+});
+for (const [l,ids] of [[15,[184,351,4289,2029,2059]],[16,[1240,1361,2717,3213]],[17,[217,1624,2107,3300,3684,4062,7987]]]) for (const id of ids) SRC["v"+id] = [`Assemblée nationale, vote n° ${id}`, `https://www.assemblee-nationale.fr/dyn/${l}/scrutins/${id}`];
+for (const c of HEMICYCLE) for (const [k,t,u] of [["t","emploi","emploi"],["c","éducation","education"],["v","économie","economie"],["w","services publics","services_publics"]]) SRC[c+"/"+k] ??= [`programmes-2027.fr, ${CANDIDATS[c].split(" (")[0]}, ${t}`, P+"candidats/"+c+"/"+u+"/"];
+// Thèmes sans page propre dans le comparateur : la page générale du candidat.
+for (const [c,l] of [["arthaud","aipuc"],["bertrand","eglnou"],["tondelier","fmr"],["villepin","m"],["zemmour","aegiut"]]) for (const k of l) if (SRC[c+"/"+k]) SRC[c+"/"+k][1] = P+"candidats/"+c+"/";
+
 function accord(q, choix, c){
   const v = [].concat(choix).map(k => accordUne(q, k, c)).filter(x => x!==null);
   return v.length ? Math.max(...v) : null;
@@ -3460,6 +4195,130 @@ function code(nouveau){ // nouveau : questions du test à commencer ; vide : rep
   champ.focus({preventScroll:true});
 }
 
+/* ---------- ACCUEIL ET PROGRAMMES ---------- */
+const JOUR = "25 décembre 2026";
+function portail(){
+  const reprise = existe();
+  montre(() => `<div class="accueil court"><h1>Présidentielle 2027</h1>
+  <p class="scene">${Object.keys(CANDIDATS).length} candidats, ${Object.keys(THEMES).length} thèmes. Que voulez-vous faire ?</p>
+  <div class="portes"><button class="porte" id="quiz"><strong>Faire le quiz</strong>Répondez à des questions concrètes et découvrez avec qui vous êtes d'accord.</button>
+  <button class="porte" id="prog"><strong>Lire les programmes</strong>Ce que propose chaque candidat, qui y perd et qui y gagne.</button></div>
+  ${reprise ? '<div class="actions"><button class="second" id="reprendre">Reprendre mon test</button></div>' : ""}
+  <p class="meta">Dernière mise à jour : ${JOUR}.</p></div>`);
+  clic("#quiz", accueil);
+  clic("#prog", programmes);
+  clic("#reprendre", () => { accueil(); code(); });
+}
+
+function programmes(){
+  montre(() => `<div class="accueil court"><h1>Les programmes</h1><p class="scene">Comment voulez-vous les lire ?</p>
+  <div class="portes"><button class="porte" id="parc"><strong>Par candidat</strong>Tout ce que propose une personne, thème par thème.</button>
+  <button class="porte" id="part"><strong>Par thème</strong>Un sujet à la fois, avec les candidats qui défendent chaque idée.</button></div>
+  <div class="actions"><button class="second" id="retour">Retour</button></div></div>`);
+  clic("#parc", listeCandidats);
+  clic("#part", listeThemes);
+  clic("#retour", portail);
+}
+
+const initiales = c => COURT(c).split(/[ -]/).map(m => m[0].toUpperCase()).join("");
+function listeCandidats(){
+  // Virgules dans les coordonnées : typo() change les espaces entre chiffres.
+  // Une travée par candidat : cinq rangées de sièges, et les initiales au bord extérieur.
+  const pas = Math.PI/HEMICYCLE.length, xy = (r,a) => `${(500-r*Math.cos(a)).toFixed(1)},${(500-r*Math.sin(a)).toFixed(1)}`, arc = (r,a,b) => `${xy(r,a)}A${r},${r},0,0,${a<b ? 1 : 0},${xy(r,b)}`;
+  const travee = (c,k) => { const a = k*pas+.016, b = (k+1)*pas-.016, m = (a+b)/2;
+    return `<g class="travee" role="button" tabindex="0" data-c="${c}" aria-label="${CANDIDATS[c]}${FICHES[c] ? "" : ", fiche à venir"}"${FICHES[c] ? "" : ' aria-disabled="true"'}>
+    <path class="zone" d="M${arc(475,k*pas,(k+1)*pas)}L${arc(220,(k+1)*pas,k*pas)}Z"/>
+    ${[236,267,298,329,360].map(r => { const s = Math.round(r*(b-a)/17); return `<path class="rangee" pathLength="${s*10-3}" d="M${arc(r,a,b)}"/>`; }).join("")}
+    <path class="plaque" d="M${arc(474,a,b)}L${arc(382,b,a)}Z"/><text x="${(500-428*Math.cos(m)).toFixed(1)}" y="${(500-428*Math.sin(m)).toFixed(1)}">${initiales(c)}</text></g>`; };
+  montre(() => `<h1>Quel candidat ?</h1><p>De la gauche à la droite, comme les groupes assis à l'Assemblée nationale.${n("hemiA")} Les candidats sans groupe sont placés d'après leurs propositions.${n("calc")}</p>
+  <div class="hemi"><svg viewBox="0,0,1000,545" role="group" aria-label="Hémicycle des candidats"><path class="mur" d="M340,538H8V500A492,492,0,0,1,992,500V538H660"/><path class="tribune" d="M400,538V512H440V494H560V512H600V538Z"/>${HEMICYCLE.map(travee).join("")}</svg>
+  <p class="nom" id="nom"><span class="souris">Passez la souris sur des initiales pour voir le nom.</span><span class="doigt">Touchez des initiales pour voir le nom, puis touchez encore pour ouvrir.</span></p></div>
+  <div class="actions"><button class="second" id="retour">Retour</button></div>`);
+  let touche; // au doigt : le premier appui montre le nom, le second ouvre
+  page.querySelectorAll(".travee").forEach(b => {
+    const c = b.dataset.c, voir = () => {
+      const [, nom, parti] = CANDIDATS[c].match(/(.*) \((.*)\)/);
+      page.querySelector("#nom").innerHTML = `<strong>${nom}</strong>${parti}${FICHES[c] ? "" : "<br>Fiche à venir"}`;
+      page.querySelectorAll(".travee").forEach(x => x.classList.toggle("vu", x===b));
+    };
+    b.onpointerenter = b.onfocus = voir;
+    b.onclick = e => { voir(); if (e.pointerType==="touch" && touche!==c) { touche = c; return; } if (FICHES[c]) fiche(c); };
+    b.onkeydown = e => { if (e.key==="Enter" || e.key===" ") { e.preventDefault(); if (FICHES[c]) fiche(c); } };
+  });
+  clic("#retour", programmes);
+}
+
+function listeThemes(){
+  montre(() => `<h1>Quel thème ?</h1>
+  <div class="liste">${Object.entries(THEMES).map(([id,nom]) => `<button class="choix" data-th="${id}">${nom}</button>`).join("")}</div>
+  <div class="actions"><button class="second" id="retour">Retour</button></div>`);
+  clic(".choix", b => theme(b.dataset.th));
+  clic("#retour", programmes);
+}
+
+const rangSujet = q => { const l = PRIORITE[q.th]; return l ? l.indexOf(q.id) : Q.indexOf(q); };
+const sansPrenom = (q,t) => (GENS[q.id] ?? []).reduce((x,[a,b]) => x.replace(a, () => b), t);
+const reponse = (q,k) => { // une réponse du quiz, lisible sans sa question
+  const o = q.options[k], net = x => x && [sansPrenom(q, x[0]), x[1]];
+  return {q, sujet:q.court, t:TITRES[q.id+"/"+k] ?? o.t, avis:[o.avis[0], sansPrenom(q, o.avis[1]), o.avis[2]], perd:net(o.perd), gagne:net(o.gagne), si:net(o.si), loi:net(o.loi)};
+};
+const declaration = ([,e,t,x,s]) => `<span class="dit${x ? " faux" : ""}"><b>${x ? e+" dans une déclaration" : e}</b>${t}${x ? `<b>${x}${n(s)}</b>` : n(s)}</span>`;
+const mesure = (m, sous, dits = "") => { const [niv,txt,src] = m.avis, grave = niv==="grave", effet = txt+n(src); // rouge : la conséquence se voit sans cliquer
+  return `<details class="mesure${grave ? " rouge" : ""}"><summary><span><span class="sujet">${m.sujet}</span><br>${m.t}${sous}${grave ? `<span class="effet">${effet}</span>` : ""}${dits}</span></summary>
+  ${loi(m)}${grave ? "" : `<p>${effet}</p>`}<dl><div><dt>Qui y perd</dt><dd>${m.perd[0]}${n(m.perd[1])}</dd></div><div><dt>Qui y gagne</dt><dd>${m.gagne[0]}${n(m.gagne[1])}</dd></div>${m.si ? `<div><dt>À quelle condition</dt><dd>${m.si[0]}${n(m.si[1])}</dd></div>` : ""}</dl></details>`; };
+
+function positions(c, th){ // toutes les positions connues d'un candidat sur un thème
+  const {mots = {}, plus = []} = FICHES[c];
+  const l = Q.filter(q => q.th===th).flatMap(q => q.options.flatMap((o,k) => {
+    const p = o.pour.find(x => x[0]===c), mot = mots[q.id+"/"+k];
+    if (!p || mot===null) return [];
+    const r = reponse(q,k), partiel = p[3]===.5;
+    return [{...r, cle:q.id+"/"+k, d:p[1], src:p[2]||c+"/r", partiel:partiel && !mot, ...mot, si:mot?.avis ? null : r.si, loi:partiel && !mot?.loi ? null : r.loi}];
+  }));
+  return {l, plus:plus.filter(m => m.th===th).map(m => ({...m, cle:m.court, sujet:m.court, src:m.src ?? m.avis[2].split(" ")[0]}))};
+}
+function choisies(c, th){ // au plus 6 : les rouges, puis l'ordre des sujets
+  const {l, plus} = positions(c, th), rouge = m => m.avis[0]==="grave" ? 0 : 1;
+  const garde = [...l].sort((a,b) => rouge(a)-rouge(b) || rangSujet(a.q)-rangSujet(b.q)).slice(0, 6-plus.length).sort((a,b) => rangSujet(a.q)-rangSujet(b.q));
+  return {montrees:[...garde, ...plus], reste:l.length-garde.length, absents:Q.filter(q => q.th===th && !q.options.some(o => o.pour.some(p => p[0]===c))).map(q => q.court)};
+}
+
+function fiche(c){
+  const f = FICHES[c], bloc = (e,t,s) => `<div class="bloc"><p class="etat">${e}</p><p>${t}${n(s)}</p></div>`;
+  const amis = Object.entries(RALLIES).filter(([,a]) => a.vers===c);
+  montre(() => `<div class="fiche"><button class="lien" id="retour">Retour aux candidats</button><h1>${COURT(c)}</h1><p class="meta">${CANDIDATS[c].match(/\((.*)\)/)[1]}. ${f.role[0]}${n(f.role[1])}</p>
+  <p>Ouvrez un thème, puis une mesure pour voir ses conséquences. Les chiffres faux sont signalés en rouge. <a href="${SRC[f.site][1]}" target="_blank" rel="noopener noreferrer">Lire le programme complet</a></p>
+  ${Object.entries(THEMES).map(([th,nom]) => { const {montrees:l, reste, absents} = choisies(c, th), dits = cle => f.verif.filter(v => v[0]===cle), faux = [th, ...l.map(m => m.cle)].flatMap(dits).filter(v => v[3]).length;
+    return `<details><summary>${nom}<small>${l.length ? `${l.length} mesure${l.length>1?"s":""}` : "position non trouvée"}${faux ? `<b>${faux} chiffre${faux>1?"s":""} faux</b>` : ""}</small></summary>
+    ${l.map(m => mesure(m, `<small>${m.d ? m.d[0].toUpperCase()+m.d.slice(1)+(m.partiel ? " (en partie)" : "") : ""}${n(m.src)}</small>`, dits(m.cle).map(declaration).join(""))).join("")}
+    ${dits(th).map(declaration).join("")}
+    ${absents.length ? `<p class="meta">Position non trouvée : ${absents.join(", ")}.</p>` : ""}
+    <button class="lien" data-th="${th}">${reste ? `${reste} autre${reste>1?"s":""} position${reste>1?"s":""}, et comparer` : "Comparer"} avec les autres candidats</button></details>`; }).join("")}
+  <h2>Coût et financement</h2>${f.cout.map(([t,s]) => `<div class="bloc"><p>${t}${n(s)}</p></div>`).join("")}
+  <h2>Ce qui a déjà été fait ou voté</h2>${f.fait.map(([e,t,s]) => bloc(e, t, s)).join("")}
+  <h2>Affaires judiciaires</h2><p class="meta">Condamnations, mises en examen et procès à venir. Une personne est présumée innocente tant qu'une condamnation n'est pas définitive.</p>
+  ${f.justice.map(([e,t,s]) => bloc(e, t, s)).join("")}
+  ${amis.map(([id,a]) => `<h2>Ralliement</h2><p>${a.nom} s'est retiré de la course et soutient ${COURT(c)} depuis le ${a.date}.${n(a.src)}</p><details><summary>Ses idées dans les mêmes thèmes</summary><ul>${Q.flatMap(q => q.options.flatMap(o => (o.rallie ?? []).filter(x => x[0]===id).map(x => `<li><strong>${q.court}</strong> : ${x[1]}${n(x[2])}${o.pour.some(p => p[0]===c) ? "" : ` (idée non trouvée chez ${COURT(c)})`}</li>`))).join("")}</ul></details>`).join("")}
+  <div class="actions"><button class="fort" id="autres">Voir un autre candidat</button></div></div>`);
+  clic("[data-th]", b => theme(b.dataset.th, c));
+  clic("#retour", listeCandidats);
+  clic("#autres", listeCandidats);
+}
+
+function theme(th, depuis){ // depuis : fiche d'où l'on vient
+  montre(() => `<div class="fiche"><button class="lien" id="retour">${depuis ? `Retour à la fiche de ${COURT(depuis)}` : "Retour aux thèmes"}</button><h1>${THEMES[th]}</h1><p>Ouvrez une idée pour voir ses conséquences et ce que précise chaque candidat.</p>
+  ${Q.filter(q => q.th===th).map(q => { const vus = new Set(q.options.flatMap(o => [...o.pour.map(p => p[0]), ...Object.keys(o.contre ?? {})])), absents = HEMICYCLE.filter(c => !vus.has(c));
+    return `<h2>${q.court}</h2>${q.options.map((o,k) => { if (!o.pour.length) return "";
+      const m = reponse(q,k), l = [...o.pour].sort((a,b) => HEMICYCLE.indexOf(a[0])-HEMICYCLE.indexOf(b[0]));
+      return mesure({...m, sujet:l.map(p => COURT(p[0])+(p[3]===.5 ? " (en partie)" : "")).join(", ")}, "")
+        .replace(/<\/details>$/, () => `<ul>${l.map(([c,d,s]) => `<li><strong>${COURT(c)}</strong> : ${d}${n(s||c+"/r")}</li>`).join("")}${(o.rallie ?? []).map(x => idee(o,x)).join("")}</ul>${o.contre ? `<p class="meta">S'y opposent : ${Object.entries(o.contre).map(([c,x]) => COURT(c)+n(x)).join(", ")}.</p>` : ""}</details>`); }).join("")}
+    ${absents.length ? `<p class="meta">Position non trouvée : ${absents.map(COURT).join(", ")}.</p>` : ""}`; }).join("")}
+  ${(l => l.length ? `<h2>Autres mesures</h2><p class="meta">Mesures propres à un candidat, absentes du quiz.</p>${l.join("")}` : "")(HEMICYCLE.filter(c => FICHES[c]).flatMap(c => positions(c, th).plus.map(m => mesure({...m, sujet:`${COURT(c)}, ${m.court.toLowerCase()}`}, `<small>${n(m.src)}</small>`))))}
+  <div class="actions"><button class="fort" id="autres">Voir un autre thème</button></div></div>`);
+  clic("#retour", () => depuis ? fiche(depuis) : listeThemes());
+  clic("#autres", listeThemes);
+}
+
 function accueil(){
   const reprise = existe();
   ouvert = null; rep = {}; i = 0; qs = Q; ordres = Object.fromEntries(Q.map(q => [q.id, melange(q.options.keys())]));
@@ -3470,11 +4329,12 @@ function accueil(){
   <dl><div><dt>1 joker par catégorie</dt><dd>Un joker permet de garder 2 réponses au lieu d'une. Non utilisé, il est perdu : il ne passe pas à une autre catégorie. Dans « Hors catégorie », il permet de s'abstenir.</dd></div>
   <div><dt>Toutes les statistiques sont sourcées</dt><dd>Les numéros entre parenthèses renvoient aux sources, en bas de page. Nos propres calculs sont signalés.</dd></div>
   <div><dt>Vos réponses restent chez vous</dt><dd>Elles ne sont jamais envoyées. Votre progression est gardée dans ce navigateur, protégée par un code à 4 chiffres que vous choisissez.</dd></div></dl>
-  <div class="actions">${reprise ? '<button class="fort" id="reprendre">Reprendre mon test</button>' : ""}<button class="${reprise ? "second" : "fort"}" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button></div>
+  <div class="actions">${reprise ? '<button class="fort" id="reprendre">Reprendre mon test</button>' : ""}<button class="${reprise ? "second" : "fort"}" id="go">Faire le test complet</button><button class="second" id="cat">Choisir mes catégories</button><button class="second" id="portail">Retour</button></div>
   <p class="meta">Positions relevées le 23 décembre 2026, avant la liste officielle des candidats.</p></div>`);
   clic("#go", () => code(melange(Q)));
   clic("#reprendre", () => code());
   clic("#cat", categories);
+  clic("#portail", portail);
 }
 
 function categories(){
@@ -3634,7 +4494,7 @@ for (const q of Q) {
 { const q = Q.find(x => x.id==="paie");
   console.assert(accord(q,3,"melenchon")===1 && accord(q,3,"le-pen")===.5 && accord(q,3,"bertrand")===0 && accord(q,3,"arthaud")===null, "Calcul d'accord"); }
 for (const a of Object.values(RALLIES)) console.assert(CANDIDATS[a.vers] && bonnes(a.src), "Ralliement : "+a.nom);
-accueil();
+portail();
 </script>
 </body>
 </html>
