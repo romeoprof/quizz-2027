@@ -298,6 +298,36 @@ main{max-width:78rem}
 .duo:not(.effets)>div:first-child .meta{margin:.4rem 0 0}
 .choix{min-height:3.4rem;padding:.8rem 1.1rem;margin:.6rem 0}
 }
+/* PDF du résultat : tout est ouvert, sans boutons */
+@page{margin:12mm}
+@media print{
+html{font-size:68%}
+body{line-height:1.4}
+h2{margin:1.8rem 0 .6rem}
+h3{margin:.9rem 0 .2rem}
+p,li{margin:.25rem 0}
+th,td{padding-block:.28rem}
+.resultat{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.theme{padding:1rem 1.2rem;break-inside:avoid}
+.notes ol{columns:2;column-gap:2rem}
+details{margin:.5rem 0}
+summary{padding:.6rem 0 .3rem}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:#fff}
+main{max-width:none;padding:0}
+.ecran,.barre,.lien,.actions,#bulle,summary::after,.theme>table,.theme summary{display:none!important}
+details::details-content{content-visibility:visible;block-size:auto}
+details,.theme,.general{box-shadow:none;border:1px solid var(--filet)}
+.theme details{border:0;padding:0!important}
+.theme :is(th,td){white-space:nowrap}
+.general{padding:.6rem 1.2rem}
+.cand{text-decoration:none;border:0}
+.theme{margin:0}
+.rang{display:block;padding:.6rem 0}
+.rang>h3{position:static}
+h1,h2,h3,summary{break-after:avoid}
+tr,li,.gagnant,.loi,summary{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -4764,14 +4794,15 @@ function bilan(){
   ${manque.length ? `<div class="avis peser" role="note"><b>Résultat non significatif</b>Tu as répondu à ${faits.length} catégorie${faits.length>1?"s":""} sur ${Object.keys(THEMES).length}. Non pris en compte : ${manque.join(", ")}. Un programme proche de toi ici peut en être très éloigné sur le reste.</div>` : ""}
   ${tete.length ? `<div class="gagnant">${tete.length>1?"Programmes les plus proches de tes réponses, à égalité":"Programme le plus proche de tes réponses"}<strong>${tete.map(x => cand(x.c, "", CANDIDATS[x.c])).join(", ")}</strong>${tete.map(x => `${tete.length>1?COURT(x.c)+" : ":""}${nb(x.pts)} accord${x.pts>=2?"s":""} sur ${x.connus} positions connues`).join(". ")}.</div>${soutiens(tete)}` : "<p>Aucun programme ne ressort nettement.</p>"}
   <p class="meta">C'est une proximité sur ${faites.length} question${faites.length>1?"s":""}, pas une consigne de vote.</p>
-  <p>Passe la souris sur le nom d'un candidat, ou touche-le, pour voir vos accords et vos désaccords.</p>
+  <div class="actions ecran"><button class="second" id="pdf">Télécharger en PDF</button><p class="meta">Dans la fenêtre qui s'ouvre, choisis « Enregistrer au format PDF ». Toutes les listes y sont dépliées.</p></div>
+  <p class="ecran">Passe la souris sur le nom d'un candidat, ou touche-le, pour voir vos accords et vos désaccords.</p>
   ${faits.length>1 ? `<h2>Classement général</h2><section class="general">${tableau(total, "")}</section>` : ""}
   <h2>Par catégorie</h2>
   <div class="resultat">${faits.map(([id,nom]) => { const l = classement(faites.filter(q => q.th===id), r), m = premiers(l);
     return `<section class="theme"><h3>${nom}</h3><p>${m.length ? `Le plus proche : <strong>${noms(m)}</strong>` : "Aucun programme ne ressort nettement."}</p>${soutiens(m)}${tableau(l.filter(x => x.classe).slice(0, Math.max(3, m.length)), id)}
     <details><summary>Voir tous les candidats</summary>${tableau(l, id)}</details></section>`; }).join("")}</div>
   <h2>Ce que proposent les programmes</h2>
-  <p>Ouvre une question pour comparer les candidats.</p>
+  <p class="ecran">Ouvre une question pour comparer les candidats.</p>
   ${faits.map(([id,nom]) => `<section class="rang"><h3>${nom}</h3><div>${qs.filter(q => q.th===id).map(q => detail(q, r[q.id])).join("")}</div></section>`).join("")}
   <h2>Ce qui coince dans tes choix</h2>
   ${t.length ? `<ul>${t.map(x => `<li>${x.replace(/\{(.+?)\}/, (_,s) => n(s))}</li>`).join("")}</ul>` : "<p>Aucune contradiction repérée. Cela ne prouve pas que tout est finançable.</p>"}
@@ -4783,8 +4814,19 @@ function bilan(){
   <p>Quand un candidat se retire et appelle à voter pour un autre, ses idées restent affichées avec ce ralliement, mais ne comptent pas dans le calcul. François Ruffin s'est retiré sans appeler à voter pour un candidat.${n("retR")}</p></details>
   <div class="actions"><button class="fort" id="raz">Tout effacer et recommencer</button></div><div id="bulle" popover tabindex="0" role="dialog" aria-label="Accords et désaccords"></div>`);
   bulles();
+  clic("#pdf", () => print());
   clic(".lien", b => { i = qs.findIndex(q => q.id===b.dataset.q); question(); });
   clic("#raz", async () => { if (ouvert) await effacer(ouvert.place).catch(() => {}); accueil(); });
+}
+
+/* PDF : le navigateur imprime la page de résultat, tout déplié, puis elle revient comme avant. */
+{ let fermes = [], titre;
+  addEventListener("beforeprint", () => {
+    if (!$("#pdf")) return;
+    titre ??= document.title; document.title = "Mon résultat, présidentielle 2027"; // devient le nom du fichier
+    fermes.push(...page.querySelectorAll("details:not([open])")); fermes.forEach(d => { d.open = true; });
+  });
+  addEventListener("afterprint", () => { if (titre) document.title = titre; titre = undefined; fermes.forEach(d => { d.open = false; }); fermes = []; });
 }
 
 function detail(q, choix){
